@@ -1,4 +1,4 @@
-"""Prepara la vista web a partir del montaje R2 y de las alzas del taller.
+"""Prepara la vista web a partir del montaje R4 y de las alzas del taller.
 
 Los datos de entrada se conservan fuera del repositorio. La geometría debe
 corresponder a la revisión de los pivotes de viewer.js.
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import struct
 
-CUERPO = '49200905b027e210d48e81572a07ecced22d03cb8dcbb5ca60a4c2b23abac754'
+CUERPO = '5d19f2a5ade74ff41d8235f3da3f95e42726bcf1dde310ff8da49a48b1c5ec0f'
 ALZAS = 'fab069983ac75658a83f4f5ff6c3cb477a74afc6d04f5ed87f79efb55b780ede'
 EXTERIOR = {'GPS_patch', 'GPS_placa_ant', 'GPS_prev', 'Coax_GPS',
             'Soporte_antena', 'Brida_GPS_1', 'Brida_GPS_2'}
@@ -20,7 +20,7 @@ EXTERIOR = {'GPS_patch', 'GPS_placa_ant', 'GPS_prev', 'Coax_GPS',
 def leer(ruta, version):
     datos = ruta.read_bytes()
     if hashlib.sha256(datos).hexdigest() != version:
-        raise ValueError(f'{ruta.name} no coincide con la revisión de exposición R2. '
+        raise ValueError(f'{ruta.name} no coincide con la revisión de exposición R4. '
                          'Comprueba los nombres, ejes y piezas antes de actualizar la vista.')
     return datos
 
@@ -44,9 +44,9 @@ def montaje(glb, alzas):
         inicio = vista.get('byteOffset', 0)
         return agregar(bruto[inicio:inicio + vista['byteLength']], a['count'], a['componentType'])
 
+    if not EXTERIOR.issubset({nodo['name'] for nodo in doc['nodes']}):
+        raise ValueError('Faltan componentes de la antena vertical R4')
     for nodo in doc['nodes']:
-        if nodo['name'] in EXTERIOR:
-            continue
         malla = doc['meshes'][nodo['mesh']]['primitives'][0]
         material = doc['materials'][malla['material']]['pbrMetallicRoughness']
         tabla.append([nodo['name'], nodo['extras']['grupo'], material['baseColorFactor'][:3],
@@ -80,10 +80,10 @@ def montaje(glb, alzas):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('montaje', type=Path, help='Montaje en seco R2')
+    parser.add_argument('montaje', type=Path, help='Montaje en seco R4')
     parser.add_argument('alzas', type=Path, help='Conjunto de exposición del taller')
     parser.add_argument('--salida', type=Path,
-                        default=Path(__file__).resolve().parents[1] / 'assets/3d/r2.bin')
+                        default=Path(__file__).resolve().parents[1] / 'assets/3d/r4.bin')
     args = parser.parse_args()
     resultado = montaje(leer(args.montaje, CUERPO), leer(args.alzas, ALZAS))
     args.salida.write_bytes(resultado)

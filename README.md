@@ -22,9 +22,9 @@ npm ci --prefix tools
 npm run build --prefix tools
 ```
 
-La presentación V12.8 R2 combina la estructura de ensayo y el conjunto de exposición de cuatro motores. Se omiten la antena exterior, el soporte, las bridas y el coaxial asociados. El despliegue usa el montaje sin hélices. La posición de los cables y los acabados del motor son ilustrativos.
+La presentación V12.8 R4 combina la estructura de ensayo y el conjunto de exposición de cuatro motores. La antena vertical, su soporte, las dos bridas y el cable coaxial corresponden al montaje R4. El despliegue usa el montaje sin hélices. La posición de los cables y los acabados del motor son ilustrativos.
 
-Para regenerar esta revisión desde los originales del taller, ejecuta `python tools/preparar_r2.py` con las rutas del montaje en seco y del archivo de alzas, en ese orden. El programa comprueba que ambas fuentes corresponden a esta revisión. Conserva los archivos de fabricación y los originales fuera del repositorio público. La vista web entrega geometría al navegador para que pueda dibujarla.
+Para regenerar esta revisión desde los originales del taller, ejecuta `python tools/preparar_r4.py` con las rutas del montaje en seco y del archivo de alzas, en ese orden. El programa comprueba que ambas fuentes corresponden a esta revisión. Conserva los archivos de fabricación y los originales fuera del repositorio público. La vista web entrega geometría al navegador para que pueda dibujarla.
 
 Si cambia el diseño, revisa los nombres de las piezas, las dimensiones, los ejes, los sentidos de giro y la secuencia del liberador antes de adaptar el empaquetador. Actualiza también las vistas estáticas, las secuencias de giro y apertura, la ficha de patrocinio, la imagen para redes y la identificación de versión en las páginas. Comprueba el visor con ratón, teclado y gestos, en vertical y en horizontal, y verifica las vistas alternativas sin WebGL 2.
 

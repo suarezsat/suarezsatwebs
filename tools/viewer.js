@@ -42,7 +42,7 @@ async function start() {
     'aria-label',
     'Modelo 3D interactivo de SuarezSat. Flechas para girar, más y menos para el zoom y R para restablecer.',
   )
-  const response = await fetch('assets/3d/r2.bin', { signal: AbortSignal.timeout?.(45000) })
+  const response = await fetch('assets/3d/r4.bin', { signal: AbortSignal.timeout?.(45000) })
   if (!response.ok) throw Error('Modelo no disponible')
   const bytes = gunzipSync(new Uint8Array(await response.arrayBuffer()))
   const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
@@ -114,7 +114,7 @@ async function start() {
       parent.add(mark)
     }
   }
-  // The model contains the R2 dry assembly and its display option, stored in metres.
+  // The model contains the R4 dry assembly and its display option, stored in metres.
   for (const [name, g, color, [pos, count], [idx, total, type], anchor] of meta) {
     const geo = new T.BufferGeometry()
     const vertices = new Float32Array(bytes.buffer, offset + pos, count * 3)
@@ -165,11 +165,15 @@ async function start() {
     if (g === 'ref-prop') propellers.push({ mesh, arm, sign: name.startsWith('CW_') ? -1 : 1 })
     mesh.name = name
     scene.add(mesh)
-    const structure = frameGroups.has(g) || reference
+    const antenna = /^(GPS_patch|GPS_placa_ant|GPS_prev|Soporte_antena|Brida_GPS_)/.test(name)
+    const structure = frameGroups.has(g) || reference || antenna
+    const gps = antenna || /^(GPS|Coax_GPS|JGPS_|Fin_GPS)/.test(name)
+    const imu = /^FC_/.test(name)
     const release = g === 'liberador' || g === 'guiado' || slider.includes(name) || name === 'A_N20'
-    const wire = /Wire|phases|extension|terminacion|flex|ref-ext/.test(g)
+    const wire = name === 'Coax_GPS' || /Wire|phases|extension|terminacion|flex|ref-ext/.test(g)
     const spread = V()
-    if (arm >= 0) {
+    if (antenna) spread.z = 40
+    else if (arm >= 0) {
       spread.x = (arm % 2 ? 1 : -1) * 36
       if (g === 'ref-prop') spread.y = 18
     } else if (g === 'top' || g === 'skin' || name.startsWith('GPS_')) spread.y = 46
@@ -179,7 +183,7 @@ async function start() {
     else if (g === 'liberador' || name === 'A_N20') spread.z = 37
     else if (g === 'boards' || g === 'railFix') spread.x = Math.sign(center.x || 1) * 26
     else if (g === 'hinges' || g === 'originalFix') spread.x = Math.sign(center.x || 1) * 13
-    parts.push({ name, g, mesh, arm, structure, release, wire, spread, reference })
+    parts.push({ name, g, mesh, arm, structure, release, wire, spread, reference, gps, imu })
   }
   // Soft studio reflections help the motors and connectors read at small sizes.
   if (renderer.capabilities.maxTextureSize >= 2048) {
@@ -202,7 +206,7 @@ async function start() {
     scene.add(sun)
     return sun
   }
-  const key = light(0xfff5e6, 3.55, -248, 372, -186)
+  const key = light(0xfff5e6, 3.55, 248, 372, 186)
   key.castShadow = true
   const shadow = key.shadow
   const res = Math.min(
@@ -216,8 +220,8 @@ async function start() {
   shadow.normalBias = 0.2
   shadow.radius = 2
   shadow.intensity = 0.87
-  light(0xb7dfff, 1.04, 5, 1, -2)
-  light(0xffe6c1, 2.65, 0, 2, 5)
+  light(0xb7dfff, 1.04, -5, 1, 2)
+  light(0xffe6c1, 2.65, 0, 2, -5)
   const angles = group('angle'),
     modes = group('part')
   // Ray picking uses the same visible triangles as the scene. The selected part
@@ -242,6 +246,13 @@ async function start() {
       [/^P9_/, 'Cubierta superior'],
       [/^P20_/, 'Cuerpo central'],
       [/^BC_/, 'Cuna inferior'],
+      [/^GPS_patch/, 'Antena GPS · cara cerámica'],
+      [/^GPS_placa_ant/, 'Placa de la antena GPS'],
+      [/^GPS_prev/, 'Amplificador de la antena GPS'],
+      [/^Soporte_antena/, 'Soporte vertical de la antena'],
+      [/^Brida_GPS/, 'Brida de la antena'],
+      [/^Coax_GPS/, 'Cable coaxial del GPS'],
+      [/^FC_IMU/, 'Giroscopio y acelerómetro'],
       [/^GPS/, 'Receptor GPS'],
       [/^P26A/, 'Celda de alimentación'],
       [/^P22/, 'Carro de liberación'],
@@ -297,8 +308,10 @@ async function start() {
     separate = $('separate'),
     run = $('run')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const views = { iso: [-290, 183, -250], top: [0, 1, -0.0001], side: [-1, 0, 0], under: [0, -1, -0.0001] }
+  const views = { iso: [290, 183, 250], top: [0, 1, -0.0001], side: [-1, 0, 0], under: [0, -1, -0.0001] }
   const messages = {
+    gps: 'La antena vertical de 29 × 29 mm se conecta por un cable coaxial al receptor GPS. El soporte queda en un extremo del dron.',
+    imu: 'La unidad de medida inercial (IMU) integra el giroscopio y el acelerómetro. El chip resaltado mide cómo gira y acelera el dron.',
     all: 'Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la vista.',
     frame:
       'El cuerpo sostiene cuatro brazos plegables. Prueba el deslizador para seguir el giro de cada pareja.',
@@ -328,7 +341,17 @@ async function start() {
   }
   function projection() {
     const span =
-      (mode === 'release' ? 101 : mode === 'boards' ? 170 : showPropellers ? 233 : 207) +
+      (mode === 'imu'
+        ? 54
+        : mode === 'gps'
+          ? 166
+          : mode === 'release'
+            ? 101
+            : mode === 'boards'
+              ? 170
+              : showPropellers
+                ? 233
+                : 207) +
       explode * (mode === 'release' ? 82 : 98)
     const aspect = width / height
     const size = Math.max(
@@ -349,11 +372,13 @@ async function start() {
     const rear = ramp(0.28, 0.65, progress),
       nose = ramp(0.63, 1, progress)
     const flight = showPropellers && progress === 1
-    for (const { name, g, mesh: o, arm, structure, release, wire, spread, reference } of parts) {
+    for (const { name, g, mesh: o, arm, structure, release, wire, spread, reference, gps, imu } of parts) {
       o.visible =
         mode === 'all' ||
         (mode === 'frame' && structure) ||
-        (mode === 'boards' && !structure) ||
+        (mode === 'boards' && (!structure || gps)) ||
+        (mode === 'gps' && gps) ||
+        (mode === 'imu' && imu) ||
         (mode === 'release' && release)
       if (mode === 'release' && ['L01-Cuna', 'L02-Tapa', 'A_N20'].includes(name)) o.visible = false
       if ((wire && explode > 0) || (g === 'extension' && progress < 1)) o.visible = false
@@ -462,8 +487,16 @@ async function start() {
     renderer.render(scene, camera)
   }
   function view(id, instant = false) {
-    const to = mode === 'release' ? V(0, 0, 28) : V()
-    const aim = V(...(mode === 'release' && id === 'iso' ? [0.6, -0.7, 1] : views[id])).normalize()
+    const to =
+      mode === 'imu'
+        ? V(-4, 11, 20)
+        : mode === 'gps'
+          ? V(0, 11, 6 + explode * 20)
+          : mode === 'release'
+            ? V(0, 0, 28)
+            : V()
+    const focus = { release: [0.6, -0.7, 1], gps: [0.93, 0.48, 0.88], imu: [-1, 0.16, 0.3] }
+    const aim = V(...((id === 'iso' && focus[mode]) || views[id])).normalize()
     const dir = camera.position.clone().sub(controls.target).normalize()
     if (instant || reduced.matches) {
       transition = null
@@ -512,6 +545,14 @@ async function start() {
     clearSelection()
     motors(false)
     mode = value
+    if (mode === 'gps' || mode === 'imu') {
+      progress = 1
+      explode = 0
+      if (mode === 'imu') {
+        selected = parts.find((p) => p.name === 'FC_IMU')?.mesh
+        selected?.material.emissive.setHex(0x986500)
+      }
+    }
     select(modes, 'part', mode)
     $('part-info').textContent = messages[mode]
     spin(false)
@@ -558,7 +599,7 @@ async function start() {
     motors(false)
     play(false)
     clearSelection()
-    if (mode === 'release' || mode === 'boards') modeChange('all')
+    if (!['all', 'frame'].includes(mode)) modeChange('all')
     geometry()
   }
   $('motors').onclick = () => {
@@ -571,7 +612,7 @@ async function start() {
     showPropellers = true
     progress = 1
     explode = 0
-    if (mode === 'release' || mode === 'boards') modeChange('all')
+    if (!['all', 'frame'].includes(mode)) modeChange('all')
     geometry()
     motors(true)
   }
@@ -580,7 +621,7 @@ async function start() {
       play(false)
       return
     }
-    if (mode === 'boards' || mode === 'release') modeChange('all')
+    if (!['all', 'frame'].includes(mode)) modeChange('all')
     if (progress >= 1) progress = 0
     explode = 0
     play(true)
@@ -590,7 +631,7 @@ async function start() {
     clearSelection()
     motors(false)
     const value = Number(opening.value)
-    if (mode === 'boards' || (mode === 'release' && value > 28)) modeChange('all')
+    if (['gps', 'imu', 'boards'].includes(mode) || (mode === 'release' && value > 28)) modeChange('all')
     progress = value / 100
     explode = 0
     play(false)
@@ -599,7 +640,9 @@ async function start() {
   separate.oninput = () => {
     clearSelection()
     motors(false)
-    explode = Number(separate.value) / 100
+    const wanted = Number(separate.value) / 100
+    if (mode === 'gps' || mode === 'imu') modeChange('all')
+    explode = wanted
     progress = 1
     play(false)
     geometry()
@@ -669,6 +712,10 @@ async function start() {
   play(false)
   geometry()
   view('iso', true)
+  if (['#gps', '#imu'].includes(location.hash)) {
+    modeChange(location.hash.slice(1))
+    view('iso', true)
+  }
   renderer.render(scene, camera)
   host.setAttribute('aria-busy', 'false')
   root.classList.add('ready')

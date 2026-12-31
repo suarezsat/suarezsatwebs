@@ -6,7 +6,7 @@
     <title>Diseño 3D del dron | SuarezSat</title>
     <meta
       name="description"
-      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R2. Explora sus brazos, su electrónica y el mecanismo de liberación."
+      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R4. Explora sus brazos, su electrónica y el mecanismo de liberación."
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Diseño 3D del dron | SuarezSat" />
     <meta
       property="og:description"
-      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R2. Explora sus brazos, su electrónica y el mecanismo de liberación."
+      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R4. Explora sus brazos, su electrónica y el mecanismo de liberación."
     />
     <meta
       property="og:image:alt"
@@ -31,8 +31,8 @@
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css" />
     <script defer src="assets/js/main.js"></script>
-    <link rel="modulepreload" href="assets/3d/viewer.js" />
-    <script type="module" src="assets/js/launch.js"></script>
+    <link rel="modulepreload" href="assets/3d/viewer.js?v=r4" />
+    <script type="module" src="assets/js/launch.js?v=r4"></script>
   </head>
   <body id="top" class="page-modelo">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -95,12 +95,12 @@
         <div class="wrap">
           <div class="studio-top">
             <div>
-              <div class="eyebrow">Prototipo en desarrollo · V12.8 R2</div>
+              <div class="eyebrow">Prototipo en desarrollo · V12.8 R4</div>
               <h1>Diseño 3D<span>.</span></h1>
             </div>
             <p>
-              Vista de exposición con cuatro motores y hélices. El despliegue se muestra sin las hélices y aún
-              debe probarse en el prototipo.
+              Explora la antena GPS vertical y los cuatro motores de la R4. La apertura se representa sin
+              hélices y está pendiente de ensayo.
             </p>
           </div>
           <div class="workbench" id="viewer">
@@ -109,7 +109,7 @@
                 <img
                   class="poster"
                   src="assets/visual/portada.webp"
-                  alt="Prototipo del equipo con los cuatro motores y las hélices"
+                  alt="Prototipo R4 con la antena GPS vertical en el extremo y cuatro motores con hélices"
                   decoding="async"
                 />
               </div>
@@ -224,7 +224,9 @@
                   <button data-part="all" aria-pressed="true">Completo</button
                   ><button data-part="frame" aria-pressed="false">Estructura</button
                   ><button data-part="boards" aria-pressed="false">Electrónica</button
-                  ><button data-part="release" aria-pressed="false">Liberador</button>
+                  ><button data-part="release" aria-pressed="false">Liberador</button
+                  ><button data-part="gps" aria-pressed="false">Antena GPS</button
+                  ><button data-part="imu" aria-pressed="false">Giroscopio</button>
                 </div>
                 <p id="part-info" aria-live="polite">
                   Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la
@@ -294,7 +296,8 @@
                   ><button data-still="banco" aria-pressed="false">Sin hélices</button
                   ><button data-still="plegado" aria-pressed="false">Plegado</button
                   ><button data-still="despiece" aria-pressed="false">Despiece</button
-                  ><button data-still="inferior" aria-pressed="false">Inferior</button>
+                  ><button data-still="inferior" aria-pressed="false">Inferior</button
+                  ><button data-still="gps" aria-pressed="false">Antena GPS</button>
                 </div>
               </div>
             </aside>
@@ -312,7 +315,7 @@
               <div class="eyebrow">Lectura del modelo</div>
               <h2>Cómo se abre</h2>
               <p>
-                En la revisión R2 los dos pares de brazos giran 90°. Los mostramos por turnos para que se
+                En la revisión R4 los dos pares de brazos giran 90°. Los mostramos por turnos para que se
                 distinga cada movimiento. Ocultamos los cables móviles al plegar o separar las piezas.
               </p>
               <a class="textlink" href="mission.html"
@@ -374,8 +377,8 @@
               <div class="eyebrow">Vista de exposición</div>
               <h2>Cuatro motores, dos sentidos de giro</h2>
               <p>
-                Cada brazo lleva un motor EX1204 y una hélice de plástico rojo translúcido de tres pulgadas.
-                Las parejas diagonales giran en sentidos opuestos. Puedes detenerlas para examinar las palas.
+                Cada brazo lleva un motor EX1204 y una hélice de tres pulgadas. Las parejas diagonales giran
+                en sentidos opuestos. Puedes detenerlas para examinar las palas.
               </p>
               <p>
                 El modelo usa alzas de exposición para que las hélices pasen por encima del cuerpo. Esta
@@ -396,30 +399,34 @@
           </div>
         </div>
       </section>
-      <section class="band dark reverse">
+      <section class="band dark reverse evolution" id="evolucion">
         <div class="wrap">
           <div class="split">
             <div>
               <figure class="figure macro">
                 <img
                   class=""
-                  src="assets/visual/circuito.webp"
-                  alt="Detalle del montaje de la electrónica"
+                  src="assets/visual/gps.webp"
+                  alt="Detalle de la antena vertical sobre el extremo del dron R4"
                   loading="lazy"
                   decoding="async"
                 />
               </figure>
             </div>
             <div>
-              <div class="eyebrow">Revisión V12.8 R2</div>
-              <h2>Qué ha cambiado</h2>
+              <div class="eyebrow">Evolución del prototipo · V12.8 R4</div>
+              <h2>Qué ha cambiado<span>.</span></h2>
+              <div class="orientation-note" aria-hidden="true">
+                <i></i>Vertical <b>↷ 90°</b> <i></i> Horizontal
+              </div>
               <p>
-                Hemos revisado la placa central para alojar el módulo de radio LoRa E28 y la cuna inferior
-                para sujetar el sensor de distancia VL53. Ambos cambios se pueden inspeccionar en el modelo.
+                Pasamos de un diseño vertical a uno horizontal. Giramos 90° el cuerpo del dron para distribuir
+                dos brazos a cada lado y orientar la cámara hacia el suelo.
               </p>
               <p>
-                Esta vista omite el conjunto de antena GPS exterior. Los cables son orientativos y el diseño
-                puede cambiar tras las pruebas.
+                Al cambiar de orientación, redistribuimos la electrónica y diseñamos un sistema para plegar
+                los cuatro brazos contra el cuerpo. En la R4, la antena GPS va en vertical en uno de los
+                extremos.
               </p>
               <a class="textlink" href="avances.html"
                 >Seguir la evolución
