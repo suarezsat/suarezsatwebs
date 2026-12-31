@@ -1,5 +1,21 @@
 // Las portadas son locales. El reproductor oficial se solicita solo al pulsar una.
 ;(() => {
+  const filters = document.querySelector('.reel-filters')
+  if (filters) {
+    const choices = filters.querySelectorAll('button[data-window]')
+    const posts = document.querySelectorAll('#reel-grid [data-period]')
+    const dates = filters.querySelector('#reel-period')
+    const selectPeriod = (period) => {
+      for (const choice of choices)
+        choice.setAttribute('aria-pressed', String(choice.dataset.window === period))
+      for (const post of posts) post.hidden = !post.dataset.period.split(' ').includes(period)
+      dates.textContent = period === 'year' ? 'Enero a diciembre de 2026' : 'Septiembre a diciembre de 2026'
+    }
+    for (const choice of choices) choice.addEventListener('click', () => selectPeriod(choice.dataset.window))
+    selectPeriod('year')
+    filters.hidden = false
+  }
+
   const player = document.getElementById('reel-player')
   if (!player?.showModal) return
   const label = document.getElementById('reel-label')
