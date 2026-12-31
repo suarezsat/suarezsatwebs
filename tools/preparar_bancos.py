@@ -50,6 +50,9 @@ def paquete(ruta, altura, recorrido):
             agregar(hijo, xyz)
         if 'mesh' not in nodo:
             return
+        # La llave A75 bloquea el cardán. Los bancos se muestran en movimiento.
+        if nodo['name'] == 'A75':
+            return
         grupo = nodo['extras']['grupo']
         if grupo in ('avion', 'dron'):
             raise ValueError('Utilizar el banco sin dron')
