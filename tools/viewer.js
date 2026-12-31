@@ -719,8 +719,10 @@ async function start() {
   renderer.render(scene, camera)
   host.setAttribute('aria-busy', 'false')
   root.classList.add('ready')
+  return parts
 }
-start().catch((error) => {
+export { createBench } from './bancos.js'
+export const drone = start().catch((error) => {
   console.warn('Visor 3D', error.message)
   fallback()
 })

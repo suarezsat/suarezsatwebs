@@ -1,5 +1,5 @@
 // The static views remain usable even if the 3D bundle fails to transfer.
-import('../3d/viewer.js?v=r4').catch(() => {
+import('../3d/viewer.js?v=r4b').catch(() => {
   const root = document.getElementById('viewer')
   root.classList.add('failed')
   document.getElementById('busy').textContent = 'Vista en imágenes'

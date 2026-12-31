@@ -31,8 +31,9 @@
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css" />
     <script defer src="assets/js/main.js"></script>
-    <link rel="modulepreload" href="assets/3d/viewer.js?v=r4" />
-    <script type="module" src="assets/js/launch.js?v=r4"></script>
+    <link rel="modulepreload" href="assets/3d/viewer.js?v=r4b" />
+    <script type="module" src="assets/js/launch.js?v=r4b"></script>
+    <script type="module" src="assets/js/bancos.js"></script>
   </head>
   <body id="top" class="page-modelo">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -99,8 +100,10 @@
               <h1>Diseño 3D<span>.</span></h1>
             </div>
             <p>
-              Explora la antena GPS vertical y los cuatro motores de la R4. La apertura se representa sin
-              hélices y está pendiente de ensayo.
+              Explora la R4 con su antena GPS y sus cuatro motores.
+              <a class="to-rigs" href="#bancos"
+                >Ir a los bancos giroscópicos <span aria-hidden="true">↓</span></a
+              >
             </p>
           </div>
           <div class="workbench" id="viewer">
@@ -443,6 +446,186 @@
                   <path d="M4 12h16m-7-7 7 7-7 7" /></svg
               ></a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bancos" class="band rigs" aria-labelledby="rig-title">
+        <div class="wrap">
+          <div class="rig-intro">
+            <div>
+              <div class="eyebrow">Pruebas en tierra</div>
+              <h2 id="rig-title">Bancos giroscópicos<span>.</span></h2>
+            </div>
+            <p>
+              ¿Cómo probamos un giro sin soltar el dron? Diseñamos un soporte articulado, el cardán, que lo
+              mantiene sujeto mientras se inclina. Estas son nuestras propuestas para el taller.
+            </p>
+          </div>
+          <div class="rig-list" role="group" aria-label="Elige un banco de ensayo">
+            <button
+              type="button"
+              data-rig="giro"
+              aria-pressed="true"
+              aria-controls="rig-panel"
+              data-name="Base de giro"
+              data-explain="El cabeceo sube o baja el morro. El alabeo inclina el dron de lado. La guiñada cambia hacia dónde apunta."
+              data-alt="Dron sin hélices dentro del cardán de tres ejes sobre su base baja"
+            >
+              Giro</button
+            ><button
+              type="button"
+              data-rig="mesa"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Trípode de sobremesa"
+              data-explain="El mismo cardán se apoya en tres patas. Una columna deslizante permite combinar los giros con un recorrido vertical de 27 cm."
+              data-alt="Trípode con columna vertical y el cardán del dron en el extremo superior"
+            >
+              Trípode</button
+            ><button
+              type="button"
+              data-rig="borde"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Fijación al borde"
+              data-explain="El soporte se sujeta al canto de una mesa. La guía pasa por debajo del tablero y deja libres 27 cm para que el dron suba y baje."
+              data-alt="Soporte de borde con el cardán encima de la mordaza y la guía bajo ella"
+            >
+              Borde de mesa</button
+            ><button
+              type="button"
+              data-rig="cuerdas"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Doble cuerda"
+              data-explain="En este diseño el dron cuelga de un puente que se desliza por dos cuerdas. Mueve la altura para ver cómo se desplaza el conjunto."
+              data-alt="Puente que sostiene el cardán entre dos cuerdas verticales"
+            >
+              Doble cuerda</button
+            ><button
+              type="button"
+              data-rig="xyz"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Banco XYZ"
+              data-explain="Dos guías superiores llevan el dron de lado a lado y un carro regula la altura. El recorrido previsto es de 64 × 64 cm en planta y 107 cm en vertical."
+              data-alt="Estructura del banco XYZ, con el dron suspendido del carro central"
+            >
+              XYZ</button
+            ><button
+              type="button"
+              data-rig="oblicuo"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Suspensión oblicua"
+              data-explain="Dos arcos conectan el dron con un hilo inclinado que pasa por poleas. Alterna entre el detalle del anclaje y la vista completa para seguir el recorrido del hilo."
+              data-alt="Arcos de sujeción de la R4 conectados al hilo oblicuo de la variante B11"
+            >
+              Guía oblicua</button
+            ><button
+              type="button"
+              data-rig="vertical"
+              aria-pressed="false"
+              aria-controls="rig-panel"
+              data-name="Suspensión vertical"
+              data-explain="En esta variante los puntos de sujeción están uno encima del otro. El hilo vuelve por un lateral y nos permite comparar esta disposición con la guía oblicua."
+              data-alt="Arcos de sujeción de la R4 con el hilo vertical de la variante B11"
+            >
+              Guía vertical
+            </button>
+          </div>
+          <div class="rig-panel" id="rig-panel">
+            <div class="rig-stage" id="rig-stage">
+              <div class="rig-art" aria-hidden="true"></div>
+              <div id="rig-space">
+                <img
+                  id="rig-still"
+                  loading="lazy"
+                  decoding="async"
+                  width="1440"
+                  height="1200"
+                  src="assets/visual/banco-giro.webp"
+                  alt="Dron sin hélices dentro del cardán de tres ejes sobre su base baja"
+                />
+              </div>
+              <span class="rig-code" id="rig-code">B10 · 01 / 07</span>
+              <div class="rig-nav" hidden>
+                <button id="rig-plus" type="button" aria-label="Acercar el banco" title="Acercar">+</button>
+                <button id="rig-minus" type="button" aria-label="Alejar el banco" title="Alejar">−</button>
+                <button id="rig-reset" type="button" aria-label="Restablecer el banco" title="Restablecer">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 11a9 9 0 1 1 3 8M3 4v7h7" />
+                  </svg>
+                </button>
+              </div>
+              <button type="button" class="rig-frame" id="rig-frame" hidden>Ver el dron</button>
+            </div>
+            <div class="rig-side">
+              <div aria-live="polite" aria-atomic="true">
+                <h3 id="rig-name">Base de giro</h3>
+                <p id="rig-desc">
+                  El cabeceo sube o baja el morro. El alabeo inclina el dron de lado. La guiñada cambia hacia
+                  dónde apunta.
+                </p>
+              </div>
+              <p id="rig-state" role="status">Vista del diseño</p>
+              <div id="rig-controls" hidden>
+                <div id="rig-axes">
+                  <div class="slider" data-axis="pitch">
+                    <label for="rig-pitch">Cabeceo</label
+                    ><span id="rig-pitch-value" aria-hidden="true">0°</span
+                    ><input id="rig-pitch" type="range" min="-60" max="60" value="0" step="1" />
+                  </div>
+                  <div class="slider" data-axis="roll">
+                    <label for="rig-roll">Alabeo</label><span id="rig-roll-value" aria-hidden="true">0°</span
+                    ><input id="rig-roll" type="range" min="-60" max="60" value="0" step="1" />
+                  </div>
+                  <div class="slider" data-axis="yaw">
+                    <label for="rig-yaw">Guiñada</label><span id="rig-yaw-value" aria-hidden="true">0°</span
+                    ><input id="rig-yaw" type="range" min="-180" max="180" value="0" step="1" />
+                  </div>
+                  <div class="slider" data-axis="lift">
+                    <label for="rig-lift">Altura</label
+                    ><span id="rig-lift-value" aria-hidden="true">0 mm</span
+                    ><input id="rig-lift" type="range" min="0" max="270" value="0" step="1" />
+                  </div>
+                  <div class="slider" data-axis="cross">
+                    <label for="rig-cross">Desplazamiento X</label
+                    ><span id="rig-cross-value" aria-hidden="true">0 mm</span
+                    ><input id="rig-cross" type="range" min="-320" max="320" value="0" step="1" />
+                  </div>
+                  <div class="slider" data-axis="depth">
+                    <label for="rig-depth">Desplazamiento Y</label
+                    ><span id="rig-depth-value" aria-hidden="true">0 mm</span
+                    ><input id="rig-depth" type="range" min="-320" max="320" value="0" step="1" />
+                  </div>
+                </div>
+                <p id="rig-limit" hidden>Sube a 100 mm para habilitar las inclinaciones.</p>
+                <button type="button" class="btn primary" id="rig-animate" aria-pressed="false">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M5 3v18l15-9Z" />
+                  </svg>
+                  <span>Ver movimiento</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="rig-foot">
+            <p>Mostramos la R4 sin hélices. Son simulaciones de diseño, pendientes de ensayo.</p>
+            <a href="multimedia.html#telemetria" class="textlink"
+              >Comparar con un vuelo real <span aria-hidden="true">→</span></a
+            >
           </div>
         </div>
       </section>

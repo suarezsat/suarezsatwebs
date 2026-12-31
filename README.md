@@ -29,3 +29,17 @@ Para regenerar esta revisión desde los originales del taller, ejecuta `python t
 Si cambia el diseño, revisa los nombres de las piezas, las dimensiones, los ejes, los sentidos de giro y la secuencia del liberador antes de adaptar el empaquetador. Actualiza también las vistas estáticas, las secuencias de giro y apertura, la ficha de patrocinio, la imagen para redes y la identificación de versión en las páginas. Comprueba el visor con ratón, teclado y gestos, en vertical y en horizontal, y verifica las vistas alternativas sin WebGL 2.
 
 Las bibliotecas de visualización son Three.js y fflate. Las licencias se conservan en `assets/3d` y las de tipografía en `assets/fonts`.
+
+## Bancos del taller
+
+La sección `modelo.html#bancos` representa las bases B10 de giro, trípode, borde de mesa, doble cuerda y XYZ, además de las suspensiones oblicua y vertical de B11. Las láminas son renders del conjunto con la R4 en seco. Se puede cambiar de lámina aunque no funcione WebGL. El visor adicional se inicia al acercarse a esta sección, reutiliza la malla del dron y pide solo el banco seleccionado.
+
+Para preparar las siete geometrías de exposición ejecuta `python tools/preparar_bancos.py <carpeta-CAD10> <carpeta-SuarezSat-B11-XYZ>`. Se importa cada banco sin el dron antiguo. El programa comprueba las alturas de los pivotes de los B10. Al cambiar una revisión, verifica recorridos, grupos de piezas y puntos de anclaje en `tools/bancos.js`, sustituye las siete vistas en `assets/visual` y revisa los controles en `assets/js/bancos.js`. Ejecuta la misma compilación del visor con npm. El identificador de versión de `viewer.js` debe coincidir en `modelo.html`, `assets/js/launch.js` y `assets/js/bancos.js`.
+
+La animación de B10 ilustra los grados de libertad del diseño. En B11 se mueve la cámara alrededor del anclaje y del sistema de poleas. La reproducción de telemetría de Multimedia procede de otro ensayo.
+
+## Clasificación y vídeos
+
+La clasificación del primer entregable «Idea» de Samsung está en `avances.html#samsung`, además del diario dinámico. Al actualizarla, distingue cada fase de la clasificación final y comprueba la referencia de portada, el equipo y la ficha de patrocinio.
+
+Los destacados de `multimedia.html#instagram` se seleccionaron por visualizaciones de los seis reels publicados del 19 al 21 de diciembre de 2026. La fecha de consulta figura junto a la selección. Los contadores son una instantánea. Para cambiarlos actualiza el texto y su etiqueta accesible a la vez. Usa la URL pública del reel, su portada y una explicación breve. Mantén el enlace al original cuando cambie el reproductor. El navegador solo solicita el reproductor de Instagram al pulsar una portada.
