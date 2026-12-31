@@ -26,7 +26,7 @@ La presentación V12.8 R4 combina la estructura de ensayo y el conjunto de expos
 
 Para regenerar esta revisión desde los originales del taller, ejecuta `python tools/preparar_r4.py` con las rutas del montaje en seco y del archivo de alzas, en ese orden. El programa comprueba que ambas fuentes corresponden a esta revisión. Conserva los archivos de fabricación y los originales fuera del repositorio público. La vista web entrega geometría al navegador para que pueda dibujarla.
 
-Si cambia el diseño, revisa los nombres de las piezas, las dimensiones, los ejes, los sentidos de giro y la secuencia del liberador antes de adaptar el empaquetador. Actualiza también las vistas estáticas, las secuencias de giro y apertura, la ficha de patrocinio, la imagen para redes y la identificación de versión en las páginas. Comprueba el visor con ratón, teclado y gestos, en vertical y en horizontal, y verifica las vistas alternativas sin WebGL 2.
+Si cambia el diseño, revisa los nombres de las piezas, las dimensiones, los ejes, los sentidos de giro y la secuencia del liberador antes de adaptar el empaquetador. Actualiza también las vistas estáticas, el plano de líneas de la portada y la página de contacto, las secuencias de giro y apertura, la ficha de patrocinio, la imagen para redes y la identificación de versión en las páginas. Comprueba el visor con ratón, teclado y gestos, en vertical y en horizontal, y verifica las vistas alternativas sin WebGL 2.
 
 Las bibliotecas de visualización son Three.js y fflate. Las licencias se conservan en `assets/3d` y las de tipografía en `assets/fonts`.
 

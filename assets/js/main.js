@@ -55,6 +55,7 @@
       ['portada', 'Desplegado'],
       ['plegado', 'Plegado'],
       ['despiece', 'Despiece'],
+      ['plano', 'Plano'],
     ]
     const spin = $('#hero-spin'),
       photo = air.querySelector('img'),
@@ -117,8 +118,12 @@
           source.srcset = 'assets/visual/' + (n === 0 ? 'movil' : src) + '.webp'
           photo.src = 'assets/visual/' + src + '.webp'
           photo.alt = n === 0 ? alt : 'Prototipo SuarezSat · ' + label
-          air.href = 'modelo.html' + ['', '#plegado', '#despiece'][n]
-          $('#shot').textContent = '0' + (n + 1) + ' / 03   ' + label
+          air.href = 'modelo.html' + (['plegado', 'despiece'].includes(src) ? '#' + src : '')
+          air.dataset.vista = src
+          const mobileLabel = $('.small-shot')
+          if (mobileLabel) mobileLabel.textContent = label
+          $('#shot').textContent =
+            String(n + 1).padStart(2, '0') + ' / ' + String(frames.length).padStart(2, '0') + '   ' + label
           if (!reduced.matches)
             pic.animate(
               [
