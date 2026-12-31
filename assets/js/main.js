@@ -187,9 +187,66 @@
       topic = q.get('motivo'),
       level = q.get('nivel')
     if ([...motivo.options].some((o) => o.value === topic)) motivo.value = topic
-    if (topic === 'patrocinio' && ['25', '75', '150', '300'].includes(level))
-      $('#mensaje').value =
-        'Hola, nos gustaría conocer las condiciones de la colaboración de ' + level + ' € con SuarezSat. '
+    const support = $('#colaboracion')
+    const donation = $('#aportacion')
+    const tier = $('#opt-orbit')
+    const benefits = $('#opt-level')
+    const logo = $('#opt-logo')
+    const logoBox = logo.querySelector('input')
+    const message = $('#mensaje')
+    const orbits = [
+      {
+        min: 100,
+        name: 'Órbita Alta',
+        benefit: 'Visibilidad en todos los canales y opción de solicitar el logo en el paracaídas y el dron.',
+      },
+      { min: 50, name: 'Órbita Media', benefit: 'Banner de apoyo y logo en todos nuestros canales.' },
+      { min: 10, name: 'Órbita Baja', benefit: 'Tu nombre en el banner de apoyo.' },
+    ]
+    // Los enlaces de fichas anteriores también seleccionan la órbita vigente.
+    if (
+      topic === 'patrocinio' &&
+      level &&
+      /^\d{1,8}(?:[.,]\d{1,2})?$/.test(level) &&
+      Number(level.replace(',', '.')) > 0
+    )
+      donation.value = level.replace(',', '.')
+    let suggested = ''
+    const euros = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 })
+    function updateSupport() {
+      const active = ['patrocinio', 'donaciones'].includes(motivo.value)
+      support.hidden = !active
+      support.disabled = !active
+      $('#news-info').hidden = motivo.value !== 'newsletter'
+      const value = donation.valueAsNumber
+      const valid = active && donation.validity.valid && value > 0
+      const orbit = valid ? orbits.find((item) => value >= item.min) : null
+      tier.value = orbit?.name || ''
+      tier.disabled = !orbit
+      benefits.textContent = orbit
+        ? orbit.name + ' · ' + orbit.benefit
+        : valid
+          ? 'Puedes aportar la cantidad que quieras. Las órbitas empiezan en 10 €.'
+          : ''
+      logo.hidden = !orbit || orbit.min !== 100
+      logoBox.disabled = logo.hidden
+      if (logo.hidden) logoBox.checked = false
+      let next = ''
+      if (motivo.value === 'patrocinio' && orbit)
+        next =
+          'Hola, nos gustaría colaborar con SuarezSat con una aportación de ' +
+          euros.format(value) +
+          ' € (' +
+          orbit.name +
+          '). ¿Cuáles son los siguientes pasos?'
+      if (motivo.value === 'newsletter')
+        next = 'Hola, colaboro con SuarezSat y me gustaría recibir la newsletter del equipo en este correo.'
+      if (message.value === suggested) message.value = next
+      suggested = next
+    }
+    motivo.addEventListener('change', updateSupport)
+    donation.addEventListener('input', updateSupport)
+    updateSupport()
     if (q.get('enviado') === '1') {
       const confirmation = $('.notice')
       confirmation.hidden = false

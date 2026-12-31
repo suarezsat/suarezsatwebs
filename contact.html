@@ -29,8 +29,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=7" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=8" />
+    <script defer src="assets/js/main.js?v=5"></script>
   </head>
   <body id="top" class="page-contact">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -185,6 +185,7 @@
                 <select id="motivo" name="motivo" required>
                   <option value="">Selecciona una opción</option>
                   <option value="patrocinio">Patrocinio y colaboración</option>
+                  <option value="newsletter">Newsletter de patrocinadores</option>
                   <option value="dudas">Dudas sobre la misión</option>
                   <option value="donaciones">Donaciones y crowdfunding</option>
                   <option value="voluntariado">Quiero ser mentor/a</option>
@@ -192,6 +193,45 @@
                   <option value="otros">Otros</option>
                 </select>
 
+                <fieldset class="support-options" id="colaboracion" hidden disabled>
+                  <legend>Tu colaboración</legend>
+                  <label for="aportacion">Aportación prevista en euros <span>(opcional)</span></label>
+                  <input
+                    id="aportacion"
+                    name="Aportación en euros"
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Importe en €"
+                    inputmode="decimal"
+                    aria-describedby="opt-level"
+                  />
+                  <p id="opt-level" role="status"></p>
+                  <input type="hidden" name="Órbita" id="opt-orbit" disabled />
+                  <label class="opt-in" id="opt-logo" hidden
+                    ><input
+                      type="checkbox"
+                      name="Logo en el paracaídas y en el dron"
+                      value="Me interesa solicitarlo"
+                      disabled
+                    /><span
+                      >Me interesa optar a que nuestro logo aparezca en el paracaídas y en el dron.</span
+                    ></label
+                  >
+                  <label class="opt-in"
+                    ><input
+                      type="checkbox"
+                      name="Newsletter"
+                      value="Solicito el alta en la newsletter"
+                    /><span
+                      >Quiero recibir la newsletter de SuarezSat con los avances y las pruebas del dron.</span
+                    ></label
+                  >
+                </fieldset>
+                <p id="news-info" hidden>
+                  El equipo gestiona la newsletter por correo. Indica en el mensaje si quieres recibirla o
+                  darte de baja.
+                </p>
                 <label for="mensaje">Mensaje</label>
                 <textarea
                   id="mensaje"
