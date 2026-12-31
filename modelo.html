@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Diseño 3D del dron | SuarezSat</title>
+    <meta
+      name="description"
+      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R2. Explora sus brazos, su electrónica y el mecanismo de liberación."
+    />
+    <meta name="theme-color" content="#07192c" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SuarezSat" />
+    <meta property="og:title" content="Diseño 3D del dron | SuarezSat" />
+    <meta
+      property="og:description"
+      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R2. Explora sus brazos, su electrónica y el mecanismo de liberación."
+    />
+    <meta
+      property="og:image:alt"
+      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.suarezsat.es/modelo.html" />
+    <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script defer src="assets/js/main.js"></script>
+    <link rel="modulepreload" href="assets/3d/viewer.js" />
+    <script type="module" src="assets/js/launch.js"></script>
+  </head>
+  <body id="top" class="page-modelo">
+    <a href="#main-content" class="skip">Saltar al contenido</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+          ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+        /></a>
+        <nav id="nav" aria-label="Navegación principal">
+          <a href="mission.html">Misión</a><a href="spark.html">Spark</a
+          ><a href="modelo.html" aria-current="page">Diseño 3D</a><a href="team.html">Equipo</a
+          ><a href="avances.html">Avances</a><a href="multimedia.html">Multimedia</a
+          ><a href="sponsors.html">Patrocinadores</a
+          ><span class="mobile-links"
+            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          >
+        </nav>
+        <a class="btn primary compact" href="crowdfunding.html"
+          >Apóyanos
+          <svg
+            class="icon i-up"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación">
+          <svg
+            class="icon i-menu"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h18M3 16h18" /></svg
+          ><svg
+            class="icon i-x"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="studio">
+        <div class="wrap">
+          <div class="studio-top">
+            <div>
+              <div class="eyebrow">Prototipo en desarrollo · V12.8 R2</div>
+              <h1>Diseño 3D<span>.</span></h1>
+            </div>
+            <p>
+              Vista de exposición con cuatro motores y hélices. El despliegue se muestra sin las hélices y aún
+              debe probarse en el prototipo.
+            </p>
+          </div>
+          <div class="workbench" id="viewer">
+            <div class="viewport">
+              <div id="canvas-host" aria-busy="true">
+                <img
+                  class="poster"
+                  src="assets/visual/portada.webp"
+                  alt="Prototipo del equipo con los cuatro motores y las hélices"
+                  decoding="async"
+                />
+              </div>
+              <div id="phase" hidden></div>
+              <div id="selection" role="status" hidden></div>
+              <div id="cam-tools" class="when-ready">
+                <button type="button" class="round" id="zoom-in" aria-label="Acercar" title="Acercar">
+                  <svg
+                    class="icon i-plus"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14M12 5v14" />
+                  </svg></button
+                ><button type="button" class="round" id="zoom-out" aria-label="Alejar" title="Alejar">
+                  <svg
+                    class="icon i-minus"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12h14" />
+                  </svg></button
+                ><button
+                  type="button"
+                  class="round"
+                  id="home"
+                  aria-label="Restablecer vista y piezas"
+                  title="Restablecer vista y piezas"
+                >
+                  <svg
+                    class="icon i-fit"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2v4m0 12v4M2 12h4m12 0h4M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0" />
+                  </svg></button
+                ><button
+                  type="button"
+                  class="round"
+                  id="spin"
+                  aria-label="Giro automático"
+                  title="Giro automático"
+                >
+                  <svg
+                    class="icon i-rotate"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10A8.5 8.5 0 1 1 5 17M4 4v6h6" />
+                  </svg></button
+                ><button
+                  type="button"
+                  class="round"
+                  id="expand"
+                  aria-label="Pantalla completa"
+                  title="Pantalla completa"
+                >
+                  <svg
+                    class="icon i-cross"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="orientation when-ready" role="group" aria-label="Punto de vista">
+                <button data-angle="iso" aria-pressed="true">3D</button
+                ><button data-angle="top" aria-pressed="false">Superior</button
+                ><button data-angle="side" aria-pressed="false">Lateral</button
+                ><button data-angle="under" aria-pressed="false">Inferior</button>
+              </div>
+              <div id="busy" role="status">Preparando el visor 3D…</div>
+              <noscript>Activa JavaScript para mover el modelo.</noscript>
+            </div>
+            <aside class="dash">
+              <div class="load-panel">
+                <h2>Preparando el modelo</h2>
+                <p>
+                  Cargando las piezas del prototipo. En unos segundos podrás girarlo y ver cómo se abren los
+                  brazos.
+                </p>
+              </div>
+              <div class="when-ready">
+                <h2>Explorar el dron</h2>
+                <div class="segments" role="group" aria-label="Sistemas visibles">
+                  <button data-part="all" aria-pressed="true">Completo</button
+                  ><button data-part="frame" aria-pressed="false">Estructura</button
+                  ><button data-part="boards" aria-pressed="false">Electrónica</button
+                  ><button data-part="release" aria-pressed="false">Liberador</button>
+                </div>
+                <p id="part-info" aria-live="polite">
+                  Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la
+                  vista.
+                </p>
+                <div class="slider">
+                  <label for="opening">Apertura de brazos</label
+                  ><output for="opening" id="opening-value">90°</output
+                  ><input type="range" min="0" max="100" step="1" value="100" id="opening" />
+                  <div class="limits"><span>Plegado</span><span>Abierto</span></div>
+                </div>
+                <button class="btn primary" id="run">
+                  <svg
+                    class="icon i-play"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 4v16l13-8Z" /></svg
+                  ><svg
+                    class="icon i-pause"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 5v14m8-14v14" /></svg
+                  ><span>Ver despliegue</span>
+                </button>
+                <div class="slider">
+                  <label for="separate">Separar piezas</label
+                  ><output for="separate" id="separate-value">0 %</output
+                  ><input type="range" min="0" max="100" value="0" id="separate" />
+                </div>
+                <div class="rotor-controls">
+                  <button class="outline" id="props" title="Mostrar u ocultar hélices">
+                    <span>Sin hélices</span></button
+                  ><button class="outline" id="motors"><span>Girar hélices</span></button>
+                </div>
+                <button class="outline" id="rotate-model">
+                  <svg
+                    class="icon i-rotate"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 10A8.5 8.5 0 1 1 5 17M4 4v6h6" /></svg
+                  ><span>Girar 360°</span>
+                </button>
+              </div>
+              <div class="fallback">
+                <h2>Vistas del diseño</h2>
+                <p>Si tu dispositivo no admite WebGL, explora estas imágenes del mismo prototipo.</p>
+                <div class="segments">
+                  <button data-still="portada" aria-pressed="true">Con hélices</button
+                  ><button data-still="banco" aria-pressed="false">Sin hélices</button
+                  ><button data-still="plegado" aria-pressed="false">Plegado</button
+                  ><button data-still="despiece" aria-pressed="false">Despiece</button
+                  ><button data-still="inferior" aria-pressed="false">Inferior</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+          <p class="hint">
+            Toca una pieza para identificarla. Con teclado, usa las flechas para girar, + y − para el zoom y R
+            para restablecer.
+          </p>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">Lectura del modelo</div>
+              <h2>Cómo se abre</h2>
+              <p>
+                En la revisión R2 los dos pares de brazos giran 90°. Los mostramos por turnos para que se
+                distinga cada movimiento. Ocultamos los cables móviles al plegar o separar las piezas.
+              </p>
+              <a class="textlink" href="mission.html"
+                >Volver a la misión
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+            <div>
+              <div class="rows">
+                <article>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>Liberar</h3>
+                    <p>
+                      El motor N20 acciona el mecanismo de retirada del perno. Puedes aislar la zona con el
+                      botón «Liberador».
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>Deslizar</h3>
+                    <p>
+                      Un muelle desplaza el carro P22 a lo largo de las guías. El recorrido previsto es de 4
+                      mm.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>Abrir</h3>
+                    <p>
+                      Los brazos pivotan con sus motores. La secuencia ilustra el recorrido geométrico y
+                      todavía hay que ensayar la apertura automática.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band pale">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">Vista de exposición</div>
+              <h2>Cuatro motores, dos sentidos de giro</h2>
+              <p>
+                Cada brazo lleva un motor EX1204 y una hélice de plástico rojo translúcido de tres pulgadas.
+                Las parejas diagonales giran en sentidos opuestos. Puedes detenerlas para examinar las palas.
+              </p>
+              <p>
+                El modelo usa alzas de exposición para que las hélices pasen por encima del cuerpo. Esta
+                configuración es ilustrativa y sigue pendiente de validación en vuelo.
+              </p>
+            </div>
+            <div>
+              <figure class="figure macro">
+                <img
+                  class=""
+                  src="assets/visual/motor.webp"
+                  alt="Detalle del motor EX1204, la hélice y el alza de exposición"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band dark reverse">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <figure class="figure macro">
+                <img
+                  class=""
+                  src="assets/visual/circuito.webp"
+                  alt="Detalle del montaje de la electrónica"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div>
+              <div class="eyebrow">Revisión V12.8 R2</div>
+              <h2>Qué ha cambiado</h2>
+              <p>
+                Hemos revisado la placa central para alojar el módulo de radio LoRa E28 y la cuna inferior
+                para sujetar el sensor de distancia VL53. Ambos cambios se pueden inspeccionar en el modelo.
+              </p>
+              <p>
+                Esta vista omite el conjunto de antena GPS exterior. Los cables son orientativos y el diseño
+                puede cambiar tras las pruebas.
+              </p>
+              <a class="textlink" href="avances.html"
+                >Seguir la evolución
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+            ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+          /></a>
+          <p>IES Padre Suárez<br />Granada, Andalucía</p>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
+          ><a href="team.html">Equipo</a>
+        </div>
+        <div>
+          <h2>Comunidad</h2>
+          <a href="avances.html">Avances</a><a href="multimedia.html">Multimedia</a
+          ><a href="sponsors.html">Patrocinadores</a><a href="crowdfunding.html">Apóyanos</a>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <a href="contact.html">Escribe al equipo</a
+          ><a href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a>
+          <div class="social">
+            <a href="https://www.instagram.com/suarezsat_26/" target="_blank" rel="noopener noreferrer"
+              >Instagram
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.tiktok.com/@suarez_sat26" target="_blank" rel="noopener noreferrer"
+              >TikTok
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.youtube.com/@SuarezSat" target="_blank" rel="noopener noreferrer"
+              >YouTube
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap end">
+        <span>© <span id="year">2026</span> SuarezSat</span
+        ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

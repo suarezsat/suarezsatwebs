@@ -1,0 +1,17 @@
+{
+  "name": "suarezsat-visor",
+  "description": "Visor web del prototipo CanSat de SuarezSat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild viewer.js --bundle --minify --format=esm --outfile=../assets/3d/viewer.js"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

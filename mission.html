@@ -1,143 +1,480 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Misión | SuarezSat</title>
-    <link rel="icon" type="image/png" href="assets/media/brand/suarezsat-dark-white.png">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/refinement.css">
-<link rel="stylesheet" href="assets/css/space-play.css">
-<script src="assets/js/site.js" defer></script>
-</head>
-<body>
-<a class="skip-link" href="#main-content">Saltar al contenido</a>
-    <header class="site-header"><div class="container nav"><a class="logo" href="index.html" aria-label="SuarezSat, inicio"><img class="official-brand" src="assets/media/brand/suarezsat-dark-white.png" alt="SuarezSat" width="180" height="65"></a><button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" hidden>Menú <span aria-hidden="true">☰</span></button><nav class="nav-links" id="primary-navigation" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="mission.html" aria-current="page">Misión</a><a href="team.html">Equipo</a><a href="crowdfunding.html">Crowdfunding</a><a href="sponsors.html">Patrocinadores</a><a href="multimedia.html">Multimedia</a><a href="avances.html">Avances</a><a href="contact.html">Contacto</a></nav></div></header>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La misión CanSat | SuarezSat</title>
+    <meta
+      name="description"
+      content="Cómo medimos la atmósfera, recuperamos el CanSat y desarrollamos un dron desplegable para explorar el terreno."
+    />
+    <meta name="theme-color" content="#07192c" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SuarezSat" />
+    <meta property="og:title" content="La misión CanSat | SuarezSat" />
+    <meta
+      property="og:description"
+      content="Cómo medimos la atmósfera, recuperamos el CanSat y desarrollamos un dron desplegable para explorar el terreno."
+    />
+    <meta
+      property="og:image:alt"
+      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.suarezsat.es/mission.html" />
+    <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script defer src="assets/js/main.js"></script>
+  </head>
+  <body id="top" class="page-mission">
+    <a href="#main-content" class="skip">Saltar al contenido</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+          ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+        /></a>
+        <nav id="nav" aria-label="Navegación principal">
+          <a href="mission.html" aria-current="page">Misión</a><a href="spark.html">Spark</a
+          ><a href="modelo.html">Diseño 3D</a><a href="team.html">Equipo</a><a href="avances.html">Avances</a
+          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
+          ><span class="mobile-links"
+            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          >
+        </nav>
+        <a class="btn primary compact" href="crowdfunding.html"
+          >Apóyanos
+          <svg
+            class="icon i-up"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación">
+          <svg
+            class="icon i-menu"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h18M3 16h18" /></svg
+          ><svg
+            class="icon i-x"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+    </header>
     <main id="main-content" tabindex="-1">
-<div class="space-corner" aria-hidden="true"><span>✦</span><i></i><span>✧</span></div>
-        <section class="hero container">
-            <span class="pill">SuarezSat</span>
-            <h1>Nuestra misión CanSat</h1>
+      <section class="intro with-art">
+        <div class="wrap">
+          <div class="intro-text">
+            <div class="eyebrow">CanSat · Segunda edición</div>
+            <h1>De lata a dron<span>.</span></h1>
             <p>
-                SuarezSat es el equipo de Bachillerato del IES Padre Suárez que regresa al concurso CanSat para su segunda edición, tras ser finalista de Andalucía.
-                Nuestro satélite en miniatura se lanzará a 1.100 metros de altura para completar una misión primaria obligatoria
-                y una misión secundaria basada en IA, recuperando los datos tras el descenso.
+              El desafío CanSat de la Agencia Espacial Europea nos plantea construir un satélite del tamaño de
+              una lata. Nosotros queremos que pueda abrir cuatro brazos y explorar el terreno.
             </p>
-                    <div class="hero-decor" aria-hidden="true">
-                <div class="orbit orbit--large"></div>
-                <div class="orbit orbit--medium"></div>
-                <div class="orbit orbit--small"></div>
-                <div class="satellite"></div>
-                <div class="signal"></div>
+            <div class="actions">
+              <a class="btn primary" href="modelo.html"
+                ><svg
+                  class="icon i-cube"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10" />
+                </svg>
+                Explorar en 3D</a
+              ><button type="button" class="playfilm" data-film>
+                <span
+                  ><svg
+                    class="icon i-play"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M6 4v16l13-8Z" /></svg
+                ></span>
+                Ver prueba de vuelo
+              </button>
             </div>
-</section>
-
-        <section class="container section-light">
-<div class="section-constellation" aria-hidden="true"><span>✦</span><span>+</span><span>·</span></div><span class="space-sticker sticker-planet" aria-hidden="true"><span class="planet-ball"></span><span class="planet-ring"></span><span class="sticker-spark">✦</span></span>
-            <h2 data-chapter="01">Misiones del proyecto</h2>
-            <div class="grid grid-2">
-                <div class="card">
-                    <h3>Misión primaria (obligatoria)</h3>
-                    <ul>
-                        <li>Medir presión atmosférica y temperatura durante el descenso.</li>
-                        <li>Transmitir los datos en tiempo real a la estación en tierra.</li>
-                        <li>Calcular la altitud a partir de la presión.</li>
-                    </ul>
-                    <p>Analizamos los datos para estudiar el comportamiento del CanSat durante la misión.</p>
-                </div>
-                <div class="card">
-                    <h3>Misión secundaria (IA)</h3>
-                    <p>
-                        Problema principal: los incendios forestales avanzan más rápido que nuestra capacidad de respuesta.
-                        Nuestra solución es convertir el CanSat en un vigilante autónomo con visión aérea y un cerebro artificial.
-                    </p>
-                    <p>
-                        Capturamos imágenes del terreno y la IA identifica patrones de riesgo, formas humanas, humo o focos de calor
-                        en tiempo real. El objetivo es demostrar una alerta temprana de bajo coste y ayudar a localizar personas perdidas.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Recuperación y reutilización</h3>
-                    <p>
-                        Diseñamos un sistema de paracaídas y localización para garantizar un aterrizaje correcto y poder recuperar el CanSat.
-                    </p>
-                </div>
+          </div>
+          <img
+            class="cut"
+            src="assets/visual/lateral.webp"
+            alt="Vista lateral del diseño en desarrollo"
+            decoding="async"
+          />
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">Misión primaria</div>
+              <h2>Qué medimos al bajar</h2>
+              <p>
+                En el lanzamiento previsto a 1.100 metros, cada lectura nos ayudará a reconstruir el descenso.
+                El CanSat enviará datos por radio a la estación de tierra y guardará una copia a bordo.
+              </p>
+              <a class="textlink" href="multimedia.html#telemetria"
+                >Ver datos de un ensayo
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
             </div>
-        </section>
-
-        <section class="container section-light">
-<div class="section-constellation" aria-hidden="true"><span>✦</span><span>+</span><span>·</span></div><span class="space-sticker sticker-satellite" aria-hidden="true"><svg viewBox="0 0 160 120" fill="none"><path d="M20 30h36v52H20zM104 30h36v52h-36z" fill="#3179d4" stroke="#98ddff" stroke-width="3"/><path d="M32 30v52m12-52v52m72-52v52m12-52v52M20 47h36M20 65h36m48-18h36m-36 18h36" stroke="#a1d9ff"/><path d="M56 55h48" stroke="#ffdc70" stroke-width="6"/><rect x="62" y="35" width="36" height="45" rx="9" fill="#ffe071" stroke="#fff6c8" stroke-width="3"/><circle cx="80" cy="57" r="8" fill="#293965"/><path d="m80 35 10-17m-8-1 15 9M73 86q7 9 14 0m-20 7q13 17 26 0" stroke="#c8b2ff" stroke-width="3" stroke-linecap="round"/></svg><span class="sticker-spark">✧</span></span>
-            <h2 data-chapter="02">Etapas de construcción</h2>
-            <div class="timeline">
-                <article class="timeline-item">
-                    <h3>1 · Diseño de la IA</h3>
-                    <p>Desarrollamos y configuramos la IA, definiendo su funcionamiento y asegurando que cumpla los objetivos del proyecto.</p>
+            <div>
+              <div class="rows">
+                <article>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>Temperatura y presión</h3>
+                    <p>El sensor BME280 registra cómo cambia el aire durante la caída.</p>
+                  </div>
                 </article>
-                <article class="timeline-item">
-                    <h3>2 · Diseño de la lata</h3>
-                    <p>Adaptamos la lata a las necesidades del sistema, cuidando el espacio, la protección y la estructura.</p>
+                <article>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>Altitud</h3>
+                    <p>
+                      Tomamos la presión de partida como referencia para estimar la altura en cada momento.
+                    </p>
+                  </div>
                 </article>
-                <article class="timeline-item">
-                    <h3>3 · Pruebas del proyecto</h3>
-                    <p>Realizamos pruebas para comprobar que todo funciona correctamente y corregir posibles errores.</p>
+                <article>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>Recuperación</h3>
+                    <p>
+                      Hemos medido un descenso de 7,5 m/s con nuestro paracaídas de tela ripstop roja en forma
+                      de cruz. Seguimos probando las uniones.
+                    </p>
+                  </div>
                 </article>
-                <article class="timeline-item">
-                    <h3>4 · Concurso</h3>
-                    <p>Presentamos el proyecto en el concurso CanSat y compartimos resultados y aprendizajes.</p>
-                </article>
+              </div>
             </div>
-        </section>
-
-        <section class="container section-light">
-<div class="section-constellation" aria-hidden="true"><span>✦</span><span>+</span><span>·</span></div>
-            <h2 data-chapter="03">Impacto educativo y social</h2>
-            <div class="grid grid-2">
-                <div class="card">
-                    <h3>Prevención y seguridad</h3>
-                    <p>
-                        Nuestra misión secundaria demuestra cómo una tecnología accesible puede ayudar a la detección temprana
-                        de incendios y a localizar personas en entornos rurales.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Aprendizaje práctico</h3>
-                    <p>
-                        Aplicamos física, programación, electrónica y diseño en un contexto real, trabajando como un equipo técnico.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Trabajo en equipo</h3>
-                    <p>
-                        Coordinamos software, hardware, diseño, comunicación y patrocinio para llevar el proyecto a la competición.
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>Red de apoyo</h3>
-                    <p>
-                        Buscamos la implicación de entidades locales y empresas que apuesten por la juventud granadina.
-                    </p>
-                </div>
+          </div>
+        </div>
+      </section>
+      <section class="band dark reverse">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <figure class="figure blueprint">
+                <img
+                  class=""
+                  src="assets/visual/despiece.webp"
+                  alt="Vista ilustrativa de los conjuntos separados del dron"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </div>
-        </section>
+            <div>
+              <div class="eyebrow">Misión secundaria</div>
+              <h2>Mirar más allá del descenso</h2>
+              <p>
+                Con el paracaídas solo vemos lo que queda debajo de la lata. Queremos que el dron despliegue
+                los brazos y siga una ruta de búsqueda autónoma sobre una zona de riesgo.
+              </p>
+              <p>
+                La cámara fotografiaría el terreno durante el vuelo. Si Spark detecta humo, fuego o una
+                persona, la estación de tierra recibiría un aviso con su ubicación aproximada. Diseñamos
+                nuestras propias piezas y usamos componentes comerciales para mantener bajo el coste.
+              </p>
+              <a class="textlink" href="spark.html"
+                >De la imagen al aviso
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">Pruebas de campo</div>
+              <h2>¿Podemos situar una detección a menos de cinco metros?</h2>
+              <p>
+                Esa es nuestra hipótesis. En los ensayos compararemos la ubicación calculada con la posición
+                real de objetivos conocidos, desde una altura estable de 50 metros.
+              </p>
+              <a class="textlink" href="avances.html"
+                >Seguir los ensayos
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+            <div>
+              <div class="faq">
+                <details>
+                  <summary>
+                    ¿Qué se ha probado ya?<svg
+                      class="icon i-plus"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M12 5v14" />
+                    </svg>
+                  </summary>
+                  <p>
+                    Hemos entrenado Spark, probado varios prototipos de vuelo y medido la velocidad de
+                    descenso del paracaídas. Estamos trabajando en integrar los sistemas.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    ¿Qué falta por validar?<svg
+                      class="icon i-plus"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M12 5v14" />
+                    </svg>
+                  </summary>
+                  <p>
+                    La apertura de los brazos en condiciones de vuelo, el recorrido autónomo, la precisión de
+                    las posiciones y el tiempo que tarda en recibirse cada aviso.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    ¿El dron ya participa en rescates?<svg
+                      class="icon i-plus"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M12 5v14" />
+                    </svg>
+                  </summary>
+                  <p>
+                    Es un prototipo educativo en pruebas. La decisión ante un posible incendio o una búsqueda
+                    corresponde a los profesionales. El uso en competición dependerá de las condiciones y
+                    autorizaciones del desafío.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    ¿Qué lleva dentro?<svg
+                      class="icon i-plus"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M12 5v14" />
+                    </svg>
+                  </summary>
+                  <p>
+                    Una Raspberry Pi Zero 2 W, una controladora SpeedyBee F405, una cámara, sensores, un
+                    módulo de radio y tres celdas de alimentación. Puedes ver su distribución en el visor 3D.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band callband">
+        <div class="wrap">
+          <div class="call">
+            <div>
+              <div class="eyebrow">SuarezSat · Granada</div>
+              <h2>¿Nos ayudas a probarlo?</h2>
+              <p>Buscamos empresas que puedan aportar material, financiación o un espacio de ensayo.</p>
+            </div>
+            <a class="btn primary" href="sponsors.html"
+              >Quiero colaborar
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <dialog id="film" aria-label="Vídeo de la prueba de vuelo">
+        <button aria-label="Cerrar vídeo" class="round" data-close>
+          <svg
+            class="icon i-x"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg></button
+        ><video
+          controls
+          playsinline
+          preload="none"
+          poster="assets/visual/prueba.webp"
+          src="videos_multimedia/ensayo.mp4"
+          aria-label="Prueba de vuelo de un prototipo de SuarezSat"
+        >
+          <track kind="captions" src="videos_multimedia/ensayo.vtt" srclang="es" label="Español" />
+        </video>
+        <p>Ensayo con un prototipo anterior · 00:17</p>
+      </dialog>
     </main>
-
-    <footer class="site-footer"><div class="container footer-grid"><div><a class="logo" href="index.html">SuarezSat<span class="brand-dot">.</span></a><p>Una misión pequeña.<br>Una ambición enorme.</p><span class="footer-location">IES Padre Suárez · Granada</span></div><div><h4 class="footer-title">Explora la misión</h4><a href="mission.html">Nuestro CanSat</a><a href="team.html">El equipo</a><a href="avances.html">Avances del proyecto</a><a href="multimedia.html">Multimedia</a></div><div><h4 class="footer-title">Forma parte</h4><a href="crowdfunding.html">Apoya el próximo despegue</a><a href="sponsors.html">Nuestros patrocinadores</a><a href="contact.html">Hablemos</a></div><div><h4 class="footer-title">Conecta con nosotros</h4><a href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a><a href="https://www.instagram.com/suarezsat_26/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://www.tiktok.com/@suarez_sat26" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></div><div class="container footer-bottom"><span>© <span id="year">2026</span> SuarezSat</span><span>Ciencia, tecnología y equipo.</span><a href="#main-content">Volver arriba ↑</a></div></footer>
-    <script>
-        document.getElementById("year").textContent = new Date().getFullYear();
-        const logopropio = "";
-        const logoLink = document.querySelector("header .logo");
-        const logoImage = logoLink ? logoLink.querySelector(".logo-image") : null;
-        if (logopropio && logoLink && logoImage) {
-            logoLink.classList.add("logo--custom");
-            logoImage.src = logopropio;
-            logoImage.alt = "Logo SuarezSat";
-        }
-
-    </script>
-</body>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+            ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+          /></a>
+          <p>IES Padre Suárez<br />Granada, Andalucía</p>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
+          ><a href="team.html">Equipo</a>
+        </div>
+        <div>
+          <h2>Comunidad</h2>
+          <a href="avances.html">Avances</a><a href="multimedia.html">Multimedia</a
+          ><a href="sponsors.html">Patrocinadores</a><a href="crowdfunding.html">Apóyanos</a>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <a href="contact.html">Escribe al equipo</a
+          ><a href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a>
+          <div class="social">
+            <a href="https://www.instagram.com/suarezsat_26/" target="_blank" rel="noopener noreferrer"
+              >Instagram
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.tiktok.com/@suarez_sat26" target="_blank" rel="noopener noreferrer"
+              >TikTok
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.youtube.com/@SuarezSat" target="_blank" rel="noopener noreferrer"
+              >YouTube
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap end">
+        <span>© <span id="year">2026</span> SuarezSat</span
+        ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
 </html>
-

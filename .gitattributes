@@ -1,0 +1,10 @@
+*.pdf binary
+*.bin binary
+*.mp4 binary
+*.woff2 binary
+*.webp binary
+*.png binary
+*.jpg binary
+
+# JavaScript compilado a partir de tools/viewer.js
+assets/3d/viewer.js text eol=lf -diff linguist-generated=true

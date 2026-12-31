@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.450 --> 00:00:03.850
+Hola, soy Ismael Cuerva, del equipo
+SuarezSat del IES Padre Suárez,
+
+00:00:03.950 --> 00:00:06.950
+encargado de la programación
+y el hardware de todo el equipo.
+
+00:00:07.900 --> 00:00:10.050
+Ahora mismo estoy haciendo
+un análisis de IA
+
+00:00:10.050 --> 00:00:12.950
+con el sistema de IA de YOLO
+y programándolo todo en Python.
+
+00:00:13.050 --> 00:00:15.050
+[Música]
+
+00:00:15.200 --> 00:00:17.200
+Nuestro sistema básico de IA
+consta de dos partes.
+
+00:00:17.250 --> 00:00:19.200
+En el código está el frontend,
+que es la parte visual,
+
+00:00:19.200 --> 00:00:21.250
+lo que nosotros vemos
+cuando estamos haciendo el código,
+
+00:00:21.250 --> 00:00:23.080
+y el dataset, del que hablaré
+a continuación.
+
+00:00:23.280 --> 00:00:25.370
+Primero voy a hablar sobre el frontend.
+
+00:00:26.400 --> 00:00:29.250
+El frontend es una página
+que hemos creado en HTML,
+
+00:00:29.250 --> 00:00:32.200
+diseñada para poder montar
+este dataset nosotros mismos.
+
+00:00:32.200 --> 00:00:34.800
+Aquí se puede ver cómo simulamos
+una imagen de un fuego.
+
+00:00:34.860 --> 00:00:37.430
+Tenemos otro sistema que utiliza
+un dataset ya creado de internet.
+
+00:00:37.430 --> 00:00:39.450
+Es más rápido y útil,
+así que será el que utilizaremos.
+
+00:00:41.000 --> 00:00:42.570
+Nuestro dataset se organiza así.
+
+00:00:42.720 --> 00:00:44.700
+Empezamos introduciendo imágenes.
+
+00:00:44.800 --> 00:00:48.170
+[Música de fondo]
+
+00:00:48.250 --> 00:00:51.100
+Luego estas imágenes se reparten
+en dos zonas diferentes.
+
+00:00:53.400 --> 00:00:56.450
+A la primera la llamaremos «valid»
+y a la segunda, «train».
+
+00:00:57.250 --> 00:01:00.380
+Se reparten en un 20 % en «valid»
+y un 80 % en «train».
+
+00:01:00.570 --> 00:01:03.680
+Si hay cien imágenes, veinte irán
+a «valid» y ochenta a «train».
+
+00:01:04.040 --> 00:01:07.300
+«Train» son las imágenes que usará
+la propia IA para entrenarse.
+
+00:01:08.320 --> 00:01:10.460
+«Valid» son las imágenes de validación
+
+00:01:10.460 --> 00:01:12.750
+con las que comprobará si lo que
+ha entrenado es correcto.
+
+00:01:13.800 --> 00:01:16.110
+Una vez el dataset esté terminado,
+
+00:01:16.110 --> 00:01:18.700
+se podrá pasar a configuración
+para hacer la propia IA.
+
+00:01:19.000 --> 00:01:23.400
+[Música. Se muestran las opciones
+de tamaño del modelo.]
+
+00:01:34.000 --> 00:01:36.300
+Al completar la configuración
+se podrá generar el comando.
+
+00:01:36.300 --> 00:01:38.850
+Habrá que ponerlo en una terminal
+para entrenar la IA en ese ordenador.
+
+00:01:38.850 --> 00:01:41.150
+Según tu ordenador,
+será más lento o más rápido.
+
+00:01:42.850 --> 00:01:44.760
+Una vez añadido a tu terminal de Windows,
+
+00:01:44.760 --> 00:01:46.390
+esto empezará a enviar los datos a YOLO.
+
+00:01:46.460 --> 00:01:50.390
+Mediante un proceso bastante complejo,
+la IA se irá entrenando y comprobando.
+
+00:01:51.850 --> 00:01:55.130
+Cuando termine, tendrás tu IA lista
+para poder analizar cualquier objeto.
+
+00:01:56.250 --> 00:01:58.690
+Aprovecho para decir que estamos
+buscando patrocinadores.
+
+00:01:58.690 --> 00:02:01.910
+Les daremos visibilidad
+durante el proyecto y mucha publicidad.
+
+00:02:01.910 --> 00:02:03.990
+Si están interesados,
+mándennos un mensaje directo.
+
+00:02:03.990 --> 00:02:06.200
+Les mandaremos el dossier
+y toda la información que necesiten.
+
+00:02:06.200 --> 00:02:08.810
+El próximo vídeo será ya utilizando la IA.

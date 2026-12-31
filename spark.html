@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spark, inteligencia artificial desde el aire | SuarezSat</title>
+    <meta
+      name="description"
+      content="Explora una simulación de Spark, el modelo de SuarezSat para detectar humo, fuego y personas y representar posibles avisos en un mapa."
+    />
+    <meta name="theme-color" content="#07192c" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SuarezSat" />
+    <meta property="og:title" content="Spark, inteligencia artificial desde el aire | SuarezSat" />
+    <meta
+      property="og:description"
+      content="Explora una simulación de Spark, el modelo de SuarezSat para detectar humo, fuego y personas y representar posibles avisos en un mapa."
+    />
+    <meta
+      property="og:image:alt"
+      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.suarezsat.es/spark.html" />
+    <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <script defer src="assets/js/main.js"></script>
+  </head>
+  <body id="top" class="page-spark">
+    <a href="#main-content" class="skip">Saltar al contenido</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+          ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+        /></a>
+        <nav id="nav" aria-label="Navegación principal">
+          <a href="mission.html">Misión</a><a href="spark.html" aria-current="page">Spark</a
+          ><a href="modelo.html">Diseño 3D</a><a href="team.html">Equipo</a><a href="avances.html">Avances</a
+          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
+          ><span class="mobile-links"
+            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          >
+        </nav>
+        <a class="btn primary compact" href="crowdfunding.html"
+          >Apóyanos
+          <svg
+            class="icon i-up"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 19 19 5M6 5h13v13" /></svg></a
+        ><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menú de navegación">
+          <svg
+            class="icon i-menu"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 8h18M3 16h18" /></svg
+          ><svg
+            class="icon i-x"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <section class="intro with-art">
+        <div class="wrap">
+          <div class="intro-text">
+            <div class="eyebrow">Visión artificial · SuarezSat</div>
+            <h1>Spark<span>.</span></h1>
+            <p>
+              Una columna de humo entre árboles puede ocupar apenas unos píxeles. Hemos entrenado a Spark para
+              reconocer humo, fuego y personas en las imágenes que toma la cámara del dron.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#demo"
+                >Probar la simulación
+                <svg
+                  class="icon i-down"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v18m-7-7 7 7 7-7" /></svg
+              ></a>
+            </div>
+          </div>
+          <img
+            class="cut"
+            src="assets/visual/inferior.webp"
+            alt="Vista de la cara inferior del dron que aloja los sensores"
+            decoding="async"
+          />
+        </div>
+      </section>
+      <section class="band reverse" id="demo">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <figure class="demo" data-state="0">
+                <div class="screen">
+                  <img
+                    class=""
+                    src="assets/visual/demo.webp"
+                    alt="Escena simulada con una persona en un sendero y humo al fondo."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span aria-hidden="true" class="target person"><b>Persona</b></span
+                  ><span aria-hidden="true" class="target smoke"><b>Humo</b></span>
+                  <div class="map" aria-hidden="true" role="group" aria-label="Avisos simulados">
+                    <button class="p1" data-alert="0" aria-pressed="false">Persona</button
+                    ><button class="p2" data-alert="1" aria-pressed="false">Humo</button>
+                  </div>
+                  <span class="sim">Simulación</span>
+                </div>
+                <div class="tabs" role="group" aria-label="Pasos de la demostración">
+                  <button data-step="0" aria-pressed="true"><small>01</small> Cámara</button
+                  ><button data-step="1" aria-pressed="false"><small>02</small> Spark</button
+                  ><button data-step="2" aria-pressed="false"><small>03</small> Mapa</button>
+                </div>
+                <figcaption aria-live="polite">
+                  La cámara capta el terreno. Observa el sendero de la izquierda y la zona de pinos de la
+                  derecha.
+                </figcaption>
+              </figure>
+            </div>
+            <div>
+              <div class="eyebrow">Demostración interactiva</div>
+              <h2>De la cámara al mapa</h2>
+              <p>
+                Prueba los tres pasos de esta escena simulada. Primero verás lo que captaría el dron. Después,
+                las posibles detecciones y el aviso que queremos mostrar en tierra.
+              </p>
+              <p>
+                Esta imagen generada con IA sirve para explicar el proceso. Las marcas y el mapa son ejemplos,
+                sin datos de una emergencia real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band dark">
+        <div class="wrap">
+          <div class="split">
+            <div>
+              <div class="eyebrow">El reto de localizar</div>
+              <h2>Reconocer humo es solo el primer paso</h2>
+              <p>
+                La posición del dron y la de lo que aparece en la imagen pueden estar a decenas de metros.
+                Para estimar esa distancia necesitamos conocer la altura y hacia dónde mira la cámara.
+              </p>
+              <a class="textlink" href="mission.html"
+                >Ver cómo lo probamos
+                <svg
+                  class="icon i-arrow"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+            <div>
+              <div class="rows">
+                <article>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>Observar</h3>
+                    <p>
+                      El modelo analiza imágenes aéreas y señala zonas de interés. Una persona detectada
+                      podría ser un senderista cualquiera.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>Localizar</h3>
+                    <p>
+                      Queremos cruzar cada señal con la posición GPS y la orientación del dron para estimar un
+                      punto en el terreno.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>Revisar</h3>
+                    <p>
+                      La estación de tierra mostrará el aviso en un mapa para que una persona pueda
+                      contrastarlo antes de intervenir.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band pale">
+        <div class="wrap">
+          <div class="eyebrow">Diseño preliminar · Diciembre de 2026</div>
+          <h2>Cómo mediremos el éxito</h2>
+          <p>
+            Estas son las metas para las pruebas de campo. Aún debemos verificarlas con el sistema completo.
+          </p>
+          <div class="facts">
+            <div>
+              <strong>&lt; 5 m</strong>
+              <p>Error medio de localización</p>
+            </div>
+            <div>
+              <strong>&lt; 2 s</strong>
+              <p>Tiempo hasta recibir el aviso</p>
+            </div>
+            <div>
+              <strong>≥ 12,5 ha</strong>
+              <p>Superficie de exploración autónoma</p>
+            </div>
+          </div>
+          <p>
+            También mediremos dos tipos de error. Queremos encontrar más del 99 % de los objetivos presentes y
+            que más del 90 % de los avisos sean correctos.
+          </p>
+          <a class="textlink" href="multimedia.html#ia"
+            >Ver el vídeo sobre el entrenamiento
+            <svg
+              class="icon i-arrow"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="band callband">
+        <div class="wrap">
+          <div class="call">
+            <div>
+              <div class="eyebrow">SuarezSat · Granada</div>
+              <h2>¿Nos ayudas a probarlo?</h2>
+              <p>Buscamos empresas que puedan aportar material, financiación o un espacio de ensayo.</p>
+            </div>
+            <a class="btn primary" href="sponsors.html"
+              >Quiero colaborar
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <div>
+          <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
+            ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
+          /></a>
+          <p>IES Padre Suárez<br />Granada, Andalucía</p>
+        </div>
+        <div>
+          <h2>Proyecto</h2>
+          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
+          ><a href="team.html">Equipo</a>
+        </div>
+        <div>
+          <h2>Comunidad</h2>
+          <a href="avances.html">Avances</a><a href="multimedia.html">Multimedia</a
+          ><a href="sponsors.html">Patrocinadores</a><a href="crowdfunding.html">Apóyanos</a>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <a href="contact.html">Escribe al equipo</a
+          ><a href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a>
+          <div class="social">
+            <a href="https://www.instagram.com/suarezsat_26/" target="_blank" rel="noopener noreferrer"
+              >Instagram
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.tiktok.com/@suarez_sat26" target="_blank" rel="noopener noreferrer"
+              >TikTok
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg></a
+            ><a href="https://www.youtube.com/@SuarezSat" target="_blank" rel="noopener noreferrer"
+              >YouTube
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap end">
+        <span>© <span id="year">2026</span> SuarezSat</span
+        ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

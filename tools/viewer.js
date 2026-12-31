@@ -1,0 +1,679 @@
+import * as T from 'three'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+import { gunzipSync } from 'fflate'
+const $ = (id) => document.getElementById(id)
+const group = (name) => Array.from(document.querySelectorAll('[data-' + name + ']'))
+const select = (buttons, name, value) =>
+  buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[name] === value)))
+const root = $('viewer'),
+  host = $('canvas-host')
+const stills = group('still')
+stills.forEach(
+  (b) =>
+    (b.onclick = () => {
+      const poster = host.querySelector('img')
+      poster.src = 'assets/visual/' + b.dataset.still + '.webp'
+      poster.alt = 'SuarezSat · ' + b.textContent
+      select(stills, 'still', b.dataset.still)
+    }),
+)
+function fallback() {
+  root.classList.remove('ready')
+  root.classList.add('failed')
+  host.querySelector('canvas')?.remove()
+  host.setAttribute('aria-busy', 'false')
+  $('busy').textContent = 'Vista en imágenes'
+  document.querySelector('.hint').textContent =
+    'El visor 3D necesita WebGL 2 y conexión para cargar las piezas. Puedes volver a intentarlo recargando esta página.'
+  const still = location.hash.slice(1)
+  stills.find((b) => b.dataset.still === still)?.click()
+}
+async function start() {
+  const canvas = document.createElement('canvas')
+  const context = canvas.getContext('webgl2', { antialias: true, alpha: true, powerPreference: 'low-power' })
+  if (!context) {
+    fallback()
+    return
+  }
+  const renderer = new T.WebGLRenderer({ canvas, context, alpha: true })
+  canvas.tabIndex = 0
+  canvas.setAttribute(
+    'aria-label',
+    'Modelo 3D interactivo de SuarezSat. Flechas para girar, más y menos para el zoom y R para restablecer.',
+  )
+  const response = await fetch('assets/3d/r2.bin', { signal: AbortSignal.timeout?.(45000) })
+  if (!response.ok) throw Error('Modelo no disponible')
+  const bytes = gunzipSync(new Uint8Array(await response.arrayBuffer()))
+  const data = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)
+  const end = 4 + data.getUint32(0, true)
+  const meta = JSON.parse(new TextDecoder().decode(bytes.subarray(4, end)))
+  const offset = bytes.byteOffset + end
+  const V = (...v) => new T.Vector3(...v)
+  const scene = new T.Scene(),
+    camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 2200)
+  const controls = new OrbitControls(camera, canvas)
+  controls.minZoom = 0.42
+  controls.maxZoom = 9
+  controls.rotateSpeed = 0.82
+  controls.zoomSpeed = 0.84
+  controls.screenSpacePanning = true
+  controls.autoRotateSpeed = 1.65
+  const frameGroups = new Set([
+    'case',
+    'frame',
+    'top',
+    'arms',
+    'hinges',
+    'support',
+    'comb',
+    'apoyo',
+    'skin',
+    'protect',
+    'guiado',
+    'liberador',
+    'referencia',
+    'hardware',
+    'camFix',
+    'originalFix',
+    'railFix',
+  ])
+  const armOrder = ['P17', 'P19', 'P6', 'P18']
+  const wheel = ['L06-Rueda-15', 'Husillo', 'Tuerca-motriz', 'Contratuerca']
+  const slider = ['P22', 'P22_I', 'P22_D', 'Guia22_I', 'Guia22_D']
+  const drive = ['L05-Pinon-10', 'Eje']
+  const parts = [],
+    propellers = []
+  let motorAngle = 0,
+    rotating = false,
+    showPropellers = true
+  const rotorPivot = (i) => V((i % 2 ? 1 : -1) * 54.59346, 0, (i < 2 ? -1 : 1) * 49.87866)
+  const startAngles = [23, 24, 45, 36].map((deg) => (deg * Math.PI) / 180)
+  const carbon = new T.MeshStandardMaterial({ color: 0x17253b, metalness: 0.5, roughness: 0.36 })
+  const steel = new T.MeshStandardMaterial({ color: 0xc2d7e6, metalness: 0.78, roughness: 0.24 })
+  const orange = new T.MeshStandardMaterial({ color: 0xf78229, metalness: 0.6, roughness: 0.3 })
+  function detailMotor(parent, axis) {
+    // Decorative bands on the cylindrical motor envelopes, not manufacturing dimensions.
+    for (const [r, y, h, material] of [
+      [7.56, 16.3, 1.1, carbon],
+      [7.56, 18.1, 0.4, steel],
+      [7.55, 24.4, 0.75, carbon],
+      [3.1, 31.02, 0.27, carbon],
+      [1.6, 31.32, 0.42, steel],
+    ]) {
+      const ring = new T.Mesh(new T.CylinderGeometry(r, r, h, 40), material)
+      ring.position.copy(axis)
+      ring.position.y = y
+      parent.add(ring)
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 6,
+        mark = new T.Mesh(new T.BoxGeometry(2.2, 0.09, 0.8), orange)
+      mark.rotation.y = a + 0.21
+      mark.position.copy(axis).add(V(6.02 * Math.cos(a), 25.91, -6.02 * Math.sin(a)))
+      parent.add(mark)
+    }
+  }
+  // The model contains the R2 dry assembly and its display option, stored in metres.
+  for (const [name, g, color, [pos, count], [idx, total, type], anchor] of meta) {
+    const geo = new T.BufferGeometry()
+    const vertices = new Float32Array(bytes.buffer, offset + pos, count * 3)
+    const Index = type === 5123 ? Uint16Array : Uint32Array
+    geo.setAttribute('position', new T.BufferAttribute(vertices, 3))
+    geo.setIndex(new T.BufferAttribute(new Index(bytes.buffer, offset + idx, total), 1))
+    geo.scale(1000, 1000, 1000)
+    geo.translate(0, 0, -57.5)
+    geo.computeBoundingBox()
+    const center = geo.boundingBox.getCenter(V())
+    const metal =
+      /Fix|hardware|referencia|hinges|ref-bell/.test(g) || /M2|HDMI|USB|Husillo|Rueda|Pinon/.test(name)
+    let mat = new T.MeshStandardMaterial({
+      color: new T.Color(...color),
+      flatShading: true,
+      metalness: metal ? 0.67 : 0.13,
+      roughness: metal ? 0.27 : 0.39,
+      side: T.DoubleSide,
+    })
+    const reference = g.startsWith('ref-')
+    const arm = armOrder.indexOf(anchor || name.replace('Campana', ''))
+    if (g === 'ref-prop') {
+      const hub = rotorPivot(arm)
+      geo.translate(-hub.x, 0, -hub.z)
+      mat.dispose()
+      mat = new T.MeshPhysicalMaterial({
+        color: 0xc40513,
+        metalness: 0.015,
+        roughness: 0.205,
+        clearcoat: 0.32,
+        clearcoatRoughness: 0.14,
+        ior: 1.48,
+        transparent: true,
+        opacity: 0.51,
+        side: T.DoubleSide,
+        depthWrite: false,
+      })
+      mat.forceSinglePass = true
+      geo.computeVertexNormals()
+      mat.flatShading = false
+    }
+    const mesh = new T.Mesh(geo, mat)
+    // Exclude the translucent blades from the depth pass. Their rotation can
+    // then be animated without recomputing a shadow map every frame.
+    mesh.castShadow = g !== 'ref-prop'
+    mesh.receiveShadow = true
+    if (g === 'ref-bell') detailMotor(mesh, rotorPivot(arm))
+    if (g === 'ref-prop') propellers.push({ mesh, arm, sign: name.startsWith('CW_') ? -1 : 1 })
+    mesh.name = name
+    scene.add(mesh)
+    const structure = frameGroups.has(g) || reference
+    const release = g === 'liberador' || g === 'guiado' || slider.includes(name) || name === 'A_N20'
+    const wire = /Wire|phases|extension|terminacion|flex|ref-ext/.test(g)
+    const spread = V()
+    if (arm >= 0) {
+      spread.x = (arm % 2 ? 1 : -1) * 36
+      if (g === 'ref-prop') spread.y = 18
+    } else if (g === 'top' || g === 'skin' || name.startsWith('GPS_')) spread.y = 46
+    else if (g === 'case' || g === 'pmw' || g === 'camFix' || g === 'apoyo' || /^(Laser|Cam)_/.test(name))
+      spread.y = -58
+    else if (g === 'battery' || g === 'cap' || name.startsWith('Union3S')) spread.y = -27
+    else if (g === 'liberador' || name === 'A_N20') spread.z = 37
+    else if (g === 'boards' || g === 'railFix') spread.x = Math.sign(center.x || 1) * 26
+    else if (g === 'hinges' || g === 'originalFix') spread.x = Math.sign(center.x || 1) * 13
+    parts.push({ name, g, mesh, arm, structure, release, wire, spread, reference })
+  }
+  // Soft studio reflections help the motors and connectors read at small sizes.
+  if (renderer.capabilities.maxTextureSize >= 2048) {
+    const room = new RoomEnvironment()
+    const env = new T.PMREMGenerator(renderer)
+    scene.environment = env.fromScene(room, 0.05).texture
+    scene.environmentIntensity = 0.39
+    env.dispose()
+    room.dispose()
+  }
+  renderer.toneMapping = T.NeutralToneMapping
+  renderer.toneMappingExposure = 0.96
+  renderer.shadowMap.enabled = true
+  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.shadowMap.autoUpdate = false
+  scene.add(new T.HemisphereLight(0xfffaff, 0xb7d2f3, 0.39))
+  function light(color, power, x, y, z) {
+    const sun = new T.DirectionalLight(color, power)
+    sun.position.set(x, y, z)
+    scene.add(sun)
+    return sun
+  }
+  const key = light(0xfff5e6, 3.55, -248, 372, -186)
+  key.castShadow = true
+  const shadow = key.shadow
+  const res = Math.min(
+    renderer.capabilities.maxTextureSize,
+    matchMedia('(pointer:coarse)').matches ? 1024 : 2048,
+  )
+  shadow.mapSize.set(res, res)
+  Object.assign(shadow.camera, { left: -153, right: 153, top: 153, bottom: -153, near: 270, far: 700 })
+  shadow.camera.updateProjectionMatrix()
+  shadow.bias = -0.00012
+  shadow.normalBias = 0.2
+  shadow.radius = 2
+  shadow.intensity = 0.87
+  light(0xb7dfff, 1.04, 5, 1, -2)
+  light(0xffe6c1, 2.65, 0, 2, 5)
+  const angles = group('angle'),
+    modes = group('part')
+  // Ray picking uses the same visible triangles as the scene. The selected part
+  // stays highlighted while rotating and can be cleared with a second click.
+  const picker = new T.Raycaster(),
+    pointer = new T.Vector2()
+  let origin,
+    selected = null
+  function clearSelection() {
+    if (selected) selected.material.emissive.setHex(0)
+    selected = null
+    $('selection').hidden = true
+  }
+  function identify(o) {
+    const n = o.name
+    if (/^C?CW_/.test(n)) return 'Hélice de 3″ · ' + n.split('_')[1]
+    if (n.startsWith('Suplemento_')) return 'Alza de exposición · ' + n.split('_')[1]
+    if (n.startsWith('Campana')) return 'Motor EX1204 · ' + n.slice(7)
+    for (const [re, label] of [
+      [/^Campana/, 'Motor · campana'],
+      [/^P(17|19|18|6)$/, 'Brazo plegable'],
+      [/^P9_/, 'Cubierta superior'],
+      [/^P20_/, 'Cuerpo central'],
+      [/^BC_/, 'Cuna inferior'],
+      [/^GPS/, 'Receptor GPS'],
+      [/^P26A/, 'Celda de alimentación'],
+      [/^P22/, 'Carro de liberación'],
+      [/^G22|^Guia/, 'Guía del carro'],
+      [/^ESC/, 'Control de motores'],
+      [/^Cam_/, 'Cámara'],
+      [/^Laser_|^VL53/, 'Sensor de distancia VL53'],
+      [/^Pi_/, 'Raspberry Pi Zero 2 W'],
+      [/^FC_/, 'Controladora de vuelo'],
+      [/^E28_/, 'Radio LoRa E28'],
+      [/^Fase_|^Frente|^Fondo/, 'Cableado de motores'],
+      [/^L03/, 'Perno de liberación'],
+      [/^L05/, 'Piñón'],
+      [/^L06/, 'Rueda dentada'],
+      [/^N20/, 'Motor del liberador'],
+      [/^PMW/, 'Sensor de flujo óptico'],
+    ])
+      if (re.test(n)) return label + ' · ' + n.split('_')[0]
+    return n.replaceAll('_', ' ')
+  }
+  canvas.addEventListener('pointerdown', (e) => {
+    origin = e.isPrimary ? [e.clientX, e.clientY] : null
+  })
+  canvas.addEventListener('pointerup', (e) => {
+    if (!origin || Math.hypot(e.clientX - origin[0], e.clientY - origin[1]) > 5 || playing) return
+    const rect = canvas.getBoundingClientRect()
+    pointer.set(
+      (2 * (e.clientX - rect.left)) / rect.width - 1,
+      1 - (2 * (e.clientY - rect.top)) / rect.height,
+    )
+    picker.setFromCamera(pointer, camera)
+    const hit = picker.intersectObjects(
+      parts.filter((p) => p.mesh.visible).map((p) => p.mesh),
+      false,
+    )[0]?.object
+    const prior = selected
+    clearSelection()
+    if (hit && hit !== prior) {
+      selected = hit
+      hit.material.emissive.setHex(0x986500)
+      $('selection').hidden = false
+      $('selection').textContent = identify(hit)
+    }
+    invalidate()
+  })
+  canvas.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      clearSelection()
+      invalidate()
+    }
+  })
+  const opening = $('opening'),
+    separate = $('separate'),
+    run = $('run')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const views = { iso: [-290, 183, -250], top: [0, 1, -0.0001], side: [-1, 0, 0], under: [0, -1, -0.0001] }
+  const messages = {
+    all: 'Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la vista.',
+    frame:
+      'El cuerpo sostiene cuatro brazos plegables. Prueba el deslizador para seguir el giro de cada pareja.',
+    boards:
+      'La cámara y los sensores miran al suelo. La Raspberry Pi procesa datos y la controladora coordina el vuelo.',
+    release:
+      'El motor N20 retira el perno y el carro P22 se desplaza por las guías. El mecanismo se muestra sin las cubiertas.',
+  }
+  let mode = 'all',
+    progress = location.hash === '#plegado' ? 0 : 1,
+    explode = location.hash === '#despiece' ? 0.74 : 0
+  let playing = false,
+    active = true,
+    raf = 0,
+    previous = 0,
+    transition = null,
+    width = 1,
+    height = 1
+  const ease = (t) => t * t * (3 - 2 * t)
+  const clamp = (t) => Math.max(0, Math.min(1, t))
+  const ramp = (a, b, t) => ease(clamp((t - a) / (b - a)))
+  const yAxis = V(0, 1, 0)
+  function pivot(o, x, z, angle) {
+    const ref = V(x, 0, z - 57.5)
+    o.rotation.y = angle
+    o.position.copy(ref).sub(ref.clone().applyAxisAngle(yAxis, angle))
+  }
+  function projection() {
+    const span =
+      (mode === 'release' ? 101 : mode === 'boards' ? 170 : showPropellers ? 233 : 207) +
+      explode * (mode === 'release' ? 82 : 98)
+    const aspect = width / height
+    const size = Math.max(
+      span / aspect,
+      span * (mode === 'release' ? 0.98 : showPropellers && mode !== 'boards' ? 0.9 : 0.83),
+    )
+    camera.left = (-size * aspect) / 2
+    camera.right = -camera.left
+    camera.top = size / 2
+    camera.bottom = -size / 2
+    camera.updateProjectionMatrix()
+  }
+  function geometry() {
+    renderer.shadowMap.needsUpdate = true
+    // The supplied assembly represents the final (released) position.
+    const d = 2.31 * ramp(0.005, 0.19, progress),
+      z = 4 * ramp(0.15, 0.28, progress)
+    const rear = ramp(0.28, 0.65, progress),
+      nose = ramp(0.63, 1, progress)
+    const flight = showPropellers && progress === 1
+    for (const { name, g, mesh: o, arm, structure, release, wire, spread, reference } of parts) {
+      o.visible =
+        mode === 'all' ||
+        (mode === 'frame' && structure) ||
+        (mode === 'boards' && !structure) ||
+        (mode === 'release' && release)
+      if (mode === 'release' && ['L01-Cuna', 'L02-Tapa', 'A_N20'].includes(name)) o.visible = false
+      if ((wire && explode > 0) || (g === 'extension' && progress < 1)) o.visible = false
+      if (reference && !flight) o.visible = false
+      if (flight && (g === 'extension' || g === 'referencia')) o.visible = false
+      if (!o.visible) continue
+      o.position.set(0, 0, 0)
+      o.rotation.set(0, 0, 0)
+      if (reference) {
+        if (g === 'ref-prop') o.position.copy(rotorPivot(arm))
+      } else if (arm >= 0) {
+        const s = arm % 2 ? 1 : -1,
+          axis = arm < 2 ? 1 : -1
+        pivot(
+          o,
+          s * 22.8333946,
+          57.5 - axis * 50.762055,
+          -s * axis * Math.PI * 0.5 * (1 - (arm < 2 ? nose : rear)),
+        )
+      } else if (slider.includes(name)) o.position.z = 4 - z
+      else if (wheel.includes(name)) {
+        pivot(o, -1.5127698, 106.7613175, (-2 * Math.PI * (d - 2.31)) / 0.4)
+        o.position.y = 2.31 - d
+      } else if (drive.includes(name)) pivot(o, 9.0994978653, 106.2413175, (3 * Math.PI * (d - 2.31)) / 0.4)
+      else if (name === 'L03-Perno') o.position.y = 2.09 - Math.max(0, d - 0.22)
+      o.position.addScaledVector(spread, explode)
+    }
+    orientBlades()
+    $('props').setAttribute('aria-pressed', String(flight && (mode === 'all' || mode === 'frame')))
+    $('props').querySelector('span').textContent =
+      flight && (mode === 'all' || mode === 'frame') ? 'Quitar hélices' : 'Ver hélices'
+    opening.value = playing ? Math.floor(progress * 100) : Math.round(progress * 100)
+    $('opening-value').textContent =
+      progress === 0
+        ? '0°'
+        : progress < 0.15
+          ? 'Perno'
+          : progress < 0.28
+            ? 'Carro P22'
+            : progress < 0.65
+              ? 'A · ' + Math.round(90 * rear) + '°'
+              : progress < 1
+                ? 'C · ' + Math.round(90 * nose) + '°'
+                : '90°'
+    const phase =
+      progress === 0
+        ? 'Brazos plegados'
+        : progress < 0.15
+          ? '01 · Se retira el perno'
+          : progress < 0.28
+            ? '02 · Se desplaza el carro'
+            : progress < 0.65
+              ? '03 · Primer par de brazos'
+              : progress < 1
+                ? '04 · Segundo par de brazos'
+                : 'Brazos desplegados'
+    $('phase').hidden = !playing && (progress === 0 || progress === 1)
+    $('phase').textContent = phase
+    opening.setAttribute('aria-valuetext', phase)
+    separate.value = Math.round(explode * 100)
+    $('separate-value').textContent = separate.value + ' %'
+    projection()
+    invalidate()
+  }
+  function invalidate() {
+    if (!raf && active && !document.hidden) raf = requestAnimationFrame(loop)
+  }
+  function orientBlades() {
+    for (const { mesh, arm, sign } of propellers) mesh.rotation.y = startAngles[arm] + sign * motorAngle
+  }
+  function motors(turn) {
+    rotating = turn
+    const button = $('motors')
+    button.setAttribute('aria-pressed', String(turn))
+    button.querySelector('span').textContent = turn ? 'Parar hélices' : 'Girar hélices'
+    invalidate()
+  }
+  function loop(now) {
+    raf = 0
+    if (!active || document.hidden) return
+    const dt = Math.min(0.07, (now - previous) / 1000) || 0
+    previous = now
+    if (playing) {
+      progress = Math.min(1, progress + dt / 5.6)
+      geometry()
+      if (progress >= 1) {
+        play(false)
+        $('phase').hidden = true
+      }
+    }
+    if (transition) {
+      const t = clamp((now - transition.time) / 650)
+      const q = new T.Quaternion().slerpQuaternions(new T.Quaternion(), transition.q, ease(t))
+      controls.target.lerpVectors(transition.from, transition.to, ease(t))
+      camera.position.copy(transition.dir).applyQuaternion(q).multiplyScalar(430).add(controls.target)
+      camera.zoom = T.MathUtils.lerp(transition.zoom, 1, ease(t))
+      camera.updateProjectionMatrix()
+      if (t >= 1) transition = null
+    }
+    if (rotating) {
+      motorAngle = (motorAngle + dt * 5.2) % (2 * Math.PI)
+      orientBlades()
+    }
+    if (controls.autoRotate || transition || rotating) invalidate()
+    controls.update(dt)
+    renderer.render(scene, camera)
+  }
+  function view(id, instant = false) {
+    const to = mode === 'release' ? V(0, 0, 28) : V()
+    const aim = V(...(mode === 'release' && id === 'iso' ? [0.6, -0.7, 1] : views[id])).normalize()
+    const dir = camera.position.clone().sub(controls.target).normalize()
+    if (instant || reduced.matches) {
+      transition = null
+      controls.target.copy(to)
+      camera.position.copy(aim).multiplyScalar(430).add(to)
+      camera.zoom = 1
+      camera.updateProjectionMatrix()
+      controls.update()
+    } else
+      transition = {
+        time: performance.now(),
+        dir,
+        from: controls.target.clone(),
+        to,
+        zoom: camera.zoom,
+        q: new T.Quaternion().setFromUnitVectors(dir, aim),
+      }
+    select(angles, 'angle', id)
+    invalidate()
+  }
+  function play(enabled) {
+    if (enabled) {
+      clearSelection()
+      motors(false)
+    }
+    playing = enabled
+    run.classList.toggle('playing', enabled)
+    run.querySelector('span').textContent = enabled
+      ? 'Pausar'
+      : progress >= 1 || !progress
+        ? 'Ver despliegue'
+        : 'Continuar'
+    invalidate()
+  }
+  function spin(enabled) {
+    controls.autoRotate = enabled
+    for (const name of ['spin', 'rotate-model']) $(name).setAttribute('aria-pressed', enabled)
+    $('rotate-model').querySelector('span').textContent = enabled ? 'Detener giro' : 'Girar 360°'
+    if (enabled) {
+      transition = null
+      select(angles, 'angle', '')
+    }
+    invalidate()
+  }
+  function modeChange(value) {
+    clearSelection()
+    motors(false)
+    mode = value
+    select(modes, 'part', mode)
+    $('part-info').textContent = messages[mode]
+    spin(false)
+    play(false)
+    geometry()
+    view('iso')
+  }
+  function reset() {
+    explode = 0
+    progress = 1
+    motorAngle = 0
+    showPropellers = true
+    modeChange('all')
+  }
+  function zoom(factor) {
+    transition = null
+    camera.zoom = T.MathUtils.clamp(camera.zoom * factor, controls.minZoom, controls.maxZoom)
+    camera.updateProjectionMatrix()
+    invalidate()
+  }
+  controls.addEventListener('change', invalidate)
+  controls.addEventListener('start', () => {
+    transition = null
+    spin(false)
+    select(angles, 'angle', '')
+  })
+  for (const b of angles)
+    b.onclick = () => {
+      spin(false)
+      view(b.dataset.angle)
+    }
+  for (const b of modes) b.onclick = () => modeChange(b.dataset.part)
+  $('zoom-in').onclick = () => zoom(1.25)
+  $('zoom-out').onclick = () => zoom(0.8)
+  $('home').onclick = reset
+  $('spin').onclick = $('rotate-model').onclick = () => spin(!controls.autoRotate)
+  $('props').onclick = () => {
+    const visible = $('props').getAttribute('aria-pressed') === 'true'
+    showPropellers = !visible
+    if (!visible) {
+      progress = 1
+      explode = 0
+    }
+    motors(false)
+    play(false)
+    clearSelection()
+    if (mode === 'release' || mode === 'boards') modeChange('all')
+    geometry()
+  }
+  $('motors').onclick = () => {
+    if (rotating) {
+      motors(false)
+      return
+    }
+    play(false)
+    clearSelection()
+    showPropellers = true
+    progress = 1
+    explode = 0
+    if (mode === 'release' || mode === 'boards') modeChange('all')
+    geometry()
+    motors(true)
+  }
+  run.onclick = () => {
+    if (playing) {
+      play(false)
+      return
+    }
+    if (mode === 'boards' || mode === 'release') modeChange('all')
+    if (progress >= 1) progress = 0
+    explode = 0
+    play(true)
+    geometry()
+  }
+  opening.oninput = () => {
+    clearSelection()
+    motors(false)
+    const value = Number(opening.value)
+    if (mode === 'boards' || (mode === 'release' && value > 28)) modeChange('all')
+    progress = value / 100
+    explode = 0
+    play(false)
+    geometry()
+  }
+  separate.oninput = () => {
+    clearSelection()
+    motors(false)
+    explode = Number(separate.value) / 100
+    progress = 1
+    play(false)
+    geometry()
+  }
+  canvas.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase()
+    if (!['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'r', '+', '=', '-'].includes(key)) return
+    e.preventDefault()
+    if (key === 'r') return reset()
+    if (['+', '=', '-'].includes(key)) return zoom(key === '-' ? 0.8 : 1.25)
+    spin(false)
+    transition = null
+    select(angles, 'angle', '')
+    const sphere = new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+    sphere.theta += key === 'arrowright' ? 0.18 : key === 'arrowleft' ? -0.18 : 0
+    sphere.phi += key === 'arrowdown' ? 0.18 : key === 'arrowup' ? -0.18 : 0
+    sphere.phi = T.MathUtils.clamp(sphere.phi, 0.001, Math.PI - 0.001)
+    camera.position.setFromSpherical(sphere).add(controls.target)
+    controls.update()
+    invalidate()
+  })
+  function fullLabel() {
+    const on = !!document.fullscreenElement || root.classList.contains('big')
+    $('expand').setAttribute('aria-pressed', String(on))
+    $('expand').title = on ? 'Salir de pantalla completa' : 'Pantalla completa'
+    $('expand').setAttribute('aria-label', $('expand').title)
+  }
+  $('expand').onclick = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen()
+    else if (root.classList.contains('big')) root.classList.remove('big')
+    else
+      try {
+        await root.requestFullscreen()
+      } catch {
+        root.classList.add('big')
+      }
+    fullLabel()
+  }
+  document.addEventListener('fullscreenchange', fullLabel)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      root.classList.remove('big')
+      fullLabel()
+    }
+  })
+  function resize() {
+    width = Math.max(1, host.clientWidth)
+    height = Math.max(1, host.clientHeight)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2, 1900 / Math.max(width, height)))
+    renderer.setSize(width, height, false)
+    projection()
+    invalidate()
+  }
+  host.appendChild(canvas)
+  new ResizeObserver(resize).observe(host)
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting
+    invalidate()
+  }).observe(root)
+  document.addEventListener('visibilitychange', invalidate)
+  canvas.addEventListener('webglcontextlost', () => {
+    active = false
+    fallback()
+  })
+  resize()
+  spin(false)
+  play(false)
+  geometry()
+  view('iso', true)
+  renderer.render(scene, camera)
+  host.setAttribute('aria-busy', 'false')
+  root.classList.add('ready')
+}
+start().catch((error) => {
+  console.warn('Visor 3D', error.message)
+  fallback()
+})
