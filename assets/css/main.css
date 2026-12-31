@@ -2853,31 +2853,6 @@ footer {
   object-position: 50% 30%;
   transition: transform 0.55s cubic-bezier(0.15, 0.55, 0.3, 1);
 }
-.reel-poster::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 32%;
-  background: linear-gradient(transparent, #021528e0);
-}
-.reel-count {
-  font:
-    600 clamp(13px, 1.05vw, 16px)/1.4 Manrope,
-    sans-serif;
-  position: absolute;
-  bottom: 6%;
-  left: 5.5%;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: white;
-  z-index: 1;
-}
-.reel-count svg {
-  flex-shrink: 0;
-  fill: var(--yellow);
-  stroke: var(--yellow);
-}
 .reel-caption {
   margin-top: 24px;
 }
@@ -3029,15 +3004,6 @@ footer {
     line-height: 1.55;
     margin-bottom: 0;
   }
-  .reel-count {
-    font-size: 11px;
-    gap: 2px;
-    left: 5%;
-  }
-  .reel-count svg {
-    width: 15px;
-    height: 15px;
-  }
   .reel-bottom {
     align-items: start;
     flex-direction: column;
@@ -3053,10 +3019,6 @@ footer {
   }
   .reel-poster {
     aspect-ratio: 4/5;
-  }
-  .reel-count {
-    font-size: 14px;
-    gap: 6px;
   }
   .reel-caption h3 {
     font-size: 25px;
