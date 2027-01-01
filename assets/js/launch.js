@@ -8,23 +8,34 @@ if (location.hash === '#paracaidas') {
   poster.alt = 'La R4 cuelga en vertical bajo el paracaídas rojo'
 }
 // Las vistas siguen disponibles si se interrumpe la descarga del visor.
-import('../3d/viewer.js?v=r4c').catch(() => {
-  const root = document.getElementById('viewer')
-  root.classList.add('failed')
-  document.getElementById('busy').textContent = 'Vista en imágenes'
-  host.setAttribute('aria-busy', 'false')
-  document.querySelector('.hint').textContent =
-    'No se pudo cargar el visor 3D. Vuelve a cargar la página para intentarlo de nuevo.'
-  const btns = root.querySelectorAll('[data-still]')
-  btns.forEach(
-    (b) =>
-      (b.onclick = () => {
-        root.querySelector('.poster').src = b.dataset.poster || 'assets/visual/' + b.dataset.still + '.webp'
-        root.querySelector('.poster').alt = 'Prototipo · ' + b.textContent
-        btns.forEach((el) => el.setAttribute('aria-pressed', el === b))
-      }),
-  )
-  Array.from(btns)
-    .find((b) => b.dataset.still === location.hash.slice(1))
-    ?.click()
-})
+function loadViewer() {
+  import('../3d/viewer.js?v=r4c').catch(() => {
+    const root = document.getElementById('viewer')
+    root.classList.add('failed')
+    document.getElementById('busy').textContent = 'Vista en imágenes'
+    host.setAttribute('aria-busy', 'false')
+    document.querySelector('.hint').textContent =
+      'No se pudo cargar el visor 3D. Vuelve a cargar la página para intentarlo de nuevo.'
+    const btns = root.querySelectorAll('[data-still]')
+    btns.forEach(
+      (b) =>
+        (b.onclick = () => {
+          root.querySelector('.poster').src = b.dataset.poster || 'assets/visual/' + b.dataset.still + '.webp'
+          root.querySelector('.poster').alt = 'Prototipo · ' + b.textContent
+          btns.forEach((el) => el.setAttribute('aria-pressed', el === b))
+        }),
+    )
+    Array.from(btns)
+      .find((b) => b.dataset.still === location.hash.slice(1))
+      ?.click()
+  })
+}
+// Un enlace al vídeo permite verlo sin cargar primero la geometría del taller.
+if (location.hash === '#secuencia' && 'IntersectionObserver' in window) {
+  const watch = new IntersectionObserver((entries) => {
+    if (!entries[entries.length - 1].isIntersecting) return
+    watch.disconnect()
+    loadViewer()
+  })
+  window.addEventListener('load', () => requestAnimationFrame(() => watch.observe(host)), { once: true })
+} else loadViewer()

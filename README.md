@@ -39,11 +39,13 @@ Si cambia el diseño, revisa los nombres de las piezas, las dimensiones, los eje
 
 Las bibliotecas de visualización son Three.js y fflate. Las licencias se conservan en `assets/3d` y las de tipografía en `assets/fonts`.
 
+La sección `modelo.html#secuencia` reproduce una animación de 16,4 s sin audio, con rótulos en español. Al cambiar el montaje, sustituye `videos_multimedia/secuencia-r4.mp4` y `assets/visual/secuencia-r4.webp`. Ajusta las cuatro marcas `data-start` del HTML al inicio de cada plano. El vídeo se carga al reproducirlo. Desde el acceso de Multimedia, la geometría de la R4 se solicita al entrar en el visor o en los bancos.
+
 ## Bancos del taller
 
 La sección `modelo.html#bancos` representa las bases B10 de giro, trípode, borde de mesa, doble cuerda y XYZ, además de las suspensiones oblicua y vertical de B11. Las láminas son renders del conjunto con la R4 en seco. Se puede cambiar de lámina aunque no funcione WebGL. El visor adicional se inicia al acercarse a esta sección, reutiliza la malla del dron y pide solo el banco seleccionado.
 
-Para preparar las siete geometrías de exposición ejecuta `python tools/preparar_bancos.py <carpeta-CAD10> <carpeta-SuarezSat-B11-XYZ>`. Se importa cada banco sin el dron antiguo y se excluye la llave de bloqueo A75 en las vistas de giro libre. El programa comprueba las alturas de los pivotes de los B10. Al cambiar una revisión, verifica recorridos, grupos de piezas y puntos de anclaje en `tools/bancos.js`, sustituye las siete vistas en `assets/visual` y revisa los controles en `assets/js/bancos.js`. Ejecuta la misma compilación del visor con npm. El identificador de versión de `viewer.js` debe coincidir en `modelo.html`, `assets/js/launch.js` y `assets/js/bancos.js`.
+Para preparar las siete geometrías de exposición ejecuta `python tools/preparar_bancos.py <carpeta-CAD10> <carpeta-SuarezSat-B11-XYZ>`. Se importa cada banco sin el dron antiguo y se excluye la llave de bloqueo A75 en las vistas de giro libre. El programa comprueba las alturas de los pivotes de los B10. Al cambiar una revisión, verifica recorridos, grupos de piezas y puntos de anclaje en `tools/bancos.js`, sustituye las siete vistas en `assets/visual` y revisa los controles en `assets/js/bancos.js`. Ejecuta la misma compilación del visor con npm. El identificador de versión de `viewer.js` debe coincidir en `assets/js/launch.js` y `assets/js/bancos.js`. Si cambias estos módulos, actualiza sus versiones en `modelo.html`.
 
 La animación de B10 ilustra los grados de libertad del diseño. En B11 se mueve la cámara alrededor del anclaje y del sistema de poleas. La reproducción de telemetría de Multimedia procede de otro ensayo.
 
