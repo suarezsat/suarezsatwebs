@@ -3,36 +3,37 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>La misión CanSat | SuarezSat</title>
+    <title>De lata a dron · Misión CanSat | SuarezSat</title>
     <meta
       name="description"
-      content="Cómo medimos la atmósfera, recuperamos el CanSat y desarrollamos un dron desplegable para explorar el terreno."
+      content="El paracaídas de SuarezSat se despliega desde el techo del CanSat. La R4 también puede despegar del suelo y volar sin paracaídas."
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
-    <meta property="og:title" content="La misión CanSat | SuarezSat" />
+    <meta property="og:title" content="De lata a dron · Misión CanSat | SuarezSat" />
     <meta
       property="og:description"
-      content="Cómo medimos la atmósfera, recuperamos el CanSat y desarrollamos un dron desplegable para explorar el terreno."
+      content="El paracaídas de SuarezSat se despliega desde el techo del CanSat. La R4 también puede despegar del suelo y volar sin paracaídas."
     />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/mision-r4.jpg" />
     <meta
       property="og:image:alt"
-      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+      content="De lata a dron. La R4 de SuarezSat desciende bajo su paracaídas rojo sobre las montañas de Granada."
     />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://www.suarezsat.es/mission.html" />
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <link rel="stylesheet" href="assets/css/descenso.css?v=2" />
+    <link rel="stylesheet" href="assets/css/descenso.css?v=3" />
     <script defer src="assets/js/main.js?v=6"></script>
-    <script defer src="assets/js/vuelo.js"></script>
+    <script defer src="assets/js/vuelo.js?v=2"></script>
   </head>
   <body id="top" class="page-mission">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -106,9 +107,9 @@
             <div class="eyebrow">CanSat · Segunda edición</div>
             <h1>De lata a dron<span>.</span></h1>
             <p>
-              El reto CanSat de la Agencia Espacial Europea consiste en construir un satélite del tamaño de
-              una lata. Queremos que, durante el descenso, nuestra lata pueda abrir cuatro brazos y explorar
-              el terreno.
+              En CanSat, la Agencia Espacial Europea nos reta a construir un satélite del tamaño de una lata.
+              Nuestro prototipo, la R4, tiene cuatro brazos plegables y puede
+              <a class="to-lift" href="#vuelo">volar sin paracaídas</a>.
             </p>
             <div class="actions">
               <a class="btn primary" href="modelo.html"
@@ -144,13 +145,13 @@
             </div>
           </div>
           <figure class="flight-view" id="flight-view">
-            <div class="flight-art">
+            <div class="flight-art" id="flight-art">
               <img
-                src="assets/visual/descenso-r4.webp"
+                src="assets/visual/descenso-r4.webp?v=2"
                 width="1360"
                 height="1700"
                 fetchpriority="high"
-                alt="La R4 plegada cuelga del paracaídas rojo mientras desciende."
+                alt="La R4 plegada desciende en horizontal. Una cuerda sale en vertical del centro del techo y se une a las cuerdas del paracaídas rojo."
               />
               <img
                 hidden
@@ -167,6 +168,21 @@
                 alt="El dron con los cuatro brazos extendidos y sus hélices rojas en posición de vuelo."
               />
             </div>
+            <button type="button" class="roof-zoom" aria-controls="flight-art" hidden>
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 6 6M7 10h6" />
+                <path class="plus" d="M10 7v6" />
+              </svg>
+              <span>Ver anclaje</span>
+            </button>
             <figcaption class="mono">R4 · Recreación del vuelo</figcaption>
           </figure>
           <div class="flight-legs" role="group" aria-label="Etapas del vuelo propuesto">
@@ -188,12 +204,12 @@
                 aria-hidden="true"
               >
                 <path
-                  d="M3 19a18 15 0 0 1 36 0q-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0Zm9 0q0-12 9-15 9 3 9 15M3 19l15 13m-6-13 7 13m3 0 8-13m-6 13 15-13M17.5 32h7v6h-7z"
+                  d="M3 19a18 15 0 0 1 36 0q-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0Zm9 0q0-12 9-15 9 3 9 15M3 19l18 10 18-10m-27 0 9 10 9-10m-9 10v5m-6 0h12v5H15z"
                 />
               </svg>
               <span><span class="mono">01</span>Descenso</span>
             </button>
-            <p id="leg-0">Bajo el paracaídas, la lata mide la temperatura y la presión del aire.</p>
+            <p id="leg-0">El paracaídas sale en vertical desde el techo de la lata y frena la caída.</p>
             <button
               type="button"
               disabled
@@ -218,7 +234,7 @@
               </svg>
               <span><span class="mono">02</span>Apertura</span>
             </button>
-            <p id="leg-1">El mecanismo debe liberar la estructura y desplegar los cuatro brazos.</p>
+            <p id="leg-1">Los cuatro brazos se abren y colocan los motores en posición de vuelo.</p>
             <button
               type="button"
               disabled
@@ -253,8 +269,9 @@
               <div class="eyebrow">Misión primaria</div>
               <h2 id="titulo-descenso">Qué medimos al bajar</h2>
               <p>
-                El lanzamiento está previsto a 1.100 metros de altura. Mientras baja en paracaídas, el CanSat
-                enviará sus mediciones por radio a la estación de tierra y guardará una copia a bordo.
+                El lanzamiento está previsto a 1.100 metros de altura. Durante el descenso, la lata medirá la
+                temperatura y la presión del aire. Enviará los datos por radio a tierra y guardará una copia a
+                bordo.
               </p>
               <figure class="canopy">
                 <img
@@ -331,34 +348,72 @@
           </div>
         </div>
       </section>
-      <section class="band dark reverse">
+      <section class="band dark free-flight" id="vuelo" aria-labelledby="titulo-vuelo">
         <div class="wrap">
           <div class="split">
-            <div>
-              <figure class="figure blueprint">
-                <img
-                  class=""
-                  src="assets/visual/despiece.webp"
-                  alt="Vista ilustrativa de los conjuntos separados del dron"
-                  loading="lazy"
-                  decoding="async"
-                />
+            <div class="lift-start">
+              <div class="eyebrow">Misión secundaria</div>
+              <h2 id="titulo-vuelo">Vuelo sin paracaídas</h2>
+              <p>
+                La R4 puede despegar desde el suelo y ganar altura por sí sola. Con los brazos abiertos, sus
+                cuatro hélices empujan el aire hacia abajo y elevan el dron.
+              </p>
+            </div>
+            <div class="lift-show">
+              <figure class="lift">
+                <video
+                  id="despegue"
+                  width="800"
+                  height="700"
+                  controls
+                  muted
+                  playsinline
+                  preload="none"
+                  poster="assets/visual/despegue-r4.webp"
+                  aria-label="Recreación del despegue de la R4"
+                  aria-describedby="maniobra"
+                >
+                  <source src="videos_multimedia/despegue-r4.mp4" type="video/mp4" />
+                </video>
+                <figcaption>
+                  <span class="sr-only" id="maniobra"
+                    >La R4 arranca sus cuatro motores, se eleva sin paracaídas, se mantiene en el aire y
+                    aterriza en la plataforma.</span
+                  >
+                  <div class="lift-labels mono">
+                    <span>R4 · Recreación</span>
+                    <span class="lift-phase" hidden>En tierra</span>
+                  </div>
+                  <div class="lift-controls" hidden>
+                    <button class="lift-toggle" type="button" aria-controls="despegue">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                        <path d="M6 3.9v16.2L20 12z" />
+                        <path class="pause-icon" d="M5 4h5v16H5zm9 0h5v16h-5z" />
+                      </svg>
+                      <span>Despegar</span>
+                    </button>
+                    <input
+                      type="range"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value="0"
+                      aria-label="Recorrer el vuelo de la R4"
+                      aria-controls="despegue"
+                      aria-valuetext="En tierra, 0 %"
+                    />
+                  </div>
+                  <span class="lift-error" role="status" hidden></span>
+                </figcaption>
               </figure>
             </div>
-            <div>
-              <div class="eyebrow">Misión secundaria</div>
-              <h2>Mirar más allá del descenso</h2>
+            <div class="lift-next">
               <p>
-                Con el paracaídas solo vemos lo que queda debajo de la lata. Queremos que el dron despliegue
-                los brazos y siga una ruta de búsqueda autónoma sobre una zona de riesgo.
+                Queremos que la R4 recorra una zona de búsqueda de forma autónoma. Si Spark detectara humo,
+                fuego o una persona, el equipo en tierra recibiría un aviso con la ubicación aproximada.
               </p>
-              <p>
-                La cámara fotografiaría el terreno durante el vuelo. Si Spark detecta humo, fuego o una
-                persona, la estación de tierra recibiría un aviso con su ubicación aproximada. Diseñamos
-                nuestras propias piezas y usamos componentes comerciales para mantener bajo el coste.
-              </p>
-              <a class="textlink" href="spark.html"
-                >De la imagen al aviso
+              <a class="textlink" href="spark.html#demo"
+                >Probar una detección con Spark
                 <svg
                   class="icon i-arrow"
                   viewBox="0 0 24 24"
@@ -459,8 +514,7 @@
                   </summary>
                   <p>
                     Es un prototipo educativo en pruebas. La decisión ante un posible incendio o una búsqueda
-                    corresponde a los profesionales. El uso en competición dependerá de las condiciones y
-                    autorizaciones del desafío.
+                    corresponde a los profesionales.
                   </p>
                 </details>
                 <details>

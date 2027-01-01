@@ -15,7 +15,8 @@ Para una vista previa local, ejecuta `python -m http.server 8080 --bind 127.0.0.
 - El acceso de patrocinadores se conserva durante la sesión del navegador. Los recursos de GitHub Pages son públicos. Guarda cualquier documentación confidencial en un servicio con autorización en el servidor.
 - La bitácora usa la dirección pública de `assets/js/avances-config.js`. Consulta la documentación de `cloudflare` para el panel. Mantén fuera de este repositorio las credenciales de los servicios.
 - Distingue los ensayos del equipo de las hipótesis de diseño. La demostración de Spark en la portada y en `spark.html` usa una escena ilustrativa y un mapa esquemático. Conserva la etiqueta de simulación al modificarla.
-- En `mission.html` las tres etapas del vuelo son una recreación con la R4. Al actualizar la geometría, sustituye también `descenso-r4.webp`, `apertura-r4.webp`, `lateral.webp` y las cuatro miniaturas `vista-*.webp` de la portada. Las tarjetas del equipo enlazan con el trabajo que presenta cada sección de la web.
+- En `mission.html` las tres etapas del vuelo son una recreación con la R4. Al actualizar la geometría, sustituye también `descenso-r4.webp`, `apertura-r4.webp`, `lateral.webp` y las cuatro miniaturas `vista-*.webp` de la portada. La R4 queda horizontal con la cuerda en vertical desde el centro del techo. La ampliación del anclaje en la primera etapa depende del encuadre. Para la vista previa al compartir Misión, actualiza el archivo `mision-r4.jpg` de 1.200 × 630 píxeles. Las tarjetas del equipo enlazan con el trabajo que presenta cada sección de la web.
+- La vista de `mission.html#vuelo` usa `assets/visual/despegue-r4.webp` y `videos_multimedia/despegue-r4.mp4` (800 × 700, sin sonido). Es una recreación del despegue, el vuelo y el aterrizaje. Si cambia el montaje, sustituye ambos recursos y ajusta las fases del reproductor en `assets/js/vuelo.js`. Mantén aparte el vídeo de la prueba real.
 
 ## Visor del prototipo
 
