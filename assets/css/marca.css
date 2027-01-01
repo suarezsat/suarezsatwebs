@@ -1,0 +1,242 @@
+.mark-studio {
+  display: grid;
+  grid-template-areas: 'view heading' 'view options';
+  grid-template-columns: minmax(0, 1.34fr) minmax(338px, 1fr);
+  gap: 24px clamp(36px, 6vw, 106px);
+}
+.mark-heading {
+  grid-area: heading;
+  align-self: end;
+}
+.mark-heading p {
+  margin-top: 16px;
+}
+.mark-view {
+  grid-area: view;
+  align-self: center;
+  background: radial-gradient(ellipse at 42% 42%, #214c70, #0b2744 53%, var(--ink));
+  color: white;
+  position: relative;
+  isolation: isolate;
+}
+.mark-view::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(../visual/relieve.svg) center / cover;
+  opacity: 0.1;
+}
+.mark-toolbar,
+.mark-view figcaption {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-inline: clamp(14px, 1.8vw, 32px);
+}
+.mark-toolbar {
+  justify-content: space-between;
+  padding-block: 18px 4px;
+}
+.mark-toolbar [role='group'] {
+  display: flex;
+  border: 1px solid #fff6;
+  border-radius: 5px;
+  background: #05172980;
+}
+.mark-studio button,
+.mark-input-head,
+.mark-background {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.mark-studio button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: 4px;
+}
+.mark-toolbar button:hover {
+  background: #ffffff19;
+}
+.mark-toolbar :focus-visible {
+  outline-color: white;
+}
+.mark-toolbar [role='group'] [aria-pressed='true'] {
+  background: var(--yellow);
+  color: var(--ink);
+}
+#marca-zoom[aria-pressed='true'] .mark-plus {
+  display: none;
+}
+.mark-window {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 15 / 11;
+}
+.mark-object,
+.mark-object img,
+.mark-object canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mark-object {
+  isolation: isolate;
+  transition: transform 480ms cubic-bezier(0.2, 0.65, 0.24, 1);
+}
+.mark-object canvas {
+  mix-blend-mode: multiply;
+}
+.mark-view figcaption {
+  font-size: 11px;
+  color: #e2effd;
+  padding-block: 14px 18px;
+}
+.mark-view figcaption::before {
+  content: '';
+  width: 20px;
+  height: 2px;
+  background: var(--yellow);
+  flex: none;
+}
+.mark-options {
+  grid-area: options;
+  min-width: 0;
+  align-self: start;
+}
+.mark-input-head,
+.mark-background {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+#marca-borrar {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 0;
+  min-height: 32px;
+  font-size: 13px;
+}
+.mark-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: 5px;
+}
+.mark-inputs button {
+  background: var(--yellow);
+  color: var(--ink);
+}
+.mark-inputs button:hover {
+  background: #ffec76;
+}
+#marca-nombre::placeholder {
+  color: #526379;
+}
+#marca-nombre:disabled {
+  opacity: 1;
+  color: var(--body);
+}
+.mark-options p {
+  margin-top: 9px;
+  font-size: 13px;
+  line-height: 1.52;
+}
+#marca-estado:empty {
+  margin: 0;
+}
+#marca-estado[data-error] {
+  color: #a1201b;
+  font-weight: 700;
+}
+.mark-background {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.mark-background span {
+  margin-right: auto;
+}
+.mark-background button {
+  border: 1px solid #8391a1;
+  padding-inline: 12px;
+  font-size: 13px;
+}
+.mark-background button[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.mark-background button::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #8391a1;
+  background: white;
+}
+.mark-background button[data-color='oscuro']::before {
+  background: var(--ink);
+}
+.mark-options .btn {
+  margin-top: 26px;
+}
+@media (max-width: 850px) {
+  .mark-studio {
+    grid-template-areas: 'heading' 'view' 'options';
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    max-width: 600px;
+  }
+  .mark-heading p {
+    margin-top: 12px;
+  }
+  .mark-toolbar {
+    padding-block: 12px 4px;
+  }
+  .mark-view figcaption {
+    padding-block: 10px 14px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .mark-studio button {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .mark-options .btn {
+    width: 100%;
+  }
+  .mark-background span {
+    flex-basis: 100%;
+    margin-bottom: 4px;
+  }
+  .mark-background button {
+    flex: 1;
+  }
+  #marca-zoom span {
+    display: none;
+  }
+  .mark-input-head {
+    font-size: 13px;
+  }
+}
+@media (max-width: 360px) {
+  .mark-inputs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-object {
+    transition: none;
+  }
+}

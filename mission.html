@@ -30,6 +30,7 @@
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/descenso.css" />
     <script defer src="assets/js/main.js"></script>
   </head>
   <body id="top" class="page-mission">
@@ -138,18 +139,75 @@
           />
         </div>
       </section>
-      <section class="band">
+      <section class="band" id="descenso" aria-labelledby="titulo-descenso">
         <div class="wrap">
           <div class="split">
             <div>
               <div class="eyebrow">Misión primaria</div>
-              <h2>Qué medimos al bajar</h2>
+              <h2 id="titulo-descenso">Qué medimos al bajar</h2>
               <p>
-                En el lanzamiento previsto a 1.100 metros, cada lectura nos ayudará a reconstruir el descenso.
-                El CanSat enviará datos por radio a la estación de tierra y guardará una copia a bordo.
+                El lanzamiento está previsto a 1.100 metros de altura. Mientras baja en paracaídas, el CanSat
+                enviará sus mediciones por radio a la estación de tierra y guardará una copia a bordo.
               </p>
+              <figure class="canopy">
+                <img
+                  src="assets/visual/paracaidas.webp"
+                  alt="Recreación del paracaídas rojo abierto, junto al patrón en cruz de los paneles de tela."
+                  width="1200"
+                  height="880"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="mono" aria-hidden="true">Recreación</span>
+                <figcaption>
+                  <svg viewBox="0 0 124 148" fill="none" stroke="currentColor" aria-hidden="true">
+                    <path d="M43 28h38v38h38v38H81v38H43v-38H5V66h38Z" stroke-width="1.7" fill="#ffffff85" />
+                    <path d="M43 28h38v38H43Z" fill="#d83020" stroke="#ad2116" />
+                    <path d="M43 66v38h38V66H43Z" stroke-dasharray="3 3" />
+                    <path d="M43 23V5M81 23V5M43 12h38m-32-3-6 3 6 3m26-6 6 3-6 3" />
+                    <path d="m60 85h4m-2-2v4" stroke-width="1.8" />
+                  </svg>
+                  <strong>15 × 15 cm</strong>
+                  <span class="mono">por panel</span>
+                </figcaption>
+              </figure>
+            </div>
+            <div>
+              <div class="rows">
+                <article>
+                  <span class="num">01</span>
+                  <div>
+                    <h3>Temperatura y presión</h3>
+                    <p>
+                      El sensor BME280 registra cómo cambian la temperatura y la presión del aire durante el
+                      descenso.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">02</span>
+                  <div>
+                    <h3>Altitud</h3>
+                    <p>
+                      Comparamos cada lectura de presión con la que tomamos en tierra para estimar a qué
+                      altura está el CanSat.
+                    </p>
+                  </div>
+                </article>
+                <article>
+                  <span class="num">03</span>
+                  <div>
+                    <h3>Recuperación</h3>
+                    <p>
+                      En las pruebas medimos un descenso de <strong>7,5 m/s</strong> con el paracaídas
+                      abierto. Lo cosemos en cruz con tela ripstop roja y lo unimos a la lata con cuerdas de
+                      nailon. Seguimos probando la resistencia de las uniones.
+                    </p>
+                  </div>
+                </article>
+              </div>
               <a class="textlink" href="multimedia.html#telemetria"
-                >Ver datos de un ensayo
+                >Ver los datos de un vuelo anterior
                 <svg
                   class="icon i-arrow"
                   viewBox="0 0 24 24"
@@ -162,36 +220,6 @@
                 >
                   <path d="M4 12h16m-7-7 7 7-7 7" /></svg
               ></a>
-            </div>
-            <div>
-              <div class="rows">
-                <article>
-                  <span class="num">01</span>
-                  <div>
-                    <h3>Temperatura y presión</h3>
-                    <p>El sensor BME280 registra cómo cambia el aire durante la caída.</p>
-                  </div>
-                </article>
-                <article>
-                  <span class="num">02</span>
-                  <div>
-                    <h3>Altitud</h3>
-                    <p>
-                      Tomamos la presión de partida como referencia para estimar la altura en cada momento.
-                    </p>
-                  </div>
-                </article>
-                <article>
-                  <span class="num">03</span>
-                  <div>
-                    <h3>Recuperación</h3>
-                    <p>
-                      Hemos medido un descenso de 7,5 m/s con nuestro paracaídas de tela ripstop roja en forma
-                      de cruz. Seguimos probando las uniones.
-                    </p>
-                  </div>
-                </article>
-              </div>
             </div>
           </div>
         </div>

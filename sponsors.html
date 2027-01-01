@@ -30,7 +30,9 @@
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css?v=8" />
+    <link rel="stylesheet" href="assets/css/marca.css" />
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/marca.js"></script>
   </head>
   <body id="top" class="page-sponsors">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -287,7 +289,10 @@
       <section class="band pale" id="niveles" aria-labelledby="titulo-orbitas">
         <div class="wrap">
           <div class="eyebrow">Niveles de patrocinio</div>
-          <h2 id="titulo-orbitas">Elige tu órbita</h2>
+          <div class="orbit-top actions">
+            <h2 id="titulo-orbitas">Elige tu órbita</h2>
+            <a class="textlink" href="#marca">Prueba tu logo en el dron <span aria-hidden="true">↓</span></a>
+          </div>
           <div class="levels">
             <a href="contact.html?motivo=patrocinio&amp;nivel=10#formulario">
               <div class="orbit-top">
@@ -437,6 +442,142 @@
             Los niveles son acumulativos. Acordamos contigo cómo mostrar tu nombre y tu logotipo antes de
             publicarlos. <a href="crowdfunding.html#apoyo">Ver el banner de apoyo</a>
           </p>
+        </div>
+      </section>
+      <section class="band" id="marca" aria-labelledby="marca-titulo">
+        <div class="wrap mark-studio">
+          <div class="mark-heading">
+            <div class="eyebrow">Órbita Alta · Desde 100 €</div>
+            <h2 id="marca-titulo">Tu logo a bordo</h2>
+            <p>
+              Así podría verse tu marca en nuestro dron o en el paracaídas. La ubicación y el tamaño son
+              orientativos y se acuerdan con el equipo.
+            </p>
+          </div>
+          <figure class="mark-view">
+            <div class="mark-toolbar" hidden>
+              <div role="group" aria-label="Vista del logotipo">
+                <button type="button" aria-pressed="true" aria-controls="marca-escena" data-view="r4">
+                  Dron
+                </button>
+                <button type="button" aria-pressed="false" aria-controls="marca-escena" data-view="vela">
+                  Paracaídas
+                </button>
+              </div>
+              <button
+                type="button"
+                id="marca-zoom"
+                aria-controls="marca-escena"
+                aria-pressed="false"
+                aria-label="Ampliar el logotipo"
+              >
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="10.5" cy="10.5" r="7.5" />
+                  <path d="m16 16 5 5M7 10.5h7" />
+                  <path class="mark-plus" d="M10.5 7v7" />
+                </svg>
+                <span>Ampliar</span>
+              </button>
+            </div>
+            <div class="mark-window" id="marca-escena">
+              <div class="mark-object">
+                <img
+                  id="marca-r4"
+                  src="assets/visual/marca-r4.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1920"
+                  height="1408"
+                  alt="Vista inferior del dron R4 con un espacio para el logotipo en la carcasa."
+                />
+                <img
+                  hidden
+                  id="marca-vela"
+                  src="assets/visual/marca-vela.webp"
+                  loading="lazy"
+                  decoding="async"
+                  width="1920"
+                  height="1408"
+                  alt="Recreación del paracaídas rojo con un espacio para el logotipo en el panel central."
+                />
+                <canvas width="1" height="1" aria-hidden="true"></canvas>
+              </div>
+            </div>
+            <figcaption class="mono" aria-live="polite">R4 · Vista inferior</figcaption>
+          </figure>
+          <div class="mark-options">
+            <div class="mark-editor" hidden>
+              <div class="mark-input-head">
+                <label for="marca-nombre">Nombre de tu marca</label>
+                <button type="button" id="marca-borrar" hidden>Restablecer</button>
+              </div>
+              <div class="mark-inputs">
+                <input
+                  type="text"
+                  id="marca-nombre"
+                  maxlength="30"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Tu marca"
+                />
+                <input
+                  type="file"
+                  id="marca-archivo"
+                  hidden
+                  accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                  aria-label="Archivo del logotipo"
+                />
+                <button type="button" id="marca-elegir" aria-describedby="marca-ayuda">
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <circle cx="8.5" cy="8.5" r="1.5" />
+                    <path d="m3 17 4-4 3 3 5-6 6 6" />
+                  </svg>
+                  <span>Elegir logo</span>
+                </button>
+              </div>
+              <p id="marca-ayuda">PNG, JPG o WebP de hasta 8 MB. La imagen se queda en tu dispositivo.</p>
+              <p id="marca-estado" role="status"></p>
+              <div class="mark-background" role="group" aria-label="Fondo del logotipo">
+                <span>Fondo del logo</span>
+                <button type="button" aria-pressed="true" data-color="claro">Claro</button>
+                <button type="button" aria-pressed="false" data-color="oscuro">Oscuro</button>
+              </div>
+            </div>
+            <noscript><p>Activa JavaScript para probar tu logo en las dos vistas.</p></noscript>
+            <a class="btn ink" href="contact.html?motivo=patrocinio&amp;nivel=100#formulario"
+              >Consultar Órbita Alta
+              <svg
+                class="icon i-up"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 19 19 5M6 5h13v13" />
+              </svg>
+            </a>
+          </div>
         </div>
       </section>
       <section class="band callband">
