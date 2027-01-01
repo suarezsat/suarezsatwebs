@@ -272,7 +272,7 @@
   }
 }
 
-/* El tramo de cuerda que parte del techo se ve de cerca sin pedir otra imagen. */
+/* La ampliación mantiene la lata vertical y la unión superior dentro del encuadre. */
 .flight .to-lift {
   text-decoration-color: var(--yellow);
   text-underline-offset: 0.23em;
@@ -293,7 +293,7 @@
   height: auto;
   max-height: 100%;
   animation: none;
-  transform-origin: 50% 80%;
+  transform-origin: 50% 78%;
   transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 @keyframes bajar {
@@ -310,7 +310,7 @@
   mask-image: linear-gradient(transparent, black 10%);
 }
 .flight.detail .flight-art img:first-child {
-  transform: translateY(-38%) scale(2.4);
+  transform: translateY(-28%) scale(2.4);
 }
 .roof-zoom {
   display: flex;

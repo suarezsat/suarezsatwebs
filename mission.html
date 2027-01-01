@@ -6,7 +6,7 @@
     <title>De lata a dron · Misión CanSat | SuarezSat</title>
     <meta
       name="description"
-      content="El paracaídas de SuarezSat se despliega desde el techo del CanSat. La R4 también puede despegar del suelo y volar sin paracaídas."
+      content="La R4 se lanza en vertical y desciende bajo su paracaídas. Con los brazos abiertos, también puede despegar del suelo y volar en horizontal sin paracaídas."
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
@@ -15,12 +15,12 @@
     <meta property="og:title" content="De lata a dron · Misión CanSat | SuarezSat" />
     <meta
       property="og:description"
-      content="El paracaídas de SuarezSat se despliega desde el techo del CanSat. La R4 también puede despegar del suelo y volar sin paracaídas."
+      content="La R4 se lanza en vertical y desciende bajo su paracaídas. Con los brazos abiertos, también puede despegar del suelo y volar en horizontal sin paracaídas."
     />
-    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/mision-r4.jpg" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/mision-r4.jpg?v=2" />
     <meta
       property="og:image:alt"
-      content="De lata a dron. La R4 de SuarezSat desciende bajo su paracaídas rojo sobre las montañas de Granada."
+      content="De lata a dron. La R4 de SuarezSat cuelga en vertical de su paracaídas rojo sobre la sierra."
     />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -31,7 +31,7 @@
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <link rel="stylesheet" href="assets/css/descenso.css?v=3" />
+    <link rel="stylesheet" href="assets/css/descenso.css?v=4" />
     <script defer src="assets/js/main.js?v=6"></script>
     <script defer src="assets/js/vuelo.js?v=2"></script>
   </head>
@@ -147,11 +147,11 @@
           <figure class="flight-view" id="flight-view">
             <div class="flight-art" id="flight-art">
               <img
-                src="assets/visual/descenso-r4.webp?v=2"
+                src="assets/visual/descenso-r4.webp?v=3"
                 width="1360"
                 height="1700"
                 fetchpriority="high"
-                alt="La R4 plegada desciende en horizontal. Una cuerda sale en vertical del centro del techo y se une a las cuerdas del paracaídas rojo."
+                alt="La R4 plegada cuelga en vertical bajo el paracaídas rojo. La cuerda se une al extremo superior de la lata."
               />
               <img
                 hidden
@@ -204,12 +204,12 @@
                 aria-hidden="true"
               >
                 <path
-                  d="M3 19a18 15 0 0 1 36 0q-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0Zm9 0q0-12 9-15 9 3 9 15M3 19l18 10 18-10m-27 0 9 10 9-10m-9 10v5m-6 0h12v5H15z"
+                  d="M4 16a17 13 0 0 1 34 0q-4.25-5-8.5 0-4.25-5-8.5 0-4.25-5-8.5 0-4.25-5-8.5 0ZM12.5 16Q13 5 21 3q8 2 8.5 13M4 16l17 8 17-8m-25.5 0L21 24l8.5-8M21 24v4m-3 0h6v11h-6z"
                 />
               </svg>
               <span><span class="mono">01</span>Descenso</span>
             </button>
-            <p id="leg-0">El paracaídas sale en vertical desde el techo de la lata y frena la caída.</p>
+            <p id="leg-0">La R4 se lanza en vertical y mantiene esa posición al descender en paracaídas.</p>
             <button
               type="button"
               disabled
@@ -234,7 +234,9 @@
               </svg>
               <span><span class="mono">02</span>Apertura</span>
             </button>
-            <p id="leg-1">Los cuatro brazos se abren y colocan los motores en posición de vuelo.</p>
+            <p id="leg-1">
+              Para volar con los motores, la R4 se coloca en horizontal y abre los cuatro brazos.
+            </p>
             <button
               type="button"
               disabled
@@ -269,9 +271,9 @@
               <div class="eyebrow">Misión primaria</div>
               <h2 id="titulo-descenso">Qué medimos al bajar</h2>
               <p>
-                El lanzamiento está previsto a 1.100 metros de altura. Durante el descenso, la lata medirá la
-                temperatura y la presión del aire. Enviará los datos por radio a tierra y guardará una copia a
-                bordo.
+                Prevemos iniciar el descenso a 1.100 metros de altura. La lata colgará en vertical del
+                paracaídas, con los cuatro brazos plegados. Medirá la temperatura y la presión del aire,
+                enviará los datos por radio a tierra y guardará una copia a bordo.
               </p>
               <figure class="canopy">
                 <img
