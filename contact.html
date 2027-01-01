@@ -29,8 +29,9 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=8" />
-    <script defer src="assets/js/main.js?v=5"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/contacto.css" />
+    <script defer src="assets/js/main.js?v=6"></script>
   </head>
   <body id="top" class="page-contact">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -40,12 +41,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html" aria-current="page">Contacto</a
-            ><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html" aria-current="page">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -95,24 +105,68 @@
             <div class="eyebrow">IES Padre Suárez · Granada</div>
             <h1>Contacto<span>.</span></h1>
             <p>
-              ¿Quieres colaborar, organizar una charla o preguntar por el prototipo? Escríbenos y te pondremos
-              en contacto con la persona del equipo que lleva ese tema.
+              ¿Tienes una propuesta de colaboración, una invitación a una charla o una duda sobre el dron? Tu
+              mensaje llega a los estudiantes de SuarezSat.
             </p>
+            <div class="actions">
+              <a class="btn primary" href="#formulario"
+                >Escribir al equipo <span aria-hidden="true">↓</span></a
+              >
+              <a class="textlink" href="sponsors.html#niveles"
+                >Ver las órbitas <span aria-hidden="true">↗</span></a
+              >
+            </div>
           </div>
         </div>
       </section>
       <section class="band reach" id="formulario">
         <div class="wrap">
           <div class="split">
-            <div>
-              <div class="eyebrow">Correo del equipo</div>
+            <div class="contact-direct">
+              <div class="eyebrow">Contacto directo</div>
               <h2>Hablemos</h2>
-              <a class="address" href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a>
+              <div class="direct-mail">
+                <a class="address" href="mailto:suarezsatinfo@gmail.com">suarezsatinfo@gmail.com</a>
+                <button
+                  type="button"
+                  class="copy-address"
+                  aria-label="Copiar correo del equipo"
+                  title="Copiar correo"
+                  hidden
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="8" y="8" width="13" height="13" rx="2" />
+                    <path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" />
+                  </svg>
+                </button>
+              </div>
+              <p role="status" id="copy-result"></p>
               <div class="contactlist">
                 <h3>Teléfonos</h3>
-                <a href="tel:+34686804598">+34 686 80 45 98</a><a href="tel:+34688740532">+34 688 74 05 32</a>
-                <h3>Centro</h3>
-                <p>IES Padre Suárez<br />Gran Vía de Colón, 61<br />18001 Granada, España</p>
+                <div class="direct-tel">
+                  <a href="tel:+34686804598">+34 686 80 45 98</a>
+                  <a href="tel:+34688740532">+34 688 74 05 32</a>
+                </div>
+                <figure class="school-address">
+                  <img
+                    src="assets/visual/instituto.jpg"
+                    alt="Fachada del instituto"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <h3>IES Padre Suárez</h3>
+                    <p>Gran Vía de Colón, 61<br />18001 Granada, España</p>
+                  </figcaption>
+                </figure>
                 <div class="social">
                   <a href="https://www.instagram.com/suarezsat_26/" target="_blank" rel="noopener noreferrer"
                     >Instagram
@@ -157,29 +211,38 @@
                 </div>
               </div>
             </div>
-            <div>
-              <h2 class="formheader">Escribe al equipo</h2>
+            <div class="contact-write">
+              <h2 class="formheader" id="write-title">Escribe al equipo</h2>
               <p class="notice" role="status" hidden></p>
-              <form action="https://formsubmit.co/suarezsatinfo@gmail.com" method="POST">
-                <label for="nombre">Nombre</label>
-                <input
-                  id="nombre"
-                  name="nombre"
-                  autocomplete="name"
-                  type="text"
-                  placeholder="Tu nombre y apellidos"
-                  required
-                />
-
-                <label for="email">Correo electrónico</label>
-                <input
-                  id="email"
-                  name="email"
-                  autocomplete="email"
-                  type="email"
-                  placeholder="tuemail@ejemplo.com"
-                  required
-                />
+              <form
+                action="https://formsubmit.co/suarezsatinfo@gmail.com"
+                method="POST"
+                aria-labelledby="write-title"
+              >
+                <div class="sender">
+                  <div>
+                    <label for="nombre">Nombre</label>
+                    <input
+                      id="nombre"
+                      name="nombre"
+                      autocomplete="name"
+                      type="text"
+                      placeholder="Tu nombre y apellidos"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label for="email">Correo electrónico</label>
+                    <input
+                      id="email"
+                      name="email"
+                      autocomplete="email"
+                      type="email"
+                      placeholder="tuemail@ejemplo.com"
+                      required
+                    />
+                  </div>
+                </div>
 
                 <label for="motivo">Motivo</label>
                 <select id="motivo" name="motivo" required>
@@ -196,16 +259,26 @@
                 <fieldset class="support-options" id="colaboracion" hidden disabled>
                   <legend>Tu colaboración</legend>
                   <label for="aportacion">Aportación prevista en euros <span>(opcional)</span></label>
-                  <input
-                    id="aportacion"
-                    name="Aportación en euros"
-                    type="number"
-                    min="0.01"
-                    step="0.01"
-                    placeholder="Importe en €"
-                    inputmode="decimal"
-                    aria-describedby="opt-level"
-                  />
+                  <div class="amount-row">
+                    <div class="amount-presets" role="group" aria-label="Importes de las órbitas" hidden>
+                      <button type="button" aria-pressed="false" data-amount="10">10 €</button>
+                      <button type="button" aria-pressed="false" data-amount="50">50 €</button>
+                      <button type="button" aria-pressed="false" data-amount="100">100 €</button>
+                    </div>
+                    <span class="amount-value">
+                      <input
+                        id="aportacion"
+                        name="Aportación en euros"
+                        type="number"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Otro importe"
+                        inputmode="decimal"
+                        aria-describedby="opt-level"
+                      />
+                      <span aria-hidden="true">€</span>
+                    </span>
+                  </div>
                   <p id="opt-level" role="status"></p>
                   <input type="hidden" name="Órbita" id="opt-orbit" disabled />
                   <label class="opt-in" id="opt-logo" hidden
@@ -236,7 +309,7 @@
                 <textarea
                   id="mensaje"
                   name="mensaje"
-                  rows="5"
+                  rows="4"
                   placeholder="Cuéntanos en qué podemos ayudarte"
                   required
                 ></textarea>
@@ -244,11 +317,28 @@
                 <input type="hidden" name="_next" value="https://www.suarezsat.es/contact.html?enviado=1" />
                 <input type="hidden" name="_captcha" value="false" />
 
-                <button class="btn ink" type="submit">Enviar mensaje</button>
+                <div class="send-line">
+                  <button class="btn ink" type="submit">
+                    Enviar mensaje
+                    <svg
+                      class="icon"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      fill="none"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m3 4 18 8-18 8 3-8-3-8zm3 8h15" />
+                    </svg>
+                  </button>
+                  <span id="proposal-note" hidden>Enviar tu propuesta no implica ningún pago.</span>
+                </div>
               </form>
               <small
-                >FormSubmit tramita el envío al correo del equipo. También puedes escribirnos directamente por
-                correo.</small
+                >FormSubmit envía tu mensaje al correo del equipo. También puedes
+                <a href="mailto:suarezsatinfo@gmail.com">escribirnos directamente</a>.</small
               >
             </div>
           </div>

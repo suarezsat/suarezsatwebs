@@ -7,7 +7,7 @@ Para una vista previa local, ejecuta `python -m http.server 8080 --bind 127.0.0.
 ## Actualizar el sitio
 
 - Edita los HTML directamente. Las secciones comparten `assets/css/main.css` y `assets/js/main.js`. Si cambias la navegación, actualiza también la página 404 y el pie de página. Añade a `sitemap.xml` las secciones públicas que deban indexarse.
-- Actualiza en `crowdfunding.html` el importe, la barra de progreso, su etiqueta accesible y el porcentaje. La cifra se mantiene manualmente.
+- Actualiza en `crowdfunding.html` el importe de la campaña en el atributo `value` de `progress` y la meta en `max`. La cifra se mantiene a mano. El navegador calcula la posición del dron, el porcentaje y el importe restante. Para la vista sin JavaScript, mantén al día también `--share`, el contenido de `progress` y las tres cantidades del pie de la figura. El presupuesto de componentes es una estimación independiente.
 - Los niveles son acumulativos. Desde 10 € la Órbita Baja incluye el nombre en el banner de apoyo. Desde 50 € la Órbita Media suma el logotipo en todos los canales. Desde 100 € la Órbita Alta permite solicitar también la presencia del logotipo en el paracaídas y el dron. Las tres incluyen la newsletter.
 - Mantén iguales los importes y condiciones de `sponsors.html#niveles`, `crowdfunding.html#niveles`, `presentacion/suarezsat-2027.pdf` y `assets/js/main.js`. Los enlaces de contacto pueden incluir un importe en el parámetro `nivel`. El formulario calcula la órbita vigente y permite cambiarlo antes de enviar.
 - Añade al banner `crowdfunding.html#apoyo` el nombre acordado con cada colaborador, sin indicar el importe. La lista inicial contiene las nueve entidades reconocidas por el equipo, sin asignarles un nivel. Para la Órbita Media y la Alta, coordina también la presencia del logotipo en portada, patrocinadores, redes, vídeos, presentaciones y eventos.
@@ -15,6 +15,7 @@ Para una vista previa local, ejecuta `python -m http.server 8080 --bind 127.0.0.
 - El acceso de patrocinadores se conserva durante la sesión del navegador. Los recursos de GitHub Pages son públicos. Guarda cualquier documentación confidencial en un servicio con autorización en el servidor.
 - La bitácora usa la dirección pública de `assets/js/avances-config.js`. Consulta la documentación de `cloudflare` para el panel. Mantén fuera de este repositorio las credenciales de los servicios.
 - Distingue los ensayos del equipo de las hipótesis de diseño. La demostración de Spark en la portada y en `spark.html` usa una escena ilustrativa y un mapa esquemático. Conserva la etiqueta de simulación al modificarla.
+- En `mission.html` las tres etapas del vuelo son una recreación con la R4. Al actualizar la geometría, sustituye también `descenso-r4.webp`, `apertura-r4.webp`, `lateral.webp` y las cuatro miniaturas `vista-*.webp` de la portada. Las tarjetas del equipo enlazan con el trabajo que presenta cada sección de la web.
 
 ## Visor del prototipo
 
@@ -43,6 +44,6 @@ La animación de B10 ilustra los grados de libertad del diseño. En B11 se mueve
 
 ## Clasificación y vídeos
 
-La clasificación de la fase 1 de Samsung está en `avances.html#samsung`, además del diario dinámico. Al actualizarla, distingue cada fase de la clasificación final y comprueba la referencia en portada, equipo, patrocinadores y la ficha de patrocinio. Mantén la captura original de la clasificación.
+La clasificación de la fase 1 de Samsung está en `avances.html#samsung`, además del diario dinámico. Al actualizarla, distingue cada fase de la clasificación final y comprueba la referencia en portada, equipo, patrocinadores y la ficha de patrocinio. Mantén la captura original de la clasificación. El diálogo amplía el resultado de SuarezSat en la esquina inferior derecha de esa misma captura. Si cambia la composición, revisa `.result-image` en la hoja de estilos, los textos alternativos y los mensajes en `assets/js/avances.js`.
 
 Los tres destacados de multimedia.html#instagram se seleccionaron el 31 de diciembre de 2026 entre los reels publicados por @suarezsat_26 de septiembre a diciembre de 2026. El orden corresponde a las reproducciones acumuladas en la pestaña Reels de Instagram. No se guardan ni se muestran contadores. Al revisar los últimos cuatro meses, actualiza el periodo, los enlaces, las portadas, las fechas, los textos y los nombres accesibles. El reproductor oficial se carga al pulsar una portada. Sin JavaScript funcionan los enlaces directos.

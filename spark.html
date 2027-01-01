@@ -29,8 +29,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <script defer src="assets/js/main.js?v=6"></script>
   </head>
   <body id="top" class="page-spark">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -40,11 +40,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html" aria-current="page">Spark</a
-          ><a href="modelo.html">Diseño 3D</a><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html" aria-current="page">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -88,7 +98,7 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="intro with-art">
+      <section class="intro with-art spark-intro">
         <div class="wrap">
           <div class="intro-text">
             <div class="eyebrow">Visión artificial · SuarezSat</div>
@@ -116,17 +126,18 @@
           </div>
           <img
             class="cut"
+            fetchpriority="high"
             src="assets/visual/inferior.webp"
             alt="Vista de la cara inferior del dron que aloja los sensores"
             decoding="async"
           />
         </div>
       </section>
-      <section class="band reverse" id="demo">
+      <section class="band spark-demo" id="demo">
         <div class="wrap">
           <div class="split">
             <div>
-              <figure class="demo" data-state="0">
+              <figure class="demo" id="spark-station" data-state="0">
                 <div class="screen">
                   <img
                     class=""
@@ -135,8 +146,32 @@
                     loading="lazy"
                     decoding="async"
                   />
-                  <span aria-hidden="true" class="target person"><b>Persona</b></span
-                  ><span aria-hidden="true" class="target smoke"><b>Humo</b></span>
+                  <button
+                    type="button"
+                    class="target person"
+                    aria-pressed="false"
+                    aria-label="Ampliar la persona del sendero"
+                    data-object="0"
+                  >
+                    <b>Persona</b>
+                  </button>
+                  <button
+                    type="button"
+                    class="target smoke"
+                    aria-pressed="false"
+                    aria-label="Ampliar el humo del pinar"
+                    data-object="1"
+                  >
+                    <b>Humo</b>
+                  </button>
+                  <button
+                    type="button"
+                    class="detail-object"
+                    aria-label="Volver a la imagen completa con las detecciones"
+                    hidden
+                  >
+                    <span class="mono">Volver a la imagen</span>
+                  </button>
                   <div class="map" aria-hidden="true" role="group" aria-label="Avisos simulados">
                     <button class="p1" data-alert="0" aria-pressed="false">Persona</button
                     ><button class="p2" data-alert="1" aria-pressed="false">Humo</button>
@@ -154,30 +189,44 @@
                 </figcaption>
               </figure>
             </div>
-            <div>
-              <div class="eyebrow">Demostración interactiva</div>
-              <h2>De la cámara al mapa</h2>
-              <p>
-                Prueba los tres pasos de esta escena simulada. Primero verás lo que captaría el dron. Después,
-                las posibles detecciones y el aviso que queremos mostrar en tierra.
-              </p>
-              <p>
-                Esta imagen generada con IA sirve para explicar el proceso. Las marcas y el mapa son ejemplos,
-                sin datos de una emergencia real.
+            <div class="demo-copy">
+              <div class="demo-question">
+                <div class="eyebrow">Demostración interactiva</div>
+                <h2>De la cámara al mapa</h2>
+                <p data-instruction>
+                  Hay una persona en el sendero y una columna de humo entre los pinos. ¿Puedes encontrar las
+                  dos antes de activar Spark?
+                </p>
+              </div>
+              <div class="inspection" hidden>
+                <div class="evidence" role="group" aria-label="Ampliar una detección">
+                  <button type="button" data-inspect="0" aria-controls="spark-station" aria-pressed="false">
+                    <span class="photo-fragment" aria-hidden="true"></span><span>Persona</span>
+                  </button>
+                  <button type="button" data-inspect="1" aria-controls="spark-station" aria-pressed="false">
+                    <span class="photo-fragment" aria-hidden="true"></span><span>Humo</span>
+                  </button>
+                </div>
+                <button type="button" class="btn ink" data-forward aria-controls="spark-station">
+                  Mostrar detecciones
+                </button>
+              </div>
+              <p class="demo-note">
+                Simulación con una imagen generada por IA. Las marcas y el mapa son ilustrativos.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <section class="band dark">
+      <section class="band dark signal" id="localizar">
         <div class="wrap">
           <div class="split">
             <div>
               <div class="eyebrow">El reto de localizar</div>
-              <h2>Reconocer humo es solo el primer paso</h2>
+              <h2>¿Dónde está el humo?</h2>
               <p>
-                La posición del dron y la de lo que aparece en la imagen pueden estar a decenas de metros.
-                Para estimar esa distancia necesitamos conocer la altura y hacia dónde mira la cámara.
+                El GPS nos dice dónde está el dron. El humo puede estar a decenas de metros. Para situarlo en
+                el mapa necesitamos saber a qué altura volamos y hacia dónde apunta la cámara.
               </p>
               <a class="textlink" href="mission.html"
                 >Ver cómo lo probamos
@@ -231,7 +280,7 @@
           </div>
         </div>
       </section>
-      <section class="band pale">
+      <section class="band pale" id="objetivos">
         <div class="wrap">
           <div class="eyebrow">Diseño preliminar · Diciembre de 2026</div>
           <h2>Cómo mediremos el éxito</h2>

@@ -29,8 +29,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=7" />
-    <script defer src="assets/js/main.js?v=4"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <script defer src="assets/js/main.js?v=6"></script>
     <link rel="preload" href="assets/visual/sierra.webp" as="image" />
   </head>
   <body id="top" class="page-index">
@@ -41,11 +41,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html" aria-current="page">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -95,8 +105,8 @@
             <div class="eyebrow">Granada · CanSat 2026/27</div>
             <h1>Un dron para<br />salvar vidas<span>.</span></h1>
             <p>
-              Somos ocho estudiantes del IES Padre Suárez. Diseñamos un dron del tamaño de una lata para
-              detectar incendios y localizar personas desaparecidas con Spark, nuestra IA.
+              Somos ocho estudiantes del IES Padre Suárez. Diseñamos un dron que cabe en una lata y entrenamos
+              a Spark, nuestra IA, para detectar incendios y localizar personas desaparecidas.
             </p>
             <div class="actions">
               <a class="btn primary" href="modelo.html"
@@ -132,7 +142,7 @@
             </div>
           </div>
           <div class="air">
-            <a href="modelo.html" aria-label="Explorar el prototipo en 3D" id="model-link">
+            <a href="modelo.html" aria-label="Explorar el prototipo en 3D" id="model-link" draggable="false">
               <picture
                 ><source media="(max-width:640px)" srcset="assets/visual/movil.webp" />
                 <img
@@ -140,6 +150,7 @@
                   width="1728"
                   height="1296"
                   alt="Prototipo SuarezSat con antena GPS vertical, cuatro motores y hélices rojas"
+                  draggable="false"
                   fetchpriority="high" /></picture
             ></a>
             <div class="caption">
@@ -188,7 +199,7 @@
                 <path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3c0 5 1 7 5 7m9-7h4c0 5-1 7-5 7m-4 2v6m-5 1h10" /></svg
               ><span><b>Samsung Solve for Tomorrow</b><small>Top 3 España · Fase 1</small></span></a
             >
-            <div class="switcher">
+            <div class="switcher" role="group" aria-label="Vistas del prototipo" hidden>
               <span aria-live="polite" id="shot">01 / 04 &nbsp; Desplegado</span
               ><button class="round" data-switch="-1" aria-label="Vista anterior">
                 <svg
@@ -202,8 +213,51 @@
                   aria-hidden="true"
                 >
                   <path d="M20 12H4m7 7-7-7 7-7" />
-                </svg></button
-              ><button class="round" data-switch="1" aria-label="Vista siguiente">
+                </svg>
+              </button>
+              <div class="view-strip">
+                <button
+                  type="button"
+                  aria-controls="model-link"
+                  data-slide="0"
+                  aria-pressed="true"
+                  aria-label="Desplegado"
+                >
+                  <img alt="" src="assets/visual/vista-portada.webp" width="136" height="102" />
+                  <span>Desplegado</span>
+                </button>
+                <button
+                  type="button"
+                  aria-controls="model-link"
+                  data-slide="1"
+                  aria-pressed="false"
+                  aria-label="Plegado"
+                >
+                  <img alt="" src="assets/visual/vista-plegado.webp" width="136" height="102" />
+                  <span>Plegado</span>
+                </button>
+                <button
+                  type="button"
+                  aria-controls="model-link"
+                  data-slide="2"
+                  aria-pressed="false"
+                  aria-label="Despiece"
+                >
+                  <img alt="" src="assets/visual/vista-despiece.webp" width="123" height="102" />
+                  <span>Despiece</span>
+                </button>
+                <button
+                  type="button"
+                  aria-controls="model-link"
+                  data-slide="3"
+                  aria-pressed="false"
+                  aria-label="Plano"
+                >
+                  <img alt="" src="assets/visual/vista-plano.webp" width="144" height="101" />
+                  <span>Plano</span>
+                </button>
+              </div>
+              <button class="round" data-switch="1" aria-label="Vista siguiente">
                 <svg
                   class="icon i-arrow"
                   viewBox="0 0 24 24"
@@ -276,21 +330,20 @@
           </div>
         </div>
       </div>
-      <section class="band pale">
+      <section class="band pale home-can" id="lata">
         <div class="wrap">
           <div class="split">
             <div>
               <div class="eyebrow">01 / La misión</div>
               <h2>¿Por qué una lata?</h2>
               <p>
-                CanSat es un reto de la Agencia Espacial Europea. Consiste en reunir los sistemas de un
-                satélite en el espacio de una lata de refresco. Durante el descenso medimos la presión y la
-                temperatura y las enviamos por radio.
+                En el reto CanSat tenemos que meter los sistemas de un satélite en el espacio de una lata de
+                refresco. Bajo el paracaídas, la lata mide la presión y la temperatura y envía los datos por
+                radio.
               </p>
               <p>
-                Nos hicimos otra pregunta. ¿Y si, en lugar de observar solo lo que hay debajo del paracaídas,
-                pudiéramos dirigir la cámara hacia donde hace falta buscar? Así nacieron los cuatro brazos
-                plegables.
+                ¿Cómo podemos mirar más allá de lo que hay justo debajo? Diseñamos cuatro brazos que se
+                pliegan contra la lata. Al abrirlos, los motores quedan en posición de vuelo.
               </p>
               <a class="textlink" href="mission.html"
                 >Cómo funciona la misión
@@ -309,6 +362,9 @@
             </div>
             <div>
               <figure class="sequence">
+                <div class="sequence-top mono">
+                  <span>Despliegue · R4</span><span id="arm-phase">Plegado</span>
+                </div>
                 <div class="atlas" role="img" aria-label="Despliegue ilustrativo de los cuatro brazos"></div>
                 <div class="transport">
                   <button class="round" id="animate" aria-label="Reproducir apertura">
@@ -348,6 +404,9 @@
                     <div class="limits mono"><span>Plegado</span><span>Desplegado</span></div>
                   </div>
                 </div>
+                <figcaption>
+                  Simulación de apertura sin hélices. Pulsa reproducir o mueve la barra.
+                </figcaption>
               </figure>
             </div>
           </div>
@@ -366,8 +425,32 @@
                     loading="lazy"
                     decoding="async"
                   />
-                  <span aria-hidden="true" class="target person"><b>Persona</b></span
-                  ><span aria-hidden="true" class="target smoke"><b>Humo</b></span>
+                  <button
+                    type="button"
+                    class="target person"
+                    aria-pressed="false"
+                    aria-label="Ampliar la persona del sendero"
+                    data-object="0"
+                  >
+                    <b>Persona</b>
+                  </button>
+                  <button
+                    type="button"
+                    class="target smoke"
+                    aria-pressed="false"
+                    aria-label="Ampliar el humo del pinar"
+                    data-object="1"
+                  >
+                    <b>Humo</b>
+                  </button>
+                  <button
+                    type="button"
+                    class="detail-object"
+                    aria-label="Volver a la imagen completa con las detecciones"
+                    hidden
+                  >
+                    <span class="mono">Volver a la imagen</span>
+                  </button>
                   <div class="map" aria-hidden="true" role="group" aria-label="Avisos simulados">
                     <button class="p1" data-alert="0" aria-pressed="false">Persona</button
                     ><button class="p2" data-alert="1" aria-pressed="false">Humo</button>
@@ -380,7 +463,8 @@
                   ><button data-step="2" aria-pressed="false"><small>03</small> Mapa</button>
                 </div>
                 <figcaption aria-live="polite">
-                  Spark busca indicios de humo, fuego y personas. Las marcas de esta escena son ilustrativas.
+                  Pulsa «Persona» o «Humo» para ampliar la zona. Después elige «Mapa» para situarla en el
+                  terreno.
                 </figcaption>
               </figure>
             </div>

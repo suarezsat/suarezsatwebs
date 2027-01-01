@@ -1,0 +1,300 @@
+.page-contact .intro .wrap {
+  padding-block: clamp(42px, 4.5vw, 82px);
+}
+.page-contact .intro .textlink {
+  color: white;
+}
+.reach {
+  background: linear-gradient(116deg, #f8fafc, #e9f1f7);
+  padding-block: clamp(48px, 5.6vw, 90px);
+}
+.reach .split {
+  grid-template-columns: minmax(0, 0.82fr) minmax(495px, 1.18fr);
+  gap: clamp(36px, 6vw, 106px);
+}
+.contact-direct {
+  padding-top: 20px;
+}
+.contact-direct h2 {
+  font-size: clamp(46px, 4.5vw, 76px);
+}
+.direct-mail,
+.direct-tel,
+.send-line,
+.amount-row,
+.amount-presets {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.direct-mail {
+  margin: 20px 0 6px;
+  flex-wrap: wrap;
+}
+.contact-direct .address {
+  margin: 0;
+  font-size: clamp(18px, 1.85vw, 30px);
+  text-underline-offset: 6px;
+  font-weight: 800;
+}
+.copy-address {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 1px solid #bdcfdd;
+  flex: none;
+  border-radius: 6px;
+}
+.copy-address:hover {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+#copy-result {
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 700;
+}
+.contactlist h3 {
+  margin-top: 30px;
+  font-size: 19px;
+}
+.direct-tel {
+  gap: 2px 20px;
+  flex-wrap: wrap;
+  font-weight: 650;
+  color: var(--blue);
+}
+.direct-tel a {
+  padding-block: 6px;
+  border-bottom: 1px solid #aebfcd;
+}
+.direct-tel a:hover {
+  border-color: currentColor;
+}
+.school-address {
+  position: relative;
+  margin-top: 36px;
+  color: white;
+  width: 100%;
+  min-height: 225px;
+  aspect-ratio: 1.7;
+  display: flex;
+  align-items: end;
+  background: var(--navy);
+  isolation: isolate;
+}
+.school-address img,
+.school-address::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  object-fit: cover;
+  object-position: 64% 30%;
+}
+.school-address::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(12deg, #04152b 5%, #04152bce 36%, transparent 76%);
+}
+.school-address figcaption {
+  padding: clamp(20px, 2vw, 32px);
+}
+.school-address h3 {
+  margin-top: 0;
+}
+.school-address p {
+  color: white;
+  line-height: 1.5;
+  font-size: 15px;
+}
+.contact-direct .social {
+  font-size: 14px;
+}
+.contact-write {
+  padding: clamp(22px, 2.7vw, 46px);
+  background: white;
+  border-top: 5px solid var(--yellow);
+  box-shadow: 0 18px 54px -30px #00224553;
+}
+.contact-write .formheader {
+  font-size: clamp(36px, 3.2vw, 54px);
+}
+.contact-write .sender {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 16px;
+}
+.sender > div {
+  display: grid;
+  min-width: 0;
+  gap: 8px;
+}
+.contact-write form {
+  margin-top: 14px;
+}
+.contact-write :is(input:not([type='checkbox']), textarea, select) {
+  width: 100%;
+  border-color: #93a6b8;
+  background-color: white;
+  line-height: 1.4;
+  font-size: 16px;
+}
+.contact-write :is(input, textarea)::placeholder {
+  color: #59697a;
+}
+.contact-write :is(input:not([type='checkbox']), textarea, select):focus {
+  outline: 2px solid #1a639d;
+  outline-offset: 1px;
+  border-color: #1a639d;
+}
+.support-options {
+  padding: 16px 18px;
+  background: #f0f5f9;
+  border: 0;
+  margin-top: 12px;
+  gap: 10px;
+}
+.support-options legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.amount-row,
+.amount-presets {
+  gap: 7px;
+}
+.amount-row {
+  flex-wrap: wrap;
+}
+.amount-presets {
+  flex: 1.4 1 199px;
+}
+.amount-presets button {
+  border-radius: 4px;
+  border: 1px solid #91a8ba;
+  padding: 9px 5px;
+  min-height: 48px;
+  flex: 1;
+  font-weight: 800;
+  font-size: 15px;
+  background: white;
+}
+.amount-presets button:hover {
+  border-color: var(--ink);
+}
+.amount-presets button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--yellow);
+}
+.amount-value {
+  flex: 1 1 158px;
+  position: relative;
+}
+.amount-value span {
+  position: absolute;
+  inset: 0 13px 0 auto;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.amount-value #aportacion {
+  padding-right: 31px;
+}
+.amount-value #aportacion::placeholder {
+  font-size: 14px;
+}
+.support-options .opt-in {
+  font-size: 14px;
+  padding-block: 2px;
+}
+.contact-write textarea {
+  min-height: 110px;
+}
+.send-line {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  gap: 12px 20px;
+}
+.send-line button {
+  margin: 0;
+}
+.send-line span {
+  flex: 1 1 164px;
+  color: var(--body);
+}
+.send-line span,
+.contact-write small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.contact-write small {
+  margin-top: 16px;
+}
+.contact-write small a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 1020px) {
+  .reach .split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(420px, 1.2fr);
+    gap: 28px;
+  }
+}
+@media (max-width: 860px) {
+  .reach .split {
+    grid-template-columns: 1fr;
+    max-width: 610px;
+    margin-inline: auto;
+  }
+  .contact-write {
+    order: -1;
+  }
+  .reach {
+    padding-block: 30px 55px;
+  }
+  .school-address {
+    margin-top: 26px;
+  }
+}
+@media (max-width: 515px) {
+  .reach > .wrap {
+    width: 100%;
+  }
+  .reach .contact-direct {
+    padding-inline: var(--gutter);
+  }
+  .reach .contact-write {
+    padding-inline: var(--gutter);
+    max-width: none;
+  }
+  .reach {
+    padding-top: 0;
+  }
+  .contact-write .sender {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .send-line .btn {
+    width: 100%;
+  }
+  .support-options {
+    padding-inline: 12px;
+  }
+  .direct-mail {
+    gap: 6px;
+  }
+  .contact-direct .address {
+    font-size: clamp(16px, 5.2vw, 24px);
+  }
+  .contact-direct .social {
+    gap: 8px 12px;
+  }
+}

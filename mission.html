@@ -29,9 +29,10 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <link rel="stylesheet" href="assets/css/descenso.css" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/descenso.css?v=2" />
+    <script defer src="assets/js/main.js?v=6"></script>
+    <script defer src="assets/js/vuelo.js"></script>
   </head>
   <body id="top" class="page-mission">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -41,11 +42,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html" aria-current="page">Misión</a><a href="spark.html">Spark</a
-          ><a href="modelo.html">Diseño 3D</a><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html" aria-current="page">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -89,14 +100,15 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="intro with-art">
+      <section class="intro flight" data-leg="0">
         <div class="wrap">
           <div class="intro-text">
             <div class="eyebrow">CanSat · Segunda edición</div>
             <h1>De lata a dron<span>.</span></h1>
             <p>
-              El desafío CanSat de la Agencia Espacial Europea nos plantea construir un satélite del tamaño de
-              una lata. Nosotros queremos que pueda abrir cuatro brazos y explorar el terreno.
+              El reto CanSat de la Agencia Espacial Europea consiste en construir un satélite del tamaño de
+              una lata. Queremos que, durante el descenso, nuestra lata pueda abrir cuatro brazos y explorar
+              el terreno.
             </p>
             <div class="actions">
               <a class="btn primary" href="modelo.html"
@@ -131,12 +143,107 @@
               </button>
             </div>
           </div>
-          <img
-            class="cut"
-            src="assets/visual/lateral.webp"
-            alt="Vista lateral del diseño en desarrollo"
-            decoding="async"
-          />
+          <figure class="flight-view" id="flight-view">
+            <div class="flight-art">
+              <img
+                src="assets/visual/descenso-r4.webp"
+                width="1360"
+                height="1700"
+                fetchpriority="high"
+                alt="La R4 plegada cuelga del paracaídas rojo mientras desciende."
+              />
+              <img
+                hidden
+                src="assets/visual/apertura-r4.webp"
+                width="1340"
+                height="1340"
+                loading="lazy"
+                alt="El primer par de brazos de la R4 está desplegado y el segundo empieza a abrirse."
+              />
+              <img
+                hidden
+                src="assets/visual/lateral.webp"
+                loading="lazy"
+                alt="El dron con los cuatro brazos extendidos y sus hélices rojas en posición de vuelo."
+              />
+            </div>
+            <figcaption class="mono">R4 · Recreación del vuelo</figcaption>
+          </figure>
+          <div class="flight-legs" role="group" aria-label="Etapas del vuelo propuesto">
+            <button
+              type="button"
+              disabled
+              data-stage="0"
+              aria-controls="flight-view"
+              aria-pressed="true"
+              aria-describedby="leg-0"
+            >
+              <svg
+                viewBox="0 0 42 42"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 19a18 15 0 0 1 36 0q-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0-4.5-6-9 0Zm9 0q0-12 9-15 9 3 9 15M3 19l15 13m-6-13 7 13m3 0 8-13m-6 13 15-13M17.5 32h7v6h-7z"
+                />
+              </svg>
+              <span><span class="mono">01</span>Descenso</span>
+            </button>
+            <p id="leg-0">Bajo el paracaídas, la lata mide la temperatura y la presión del aire.</p>
+            <button
+              type="button"
+              disabled
+              data-stage="1"
+              aria-controls="flight-view"
+              aria-pressed="false"
+              aria-describedby="leg-1"
+            >
+              <svg
+                viewBox="0 0 42 42"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="15" y="6" width="12" height="30" rx="3" />
+                <path
+                  d="M15 10H4m34 0H27M15 32H4m34 0H27M4 23v-6a7 7 0 0 1 7-7m-6 5-2 2-2-2m37 4v6a7 7 0 0 1-7 7m6-5 2-2 2 2"
+                />
+              </svg>
+              <span><span class="mono">02</span>Apertura</span>
+            </button>
+            <p id="leg-1">El mecanismo debe liberar la estructura y desplegar los cuatro brazos.</p>
+            <button
+              type="button"
+              disabled
+              data-stage="2"
+              aria-controls="flight-view"
+              aria-pressed="false"
+              aria-describedby="leg-2"
+            >
+              <svg
+                viewBox="0 0 42 42"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 15V5h10M27 5h10v10M5 27v10h10m12 0h10V27M19 11h4m-4 20h4M11 19v4m20-4v4" />
+                <circle cx="21" cy="21" r="6" />
+                <path d="M21 19v4m-2-2h4" />
+              </svg>
+              <span><span class="mono">03</span>Búsqueda</span>
+            </button>
+            <p id="leg-2">En vuelo, Spark buscaría humo, fuego y personas para avisar al equipo en tierra.</p>
+          </div>
         </div>
       </section>
       <section class="band" id="descenso" aria-labelledby="titulo-descenso">

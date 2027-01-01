@@ -221,3 +221,46 @@
   }, 60000)
   load()
 })()
+
+// La clasificación funciona también cuando la bitácora está desconectada.
+;(() => {
+  const result = document.getElementById('resultado')
+  if (!result?.showModal) return
+  const proof = result.querySelector('.result-image')
+  const photo = proof.querySelector('img')
+  const status = result.querySelector('.result-info > span')
+  const controls = result.querySelectorAll('[data-ranking]')
+  const focused = photo.alt
+  const general = document.querySelector('.proof-link img').alt
+  function show(mode) {
+    proof.dataset.view = mode
+    controls.forEach((button) => button.setAttribute('aria-pressed', String(mode === button.dataset.ranking)))
+    photo.alt = mode === 'equipo' ? focused : general
+    status.textContent =
+      mode === 'equipo' ? 'SuarezSat · 3.º con 10,00 puntos' : 'Los tres primeros equipos obtuvimos un 10,00.'
+  }
+  document.querySelectorAll('.rank-proof a').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog')
+    link.setAttribute('aria-controls', result.id)
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+      event.preventDefault()
+      show('equipo')
+      result.showModal()
+      controls[0].focus({ preventScroll: true })
+    })
+  })
+  controls.forEach((button) => (button.onclick = () => show(button.dataset.ranking)))
+  result.querySelector('.dialog-close').onclick = () => result.close()
+  result.addEventListener('click', (event) => {
+    if (event.target !== result) return
+    const box = result.getBoundingClientRect()
+    if (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    )
+      result.close()
+  })
+})()

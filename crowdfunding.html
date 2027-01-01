@@ -29,8 +29,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=8" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <script defer src="assets/js/main.js?v=6"></script>
   </head>
   <body id="top" class="page-crowdfunding">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -40,12 +40,23 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a
-            ><a href="crowdfunding.html" aria-current="page">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html" aria-current="page"
+              >Apóyanos<small>Donar o colaborar</small></a
+            ></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -89,14 +100,14 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="intro with-art">
+      <section class="intro with-art campaign">
         <div class="wrap">
           <div class="intro-text">
-            <div class="eyebrow">Financiación colectiva</div>
+            <div class="eyebrow">Financiación colectiva · 2026/27</div>
             <h1>Apoya al equipo<span>.</span></h1>
             <p>
-              Cada nueva versión implica imprimir piezas, sustituir componentes y volver a probar. Puedes
-              ayudarnos con una aportación del importe que elijas.
+              Con cada aportación podemos imprimir piezas, reponer motores y poner a prueba el dron. Tú eliges
+              cuánto aportar.
             </p>
             <div class="actions">
               <a class="btn primary" href="https://paypal.me/SuarezSat"
@@ -127,26 +138,67 @@
                   <path d="M12 3v18m-7-7 7 7 7-7" /></svg
               ></a>
             </div>
+            <a class="support-kind" href="sponsors.html#convocatoria"
+              >También puedes aportar material o tiempo <span aria-hidden="true">→</span></a
+            >
           </div>
-          <div class="fund">
-            <div class="eyebrow">Campaña · Segunda edición</div>
-            <strong>400 €</strong
-            ><progress value="400" max="1000" aria-label="400 euros de 1.000 recaudados">40 %</progress>
-            <div class="fundline"><span>40 %</span><span>Objetivo de 1.000 €</span></div>
-          </div>
+          <figure class="fund" style="--share: 40">
+            <progress class="sr-only" value="400" max="1000" aria-label="Campaña de financiación en euros">
+              40 %
+            </progress>
+            <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+              <circle
+                cx="200"
+                cy="200"
+                r="189"
+                stroke="#88b8df"
+                stroke-opacity=".5"
+                stroke-width="9"
+                stroke-dasharray="1 9"
+              />
+              <circle cx="200" cy="200" r="173" stroke="#92bbdf" stroke-opacity=".4" stroke-width="3" />
+              <circle
+                class="fund-arc"
+                cx="200"
+                cy="200"
+                r="173"
+                stroke="var(--yellow)"
+                stroke-width="6"
+                stroke-linecap="round"
+                transform="rotate(180 200 200)"
+                pathLength="100"
+              />
+              <circle cx="27" cy="200" r="6" fill="var(--yellow)" />
+              <circle cx="200" cy="200" r="156" stroke="white" stroke-opacity=".18" />
+              <g class="fund-orbit">
+                <image href="assets/visual/lateral.webp" x="269" y="96" width="208" height="208" />
+              </g>
+            </svg>
+            <figcaption>
+              <span class="mono">Recaudado</span>
+              <strong>400 €</strong>
+              <span class="fund-goal">Objetivo de 1.000 €</span>
+              <span class="fund-left">40 % · Faltan 600 €</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section class="band">
+      <section class="band expenses" id="presupuesto">
         <div class="wrap">
           <div class="split">
             <div>
               <div class="eyebrow">Cuentas del proyecto</div>
               <h2>¿A qué se destina?</h2>
               <p>
-                El presupuesto preliminar de diciembre estima 358,99 € para un conjunto de vuelo y tierra. El
-                objetivo de la campaña incluye también prototipos sucesivos, repuestos, ensayos, transporte y
-                divulgación.
+                Un dron y su estación en tierra suman <strong>358,99 €</strong> según nuestro presupuesto
+                preliminar de diciembre de 2026. La campaña cubre también nuevas versiones, repuestos,
+                ensayos, transporte y divulgación.
               </p>
+              <div class="estimate" aria-hidden="true">
+                <div><i></i><i></i></div>
+                <span>A bordo · 239,38 €</span>
+                <span>En tierra · 119,61 €</span>
+              </div>
               <a class="textlink" href="contact.html?motivo=donaciones#formulario"
                 >Consultar gastos o justificantes
                 <svg
@@ -167,7 +219,7 @@
                 <article>
                   <span class="num">01</span>
                   <div>
-                    <h3>239,38 € · A bordo</h3>
+                    <h3>A bordo · 239,38 €</h3>
                     <p>
                       Estimación de componentes del CanSat, desde la Raspberry Pi y los motores hasta el
                       paracaídas.
@@ -177,7 +229,7 @@
                 <article>
                   <span class="num">02</span>
                   <div>
-                    <h3>119,61 € · En tierra</h3>
+                    <h3>En tierra · 119,61 €</h3>
                     <p>Antenas y adaptadores para recibir las transmisiones del prototipo.</p>
                   </div>
                 </article>
@@ -398,7 +450,8 @@
                   </summary>
                   <p>
                     El botón de donación abre PayPal.me de SuarezSat. Allí puedes elegir el importe y revisar
-                    los datos antes de confirmar. Si ya has aportado,
+                    los datos antes de confirmar. Actualizamos a mano la cifra de la campaña, así que tu
+                    aportación puede tardar en aparecer. Si ya has aportado,
                     <a href="contact.html?motivo=donaciones#formulario">escríbenos</a> para acordar cómo
                     aparecer en la web y solicitar la newsletter.
                   </p>

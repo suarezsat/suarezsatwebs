@@ -29,8 +29,10 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/equipo.css" />
+    <script defer src="assets/js/equipo.js"></script>
+    <script defer src="assets/js/main.js?v=6"></script>
   </head>
   <body id="top" class="page-team">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -40,11 +42,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html" aria-current="page">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html" aria-current="page">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -88,14 +100,14 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="intro with-art">
+      <section class="intro with-art crew-hero">
         <div class="wrap">
           <div class="intro-text">
             <div class="eyebrow">IES Padre Suárez · Granada</div>
             <h1>El equipo<span>.</span></h1>
             <p>
-              Somos ocho estudiantes de Bachillerato. Nos reunimos cada semana para poner en común lo que
-              hemos programado, impreso y probado en casa y en el taller.
+              Somos ocho estudiantes de Bachillerato. Cada semana juntamos lo que hemos programado en casa,
+              las piezas que imprimimos en el taller y los datos de las pruebas de vuelo.
             </p>
             <div class="actions">
               <a class="btn primary" href="contact.html"
@@ -114,77 +126,411 @@
               ></a>
             </div>
           </div>
-          <img
-            class="school"
-            src="assets/visual/instituto.jpg"
-            alt="Fachada del IES Padre Suárez de Granada"
-          />
+          <div class="crew-scenes">
+            <button
+              class="crew-film"
+              type="button"
+              data-film
+              aria-label="Ensayo de vuelo 00:17. Reproducir vídeo del prototipo anterior"
+            >
+              <img
+                src="assets/visual/prueba.webp"
+                width="540"
+                height="960"
+                alt="Un miembro del equipo sostiene una manta bajo el dron en una prueba de vuelo."
+              />
+              <span class="mono">
+                <svg viewBox="0 0 42 42" width="42" height="42" fill="none" aria-hidden="true">
+                  <circle cx="21" cy="21" r="20" stroke="currentColor" />
+                  <path fill="currentColor" d="M17 13 29 21 17 29Z" />
+                </svg>
+                <span>Ensayo de vuelo<br />00:17</span></span
+              >
+            </button>
+            <figure>
+              <img
+                src="assets/visual/instituto.jpg"
+                alt="Fachada del IES Padre Suárez de Granada"
+                width="667"
+                height="500"
+              />
+              <figcaption class="mono">IES Padre Suárez</figcaption>
+            </figure>
+            <a href="multimedia.html#instagram" aria-label="En el taller. Ver los reels del equipo"
+              ><img
+                src="assets/visual/reel-adelanto.jpg"
+                alt="Prototipo con los brazos abiertos sobre la mesa de trabajo"
+                width="360"
+                height="640"
+              /><span class="mono">En el taller <span aria-hidden="true">↗</span></span></a
+            >
+          </div>
         </div>
       </section>
-      <section class="band">
+      <section class="band crew-section" id="personas">
         <div class="wrap">
           <div class="eyebrow">Personas y funciones</div>
           <h2>Quién hace qué</h2>
+          <p class="crew-tip" hidden>Elige un nombre para conocer su área de trabajo.</p>
           <div class="roster">
-            <article>
-              <span class="num">01</span>
-              <div>
-                <h3>Ismael Cuerva</h3>
-                <p>Software e inteligencia artificial</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">01</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-1" aria-expanded="true">
+                      Ismael Cuerva
+                    </button>
+                  </h3>
+                  <p>Software e inteligencia artificial</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-1">
+                <div class="crew-art photo">
+                  <img
+                    src="assets/visual/demo.webp"
+                    alt="Simulación de una escena de búsqueda sobre un pinar"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>Visión artificial</h4>
+                  <p>Spark busca señales de humo, fuego y personas en las imágenes que toma la cámara.</p>
+                  <a class="textlink" href="spark.html#demo"
+                    >Probar la simulación <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">02</span>
-              <div>
-                <h3>Leo Fernández</h3>
-                <p>Diseño mecánico del dron</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">02</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-2" aria-expanded="true">
+                      Leo Fernández
+                    </button>
+                  </h3>
+                  <p>Diseño mecánico del dron</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-2">
+                <div class="crew-art tech">
+                  <img
+                    src="assets/visual/apertura-r4.webp"
+                    alt="Primera pareja de brazos desplegada en la R4"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>El despliegue</h4>
+                  <p>Los cuatro brazos se pliegan para que la estructura quepa en el espacio de una lata.</p>
+                  <a class="textlink" href="modelo.html#plegado"
+                    >Abrir los brazos en 3D <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">03</span>
-              <div>
-                <h3>Tomás Buitrago</h3>
-                <p>Programación y análisis de datos</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">03</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-3" aria-expanded="true">
+                      Tomás Buitrago
+                    </button>
+                  </h3>
+                  <p>Programación y análisis de datos</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-3">
+                <div class="crew-art wide">
+                  <img
+                    src="assets/visual/simulador.webp"
+                    alt="Reproducción de la telemetría de un vuelo anterior"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>Los datos de vuelo</h4>
+                  <p>
+                    Las gráficas del ensayo permiten comparar la inclinación del dron y su consumo durante el
+                    vuelo.
+                  </p>
+                  <a class="textlink" href="multimedia.html#telemetria"
+                    >Reproducir la telemetría <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">04</span>
-              <div>
-                <h3>Alejandro Sánchez</h3>
-                <p>Hardware, redes y patrocinio</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">04</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-4" aria-expanded="true">
+                      Alejandro Sánchez
+                    </button>
+                  </h3>
+                  <p>Hardware, redes y patrocinio</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-4">
+                <div class="crew-art macro">
+                  <img
+                    src="assets/visual/circuito.webp"
+                    alt="Detalle de los circuitos del prototipo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>La electrónica</h4>
+                  <p>
+                    La radio enlaza la lata con el equipo en tierra. Durante la bajada también guardaremos las
+                    mediciones a bordo.
+                  </p>
+                  <a class="textlink" href="modelo.html#despiece"
+                    >Explorar la electrónica <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">05</span>
-              <div>
-                <h3>Alejandro Fernández</h3>
-                <p>Paracaídas y mecanismo de liberación</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">05</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-5" aria-expanded="true">
+                      Alejandro Fernández
+                    </button>
+                  </h3>
+                  <p>Paracaídas y mecanismo de liberación</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-5">
+                <div class="crew-art sky">
+                  <img
+                    src="assets/visual/descenso-r4.webp"
+                    alt="Recreación de la R4 bajo el paracaídas"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>El paracaídas</h4>
+                  <p>
+                    Los paneles de tela roja forman una cruz. En los ensayos medimos un descenso de 7,5 metros
+                    por segundo.
+                  </p>
+                  <a class="textlink" href="mission.html#descenso"
+                    >Ver el patrón de la tela <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">06</span>
-              <div>
-                <h3>Marwan Makran</h3>
-                <p>Diseño mecánico, componentes y compras</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">06</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-6" aria-expanded="true">
+                      Marwan Makran
+                    </button>
+                  </h3>
+                  <p>Diseño mecánico, componentes y compras</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-6">
+                <div class="crew-art macro">
+                  <img
+                    src="assets/visual/motor.webp"
+                    alt="Detalle del motor y la hélice roja"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>Los componentes</h4>
+                  <p>
+                    Cada brazo sostiene un motor y una hélice. Las parejas diagonales giran en sentidos
+                    opuestos.
+                  </p>
+                  <a class="textlink" href="modelo.html#motores"
+                    >Conocer los motores <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">07</span>
-              <div>
-                <h3>Ignacio Arto</h3>
-                <p>Coordinación gráfica y redacción</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">07</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-7" aria-expanded="true">
+                      Ignacio Arto
+                    </button>
+                  </h3>
+                  <p>Coordinación gráfica y redacción</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-7">
+                <div class="crew-art poster">
+                  <img
+                    src="assets/visual/reel-vibracion.jpg"
+                    alt="Portada de nuestro vídeo sobre las vibraciones del dron"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>El diario del taller</h4>
+                  <p>
+                    Una vibración inesperada dio pie a dos vídeos sobre cómo detectamos el problema y qué
+                    cambiamos en el dron.
+                  </p>
+                  <a class="textlink" href="multimedia.html#instagram"
+                    >Ver los reels del equipo <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
-            <article>
-              <span class="num">08</span>
-              <div>
-                <h3>Luis Pinel</h3>
-                <p>Diseño de la lata y patrocinio</p>
+            <article class="crew-entry">
+              <div class="crew-line">
+                <span class="num" aria-hidden="true">08</span>
+                <div>
+                  <h3>
+                    <button type="button" disabled aria-controls="work-8" aria-expanded="true">
+                      Luis Pinel
+                    </button>
+                  </h3>
+                  <p>Diseño de la lata y patrocinio</p>
+                </div>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16m-7-7 7 7-7 7" />
+                </svg>
+              </div>
+              <div class="crew-piece" id="work-8">
+                <div class="crew-art plan">
+                  <img
+                    src="assets/visual/plano.webp"
+                    alt="Dibujo técnico de la estructura del dron"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="crew-info">
+                  <h4>La carcasa</h4>
+                  <p>
+                    Al pasar de una estructura vertical a otra horizontal, tuvimos que redistribuir la
+                    electrónica y los brazos.
+                  </p>
+                  <a class="textlink" href="modelo.html#evolucion"
+                    >Ver la evolución <span aria-hidden="true">→</span></a
+                  >
+                </div>
               </div>
             </article>
           </div>
           <p class="mentor">
-            Nuestro mentor es <b>Juan Pablo López Carrión</b>, profesor del IES Padre Suárez.
+            <span class="mono">Mentor</span><b>Juan Pablo López Carrión</b
+            ><span>Profesor del IES Padre Suárez</span>
           </p>
         </div>
       </section>
@@ -214,9 +560,9 @@
               ></a>
             </div>
             <div>
-              <div class="rows">
+              <div class="rows milestones">
                 <article>
-                  <span class="num">01</span>
+                  <span class="num">2025/26</span>
                   <div>
                     <h3>Finalistas de Andalucía</h3>
                     <p>
@@ -226,7 +572,7 @@
                   </div>
                 </article>
                 <article>
-                  <span class="num">02</span>
+                  <span class="num">Sep. – nov. 2026</span>
                   <div>
                     <h3>Cuatro versiones del dron</h3>
                     <p>
@@ -236,7 +582,7 @@
                   </div>
                 </article>
                 <article>
-                  <span class="num">03</span>
+                  <span class="num">Fase 1</span>
                   <div>
                     <h3>Samsung Solve for Tomorrow</h3>
                     <p>
@@ -276,6 +622,32 @@
           </div>
         </div>
       </section>
+      <dialog id="film" aria-label="Vídeo de la prueba de vuelo">
+        <button aria-label="Cerrar vídeo" class="round" data-close>
+          <svg
+            class="icon i-x"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 5l14 14M19 5 5 19" />
+          </svg></button
+        ><video
+          controls
+          playsinline
+          preload="none"
+          poster="assets/visual/prueba.webp"
+          src="videos_multimedia/ensayo.mp4"
+          aria-label="Prueba de vuelo de un prototipo de SuarezSat"
+        >
+          <track kind="captions" src="videos_multimedia/ensayo.vtt" srclang="es" label="Español" />
+        </video>
+        <p>Ensayo con un prototipo anterior · 00:17</p>
+      </dialog>
     </main>
     <footer>
       <div class="wrap foot">

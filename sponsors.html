@@ -29,9 +29,9 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=8" />
-    <link rel="stylesheet" href="assets/css/marca.css" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/marca.css?v=2" />
+    <script defer src="assets/js/main.js?v=6"></script>
     <script defer src="assets/js/marca.js"></script>
   </head>
   <body id="top" class="page-sponsors">
@@ -42,12 +42,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html">Equipo</a><a href="avances.html">Avances</a
-          ><a href="multimedia.html">Multimedia</a
-          ><a href="sponsors.html" aria-current="page">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html" aria-current="page">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -131,12 +140,33 @@
               ></a>
             </div>
           </div>
-          <img
-            class="cut"
-            src="assets/visual/despiece.webp"
-            alt="Despiece ilustrativo de la revisión actual"
-            decoding="async"
-          />
+          <a class="brand-preview" href="#marca">
+            <div class="brand-aircraft">
+              <img
+                src="assets/visual/marca-r4.webp"
+                alt="Vista inferior de la R4 con un espacio de ejemplo para un logotipo"
+                width="1920"
+                height="1408"
+                fetchpriority="high"
+              />
+              <svg viewBox="0 0 1920 1408" aria-hidden="true">
+                <g transform="matrix(1 .145 -.29 1 850 804)">
+                  <text
+                    x="209"
+                    y="115"
+                    text-anchor="middle"
+                    fill="#07192c"
+                    font-family="Barlow, sans-serif"
+                    font-size="108"
+                    font-weight="800"
+                  >
+                    TU LOGO
+                  </text>
+                </g>
+              </svg>
+            </div>
+            <span class="brand-cta">Prueba tu logo sobre el dron <span aria-hidden="true">↓</span></span>
+          </a>
         </div>
       </section>
       <nav class="credentials" aria-label="Equipo y trayectoria">
@@ -260,6 +290,9 @@
                     <p>
                       Sensores, módulos de radio, recambios y filamento para imprimir y probar nuevas piezas.
                     </p>
+                    <a class="textlink" href="contact.html?motivo=patrocinio&amp;apoyo=material#formulario"
+                      >Ofrecer material <span aria-hidden="true">↗</span></a
+                    >
                   </div>
                 </article>
                 <article>
@@ -270,6 +303,9 @@
                       Un espacio adecuado para pruebas supervisadas de vuelo y recuperación con las
                       autorizaciones correspondientes.
                     </p>
+                    <a class="textlink" href="contact.html?motivo=patrocinio&amp;apoyo=espacio#formulario"
+                      >Proponer un espacio <span aria-hidden="true">↗</span></a
+                    >
                   </div>
                 </article>
                 <article>
@@ -279,6 +315,9 @@
                     <p>
                       Buscamos orientación en visión artificial, comunicaciones y validación de resultados.
                     </p>
+                    <a class="textlink" href="contact.html?motivo=voluntariado#formulario"
+                      >Ser mentor <span aria-hidden="true">↗</span></a
+                    >
                   </div>
                 </article>
               </div>

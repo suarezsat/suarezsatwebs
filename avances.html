@@ -26,10 +26,10 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=7" />
-    <script defer src="assets/js/main.js"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <script defer src="assets/js/main.js?v=6"></script>
     <script defer src="assets/js/avances-config.js"></script>
-    <script defer src="assets/js/avances.js"></script>
+    <script defer src="assets/js/avances.js?v=2"></script>
   </head>
   <body id="top" class="page-avances">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -39,11 +39,21 @@
           ><img src="assets/media/brand/suarezsat-dark-white.png" width="800" height="261" alt="SuarezSat"
         /></a>
         <nav id="nav" aria-label="Navegación principal">
-          <a href="mission.html">Misión</a><a href="spark.html">Spark</a><a href="modelo.html">Diseño 3D</a
-          ><a href="team.html">Equipo</a><a href="avances.html" aria-current="page">Avances</a
-          ><a href="multimedia.html">Multimedia</a><a href="sponsors.html">Patrocinadores</a
-          ><span class="mobile-links"
-            ><a href="contact.html">Contacto</a><a href="crowdfunding.html">Apóyanos</a></span
+          <span class="mobile-links"
+            ><a href="index.html">Inicio<small>Qué es SuarezSat</small></a></span
+          >
+          <a href="mission.html">Misión<small>De lata a dron</small></a>
+          <a href="spark.html">Spark<small>Detección con IA</small></a>
+          <a href="modelo.html">Diseño 3D<small>Mueve la R4</small></a>
+          <a href="team.html">Equipo<small>8 estudiantes</small></a>
+          <a href="avances.html" aria-current="page">Avances<small>Pruebas y logros</small></a>
+          <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
+          <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
+          <span class="mobile-links"
+            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
+          >
+          <span class="mobile-links"
+            ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
         </nav>
         <a class="btn primary compact" href="crowdfunding.html"
@@ -87,38 +97,28 @@
       </div>
     </header>
     <main id="main-content" tabindex="-1">
-      <section class="intro with-art">
+      <section class="intro with-art log-head">
         <div class="wrap">
           <div class="intro-text">
-            <div class="eyebrow">Bitácora de SuarezSat</div>
+            <div class="eyebrow">SuarezSat · Curso 2026/27</div>
             <h1>Avances<span>.</span></h1>
             <p>
-              Del primer boceto a los ensayos de vuelo. Aquí compartimos lo que vamos probando y los hitos del
-              equipo.
+              De las pruebas de vuelo en el instituto al diseño horizontal de la R4. Aquí contamos qué hemos
+              ensayado, qué ha cambiado en el dron y qué hemos conseguido como equipo.
             </p>
             <div class="actions">
-              <a class="textlink" href="multimedia.html"
-                >Ver los vídeos
-                <svg
-                  class="icon i-arrow"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-              ></a>
+              <a class="btn primary" href="#bitacora">Abrir la bitácora <span aria-hidden="true">↓</span></a>
+              <a class="textlink" href="#samsung">Samsung · Fase 1 <span aria-hidden="true">↓</span></a>
             </div>
           </div>
-          <img
-            class="cut"
-            src="assets/visual/cenital.webp"
-            alt="Vista superior del modelo"
-            decoding="async"
-          />
+          <a class="log-visual" href="modelo.html#evolucion">
+            <img
+              src="assets/visual/cenital.webp"
+              alt="Vista superior de la R4 con la antena GPS y las cuatro hélices desplegadas"
+              fetchpriority="high"
+            />
+            <span>Qué cambió en la R4 <span aria-hidden="true">↗</span></span>
+          </a>
         </div>
       </section>
       <section class="band ranking" id="samsung" aria-labelledby="award-head">
@@ -145,7 +145,7 @@
               href="assets/visual/samsung-idea.png"
               target="_blank"
               rel="noopener"
-              aria-label="Ampliar la clasificación de Samsung en otra pestaña"
+              aria-label="Ampliar la clasificación de Samsung"
             >
               <img
                 src="assets/visual/samsung-idea.png"
@@ -165,8 +165,52 @@
           </figure>
         </div>
       </section>
-      <section class="band journal">
+      <dialog id="resultado" aria-labelledby="resultado-titulo">
+        <div class="result-head">
+          <div>
+            <div class="mono">Samsung Solve for Tomorrow</div>
+            <h2 id="resultado-titulo">Top 3 de España · Fase 1</h2>
+          </div>
+          <button type="button" class="dialog-close" aria-label="Cerrar la clasificación">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              aria-hidden="true"
+            >
+              <path d="M5 5l14 14M19 5 5 19" />
+            </svg>
+          </button>
+        </div>
+        <div role="group" class="result-modes" aria-label="Vista de la clasificación">
+          <button type="button" aria-pressed="true" data-ranking="equipo">SuarezSat</button>
+          <button type="button" aria-pressed="false" data-ranking="completa">Clasificación completa</button>
+        </div>
+        <div class="result-image" data-view="equipo">
+          <img
+            src="assets/visual/samsung-idea.png"
+            alt="Tercer puesto para SuarezSat del IES Padre Suárez de Granada con 10,00 puntos."
+            width="1489"
+            height="707"
+            loading="lazy"
+          />
+        </div>
+        <div class="result-info">
+          <span aria-live="polite">SuarezSat · 3.º con 10,00 puntos</span>
+          <a href="assets/visual/samsung-idea.png" target="_blank" rel="noopener"
+            >Ver original <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </dialog>
+      <section class="band journal" id="bitacora" aria-labelledby="journal-title">
         <div class="wrap">
+          <div class="journal-head">
+            <h2 id="journal-title">Bitácora del equipo</h2>
+            <a class="textlink" href="multimedia.html">Ver los vídeos <span aria-hidden="true">→</span></a>
+          </div>
           <div class="diary-toolbar" id="diary-toolbar" hidden>
             <span class="diary-count" id="diary-count">BITÁCORA DE LA MISIÓN</span>
             <div class="diary-filter" id="diary-filter" hidden>
