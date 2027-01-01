@@ -1,4 +1,5 @@
 import * as T from 'three'
+import { makeParachute, suspend } from './paracaidas.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { gunzipSync } from 'fflate'
@@ -13,13 +14,13 @@ stills.forEach(
   (b) =>
     (b.onclick = () => {
       const poster = host.querySelector('img')
-      poster.src = 'assets/visual/' + b.dataset.still + '.webp'
+      poster.src = b.dataset.poster || 'assets/visual/' + b.dataset.still + '.webp'
       poster.alt = 'SuarezSat · ' + b.textContent
       select(stills, 'still', b.dataset.still)
     }),
 )
 function fallback() {
-  root.classList.remove('ready')
+  root.classList.remove('ready', 'descending')
   root.classList.add('failed')
   host.querySelector('canvas')?.remove()
   host.setAttribute('aria-busy', 'false')
@@ -27,7 +28,7 @@ function fallback() {
   document.querySelector('.hint').textContent =
     'El visor 3D necesita WebGL 2 y conexión para cargar las piezas. Puedes volver a intentarlo recargando esta página.'
   const still = location.hash.slice(1)
-  stills.find((b) => b.dataset.still === still)?.click()
+  ;(stills.find((b) => b.dataset.still === still) || stills[0]).click()
 }
 async function start() {
   const canvas = document.createElement('canvas')
@@ -52,6 +53,8 @@ async function start() {
   const V = (...v) => new T.Vector3(...v)
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 2200)
+  const craft = new T.Group()
+  scene.add(craft)
   const controls = new OrbitControls(camera, canvas)
   controls.minZoom = 0.42
   controls.maxZoom = 9
@@ -164,7 +167,7 @@ async function start() {
     if (g === 'ref-bell') detailMotor(mesh, rotorPivot(arm))
     if (g === 'ref-prop') propellers.push({ mesh, arm, sign: name.startsWith('CW_') ? -1 : 1 })
     mesh.name = name
-    scene.add(mesh)
+    craft.add(mesh)
     const antenna = /^(GPS_patch|GPS_placa_ant|GPS_prev|Soporte_antena|Brida_GPS_)/.test(name)
     const structure = frameGroups.has(g) || reference || antenna
     const gps = antenna || /^(GPS|Coax_GPS|JGPS_|Fin_GPS)/.test(name)
@@ -222,6 +225,18 @@ async function start() {
   shadow.intensity = 0.87
   light(0xb7dfff, 1.04, -5, 1, 2)
   light(0xffe6c1, 2.65, 0, 2, -5)
+  const assemblies = group('assembly')
+  const spots = group('spot')
+  const details = {
+    full: { center: 165, width: 365, height: 526, aim: [146, 170, 489] },
+    canopy: { center: 303, width: 335, height: 330, aim: [167, 238, 473] },
+    anchor: { center: 65, width: 137, height: 125, aim: [252, 325, 415] },
+    capsule: { center: 7, width: 176, height: 184, aim: [401, 148, 290] },
+  }
+  let chute, snapshot
+  let tilt = 0
+  let suspended = false,
+    spot = 'full'
   const angles = group('angle'),
     modes = group('part')
   // Ray picking uses the same visible triangles as the scene. The selected part
@@ -234,6 +249,12 @@ async function start() {
     if (selected) selected.material.emissive.setHex(0)
     selected = null
     $('selection').hidden = true
+  }
+  function highlight(hit, label = true) {
+    selected = hit
+    hit.material.emissive.setHex(0x986500)
+    $('selection').hidden = !label
+    if (label) $('selection').textContent = identify(hit)
   }
   function identify(o) {
     const n = o.name
@@ -276,26 +297,32 @@ async function start() {
   canvas.addEventListener('pointerdown', (e) => {
     origin = e.isPrimary ? [e.clientX, e.clientY] : null
   })
+  // Un toque identifica la pieza sin perder el ángulo activo. Un arrastre cambia la vista.
+  canvas.addEventListener('pointermove', (e) => {
+    if (origin && Math.hypot(e.clientX - origin[0], e.clientY - origin[1]) > 5) {
+      origin = null
+      select(angles, 'angle', '')
+    }
+  })
+  canvas.addEventListener('pointercancel', () => {
+    origin = null
+  })
   canvas.addEventListener('pointerup', (e) => {
-    if (!origin || Math.hypot(e.clientX - origin[0], e.clientY - origin[1]) > 5 || playing) return
+    const startPoint = origin
+    origin = null
+    if (!startPoint || Math.hypot(e.clientX - startPoint[0], e.clientY - startPoint[1]) > 5 || playing) return
     const rect = canvas.getBoundingClientRect()
     pointer.set(
       (2 * (e.clientX - rect.left)) / rect.width - 1,
       1 - (2 * (e.clientY - rect.top)) / rect.height,
     )
     picker.setFromCamera(pointer, camera)
-    const hit = picker.intersectObjects(
-      parts.filter((p) => p.mesh.visible).map((p) => p.mesh),
-      false,
-    )[0]?.object
+    const visible = parts.filter((p) => p.mesh.visible).map((p) => p.mesh)
+    if (suspended) visible.push(...chute.children)
+    const hit = picker.intersectObjects(visible, false)[0]?.object
     const prior = selected
     clearSelection()
-    if (hit && hit !== prior) {
-      selected = hit
-      hit.material.emissive.setHex(0x986500)
-      $('selection').hidden = false
-      $('selection').textContent = identify(hit)
-    }
+    if (hit && hit !== prior) highlight(hit)
     invalidate()
   })
   canvas.addEventListener('keydown', (e) => {
@@ -327,6 +354,7 @@ async function start() {
     active = true,
     raf = 0,
     previous = 0,
+    lastPlayTime = null,
     transition = null,
     width = 1,
     height = 1
@@ -338,6 +366,9 @@ async function start() {
     const ref = V(x, 0, z - 57.5)
     o.rotation.y = angle
     o.position.copy(ref).sub(ref.clone().applyAxisAngle(yAxis, angle))
+  }
+  function detailSize(name) {
+    return Math.max((details[name].width * height) / width, details[name].height)
   }
   function projection() {
     const span =
@@ -354,10 +385,12 @@ async function start() {
                 : 207) +
       explode * (mode === 'release' ? 82 : 98)
     const aspect = width / height
-    const size = Math.max(
-      span / aspect,
-      span * (mode === 'release' ? 0.98 : showPropellers && mode !== 'boards' ? 0.9 : 0.83),
-    )
+    const size = suspended
+      ? detailSize('full')
+      : Math.max(
+          span / aspect,
+          span * (mode === 'release' ? 0.98 : showPropellers && mode !== 'boards' ? 0.9 : 0.83),
+        )
     camera.left = (-size * aspect) / 2
     camera.right = -camera.left
     camera.top = size / 2
@@ -366,6 +399,7 @@ async function start() {
   }
   function geometry() {
     renderer.shadowMap.needsUpdate = true
+    if (!suspended) craft.rotation.x = (-ease(tilt) * Math.PI) / 2
     // The supplied assembly represents the final (released) position.
     const d = 2.31 * ramp(0.005, 0.19, progress),
       z = 4 * ramp(0.15, 0.28, progress)
@@ -424,18 +458,20 @@ async function start() {
                 ? 'C · ' + Math.round(90 * nose) + '°'
                 : '90°'
     const phase =
-      progress === 0
-        ? 'Brazos plegados'
-        : progress < 0.15
-          ? '01 · Se retira el perno'
-          : progress < 0.28
-            ? '02 · Se desplaza el carro'
-            : progress < 0.65
-              ? '03 · Primer par de brazos'
-              : progress < 1
-                ? '04 · Segundo par de brazos'
-                : 'Brazos desplegados'
-    $('phase').hidden = !playing && (progress === 0 || progress === 1)
+      tilt > 0
+        ? 'Giro · ' + Math.round((1 - ease(tilt)) * 90) + '° de 90°'
+        : progress === 0
+          ? 'Brazos plegados'
+          : progress < 0.15
+            ? '01 · Se retira el perno'
+            : progress < 0.28
+              ? '02 · Se desplaza el carro'
+              : progress < 0.65
+                ? '03 · Primer par de brazos'
+                : progress < 1
+                  ? '04 · Segundo par de brazos'
+                  : 'Brazos desplegados'
+    $('phase').hidden = !playing && tilt === 0 && (progress === 0 || progress === 1)
     $('phase').textContent = phase
     opening.setAttribute('aria-valuetext', phase)
     separate.value = Math.round(explode * 100)
@@ -462,7 +498,14 @@ async function start() {
     const dt = Math.min(0.07, (now - previous) / 1000) || 0
     previous = now
     if (playing) {
-      progress = Math.min(1, progress + dt / 5.6)
+      // El despliegue tiene una duración fija incluso con pocos fotogramas por segundo.
+      // El reloj solo corre si el visor está a la vista y se está reproduciendo.
+      const current = performance.now()
+      const elapsed = lastPlayTime === null ? 0 : (current - lastPlayTime) / 1000
+      lastPlayTime = current
+      const turnLeft = tilt * 1.65
+      tilt = Math.max(0, (turnLeft - elapsed) / 1.65)
+      progress = Math.min(1, progress + Math.max(0, elapsed - turnLeft) / 5.6)
       geometry()
       if (progress >= 1) {
         play(false)
@@ -474,7 +517,7 @@ async function start() {
       const q = new T.Quaternion().slerpQuaternions(new T.Quaternion(), transition.q, ease(t))
       controls.target.lerpVectors(transition.from, transition.to, ease(t))
       camera.position.copy(transition.dir).applyQuaternion(q).multiplyScalar(430).add(controls.target)
-      camera.zoom = T.MathUtils.lerp(transition.zoom, 1, ease(t))
+      camera.zoom = T.MathUtils.lerp(transition.zoom, transition.endZoom, ease(t))
       camera.updateProjectionMatrix()
       if (t >= 1) transition = null
     }
@@ -487,8 +530,9 @@ async function start() {
     renderer.render(scene, camera)
   }
   function view(id, instant = false) {
-    const to =
-      mode === 'imu'
+    const to = suspended
+      ? V(0, details[spot].center, 0)
+      : mode === 'imu'
         ? V(-4, 11, 20)
         : mode === 'gps'
           ? V(0, 11, 6 + explode * 20)
@@ -496,13 +540,15 @@ async function start() {
             ? V(0, 0, 28)
             : V()
     const focus = { release: [0.6, -0.7, 1], gps: [0.93, 0.48, 0.88], imu: [-1, 0.16, 0.3] }
-    const aim = V(...((id === 'iso' && focus[mode]) || views[id])).normalize()
+    const endZoom = suspended ? detailSize('full') / detailSize(spot) : 1
+    const direction = suspended ? details[spot].aim : focus[mode]
+    const aim = V(...((id === 'iso' && direction) || views[id])).normalize()
     const dir = camera.position.clone().sub(controls.target).normalize()
     if (instant || reduced.matches) {
       transition = null
       controls.target.copy(to)
       camera.position.copy(aim).multiplyScalar(430).add(to)
-      camera.zoom = 1
+      camera.zoom = endZoom
       camera.updateProjectionMatrix()
       controls.update()
     } else
@@ -512,6 +558,7 @@ async function start() {
         from: controls.target.clone(),
         to,
         zoom: camera.zoom,
+        endZoom,
         q: new T.Quaternion().setFromUnitVectors(dir, aim),
       }
     select(angles, 'angle', id)
@@ -523,10 +570,11 @@ async function start() {
       motors(false)
     }
     playing = enabled
+    lastPlayTime = playing && active && !document.hidden ? performance.now() : null
     run.classList.toggle('playing', enabled)
     run.querySelector('span').textContent = enabled
       ? 'Pausar'
-      : progress >= 1 || !progress
+      : progress >= 1 || (!progress && !tilt)
         ? 'Ver despliegue'
         : 'Continuar'
     invalidate()
@@ -542,6 +590,7 @@ async function start() {
     invalidate()
   }
   function modeChange(value) {
+    tilt = 0
     clearSelection()
     motors(false)
     mode = value
@@ -549,8 +598,8 @@ async function start() {
       progress = 1
       explode = 0
       if (mode === 'imu') {
-        selected = parts.find((p) => p.name === 'FC_IMU')?.mesh
-        selected?.material.emissive.setHex(0x986500)
+        const imu = parts.find((p) => p.name === 'FC_IMU')?.mesh
+        if (imu) highlight(imu, false)
       }
     }
     select(modes, 'part', mode)
@@ -560,7 +609,88 @@ async function start() {
     geometry()
     view('iso')
   }
+  function inspect(name, instant = false) {
+    clearSelection()
+    spin(false)
+    spot = name
+    select(spots, 'spot', name)
+    view('iso', instant)
+  }
+  function assembly(descend, initial = false) {
+    if (suspended === descend) return
+    // Volver a Dron recupera el punto de vista y la pieza que se estaba examinando.
+    if (descend) {
+      snapshot = {
+        mode,
+        progress,
+        explode,
+        showPropellers,
+        tilt,
+        selected,
+        label: !$('selection').hidden,
+        position: camera.position.clone(),
+        target: controls.target.clone(),
+        zoom: camera.zoom,
+        angle: angles.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.angle,
+        hash: ['#plegado', '#despiece', '#gps', '#imu'].includes(location.hash) ? location.hash : '',
+      }
+    }
+    clearSelection()
+    spin(false)
+    motors(false)
+    play(false)
+    tilt = 0
+    suspended = descend
+    root.classList.toggle('descending', descend)
+    $('drone-controls').hidden = descend
+    $('chute-controls').hidden = !descend
+    select(assemblies, 'assembly', descend ? 'chute' : 'drone')
+    if (descend) {
+      if (!chute) {
+        chute = makeParachute()
+        scene.add(chute)
+      }
+      chute.visible = true
+      suspend(craft)
+      controls.maxZoom = 18
+      progress = 0
+      explode = 0
+      showPropellers = false
+      mode = 'all'
+      geometry()
+      inspect('full', true)
+    } else {
+      chute.visible = false
+      craft.position.set(0, 0, 0)
+      craft.rotation.set(0, 0, 0, 'XYZ')
+      controls.maxZoom = 9
+      ;({ progress, explode, showPropellers, tilt, mode } = snapshot)
+      select(modes, 'part', mode)
+      $('part-info').textContent = messages[mode]
+      play(false)
+      transition = null
+      camera.position.copy(snapshot.position)
+      controls.target.copy(snapshot.target)
+      camera.zoom = snapshot.zoom
+      controls.update()
+      select(angles, 'angle', snapshot.angle)
+      geometry()
+      if (snapshot.selected?.visible) highlight(snapshot.selected, snapshot.label)
+    }
+    const label = descend ? 'R4 en vertical bajo su paracaídas' : 'Dron R4'
+    canvas.setAttribute(
+      'aria-label',
+      label + '. Flechas para girar, más y menos para el zoom y R para restablecer.',
+    )
+    if (!initial)
+      history.replaceState(
+        history.state,
+        '',
+        location.pathname + location.search + (descend ? '#paracaidas' : snapshot.hash),
+      )
+  }
   function reset() {
+    if (suspended) return inspect('full')
     explode = 0
     progress = 1
     motorAngle = 0
@@ -575,9 +705,9 @@ async function start() {
   }
   controls.addEventListener('change', invalidate)
   controls.addEventListener('start', () => {
+    if (transition) select(angles, 'angle', '')
     transition = null
     spin(false)
-    select(angles, 'angle', '')
   })
   for (const b of angles)
     b.onclick = () => {
@@ -585,11 +715,24 @@ async function start() {
       view(b.dataset.angle)
     }
   for (const b of modes) b.onclick = () => modeChange(b.dataset.part)
+  for (const b of assemblies) b.onclick = () => assembly(b.dataset.assembly === 'chute')
+  for (const b of spots) b.onclick = () => inspect(spot === b.dataset.spot ? 'full' : b.dataset.spot)
+  $('open-from-chute').onclick = () => {
+    snapshot.hash = ''
+    assembly(false)
+    reset()
+    view('iso', true)
+    // Cambio de orientación ilustrativo, independiente del ensayo del mecanismo.
+    tilt = 1
+    run.focus({ preventScroll: true })
+    run.click()
+  }
   $('zoom-in').onclick = () => zoom(1.25)
   $('zoom-out').onclick = () => zoom(0.8)
   $('home').onclick = reset
   $('spin').onclick = $('rotate-model').onclick = () => spin(!controls.autoRotate)
   $('props').onclick = () => {
+    tilt = 0
     const visible = $('props').getAttribute('aria-pressed') === 'true'
     showPropellers = !visible
     if (!visible) {
@@ -603,6 +746,7 @@ async function start() {
     geometry()
   }
   $('motors').onclick = () => {
+    tilt = 0
     if (rotating) {
       motors(false)
       return
@@ -628,6 +772,7 @@ async function start() {
     geometry()
   }
   opening.oninput = () => {
+    tilt = 0
     clearSelection()
     motors(false)
     const value = Number(opening.value)
@@ -638,6 +783,7 @@ async function start() {
     geometry()
   }
   separate.oninput = () => {
+    tilt = 0
     clearSelection()
     motors(false)
     const wanted = Number(separate.value) / 100
@@ -698,11 +844,18 @@ async function start() {
   }
   host.appendChild(canvas)
   new ResizeObserver(resize).observe(host)
-  new IntersectionObserver(([entry]) => {
-    active = entry.isIntersecting
-    invalidate()
-  }).observe(root)
-  document.addEventListener('visibilitychange', invalidate)
+  function visibility() {
+    lastPlayTime = playing && active && !document.hidden ? performance.now() : null
+    if (!active || document.hidden) {
+      cancelAnimationFrame(raf)
+      raf = 0
+    } else invalidate()
+  }
+  new IntersectionObserver((entries) => {
+    active = entries[entries.length - 1].isIntersecting
+    visibility()
+  }).observe(host)
+  document.addEventListener('visibilitychange', visibility)
   canvas.addEventListener('webglcontextlost', () => {
     active = false
     fallback()
@@ -712,6 +865,7 @@ async function start() {
   play(false)
   geometry()
   view('iso', true)
+  if (location.hash === '#paracaidas') assembly(true, true)
   if (['#gps', '#imu'].includes(location.hash)) {
     modeChange(location.hash.slice(1))
     view('iso', true)

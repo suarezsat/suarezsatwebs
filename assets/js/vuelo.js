@@ -4,6 +4,7 @@
   const images = section.querySelectorAll('.flight-art img')
   const caption = section.querySelector('.flight-view figcaption')
   const description = caption.textContent
+  const explore = section.querySelector('#explore-model')
   const zoom = section.querySelector('.roof-zoom')
   const zoomLabel = zoom.querySelector('span')
   function detail(active) {
@@ -23,6 +24,7 @@
   function display(index) {
     detail(false)
     section.dataset.leg = index
+    explore.href = ['modelo.html#paracaidas', 'modelo.html#plegado', 'modelo.html'][index]
     tabs.forEach((tab, i) => {
       tab.setAttribute('aria-pressed', String(i === index))
       images[i].hidden = i !== index
@@ -147,10 +149,16 @@
     if (document.hidden) video.pause()
   })
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) video.pause()
+    new IntersectionObserver((entries) => {
+      if (!entries[entries.length - 1].isIntersecting) video.pause()
     }).observe(figure)
   }
+  // En algunos móviles la notificación de visibilidad se retrasa al volver al inicio.
+  video.addEventListener('timeupdate', () => {
+    if (video.paused || video.ended) return
+    const { top, bottom } = figure.getBoundingClientRect()
+    if (bottom <= 0 || top >= window.innerHeight) video.pause()
+  })
   video.controls = false
   figure.querySelector('.lift-controls').hidden = false
   phase.hidden = false

@@ -6,7 +6,7 @@
     <title>Diseño 3D del dron | SuarezSat</title>
     <meta
       name="description"
-      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R4. Explora sus brazos, su electrónica y el mecanismo de liberación."
+      content="Gira la R4 de SuarezSat en 3D. Mira cómo cuelga en vertical del paracaídas, cómo pasa a la posición de vuelo y cómo se abren sus cuatro brazos."
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
@@ -15,7 +15,7 @@
     <meta property="og:title" content="Diseño 3D del dron | SuarezSat" />
     <meta
       property="og:description"
-      content="Gira, amplía y despliega el prototipo SuarezSat V12.8 R4. Explora sus brazos, su electrónica y el mecanismo de liberación."
+      content="Gira la R4 de SuarezSat en 3D. Mira cómo cuelga en vertical del paracaídas, cómo pasa a la posición de vuelo y cómo se abren sus cuatro brazos."
     />
     <meta
       property="og:image:alt"
@@ -30,10 +30,11 @@
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/paracaidas.css" />
     <script defer src="assets/js/main.js?v=6"></script>
-    <link rel="modulepreload" href="assets/3d/viewer.js?v=r4b" />
-    <script type="module" src="assets/js/launch.js?v=r4b"></script>
-    <script type="module" src="assets/js/bancos.js"></script>
+    <link rel="modulepreload" href="assets/3d/viewer.js?v=r4c" />
+    <script type="module" src="assets/js/launch.js?v=r4c"></script>
+    <script type="module" src="assets/js/bancos.js?v=r4c"></script>
   </head>
   <body id="top" class="page-modelo">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -109,21 +110,29 @@
               <h1>Diseño 3D<span>.</span></h1>
             </div>
             <p>
-              Explora la R4 con su antena GPS y sus cuatro motores.
+              Gira la R4 en vuelo o mírala bajo el paracaídas.
               <a class="to-rigs" href="#bancos"
                 >Ir a los bancos giroscópicos <span aria-hidden="true">↓</span></a
               >
             </p>
           </div>
           <div class="workbench" id="viewer">
-            <div class="viewport">
-              <div id="canvas-host" aria-busy="true">
+            <div class="viewport" id="paracaidas">
+              <div id="canvas-host">
                 <img
                   class="poster"
                   src="assets/visual/portada.webp"
                   alt="Prototipo R4 con la antena GPS vertical en el extremo y cuatro motores con hélices"
                   decoding="async"
                 />
+                <noscript>
+                  <img
+                    class="poster static-chute"
+                    src="assets/visual/descenso-r4.webp?v=3"
+                    alt="La R4 desciende en vertical, con los brazos plegados y el paracaídas rojo encima"
+                    loading="lazy"
+                  />
+                </noscript>
               </div>
               <div id="phase" hidden></div>
               <div id="selection" role="status" hidden></div>
@@ -220,70 +229,157 @@
                 ><button data-angle="under" aria-pressed="false">Inferior</button>
               </div>
               <div id="busy" role="status">Preparando el visor 3D…</div>
-              <noscript>Activa JavaScript para mover el modelo.</noscript>
             </div>
             <aside class="dash">
+              <noscript>
+                <div class="static-views">
+                  <h2>Dos posiciones de la R4</h2>
+                  <p>
+                    En el lanzamiento y el descenso, la R4 va en vertical. Para volar con los motores se
+                    coloca en horizontal y abre los brazos.
+                  </p>
+                  <a class="btn primary" href="#paracaidas">Ver con paracaídas</a>
+                  <a class="btn outline" href="#viewer">Ver en vuelo</a>
+                  <p>Activa JavaScript para girar el modelo y ver la apertura.</p>
+                </div>
+              </noscript>
               <div class="load-panel">
                 <h2>Preparando el modelo</h2>
-                <p>
-                  Cargando las piezas del prototipo. En unos segundos podrás girarlo y ver cómo se abren los
-                  brazos.
-                </p>
+                <p>Podrás girar la R4, ver cómo se abren los brazos y explorar el paracaídas.</p>
               </div>
               <div class="when-ready">
-                <h2>Explorar el dron</h2>
-                <div class="segments" role="group" aria-label="Sistemas visibles">
-                  <button data-part="all" aria-pressed="true">Completo</button
-                  ><button data-part="frame" aria-pressed="false">Estructura</button
-                  ><button data-part="boards" aria-pressed="false">Electrónica</button
-                  ><button data-part="release" aria-pressed="false">Liberador</button
-                  ><button data-part="gps" aria-pressed="false">Antena GPS</button
-                  ><button data-part="imu" aria-pressed="false">Giroscopio</button>
-                </div>
-                <p id="part-info" aria-live="polite">
-                  Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la
-                  vista.
-                </p>
-                <div class="slider">
-                  <label for="opening">Apertura de brazos</label
-                  ><output for="opening" id="opening-value">90°</output
-                  ><input type="range" min="0" max="100" step="1" value="100" id="opening" />
-                  <div class="limits"><span>Plegado</span><span>Abierto</span></div>
-                </div>
-                <button class="btn primary" id="run">
-                  <svg
-                    class="icon i-play"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+                <h2 class="sr-only">Explorar el modelo 3D</h2>
+                <div class="model-choice" role="group" aria-label="Configuración de la R4">
+                  <button
+                    type="button"
+                    data-assembly="drone"
+                    aria-controls="drone-controls"
+                    aria-pressed="true"
                   >
-                    <path d="M6 4v16l13-8Z" /></svg
-                  ><svg
-                    class="icon i-pause"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+                    <svg
+                      width="23"
+                      height="23"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="7.5" y="9" width="9" height="6" rx="1.5" />
+                      <path d="M8 9 5 5m11 4 3-4M8 15l-3 4m11-4 3 4M2 5h6m8 0h6M2 19h6m8 0h6" />
+                      <path d="M5 4v2m14-2v2M5 18v2m14-2v2" />
+                    </svg>
+                    Dron
+                  </button>
+                  <button
+                    type="button"
+                    data-assembly="chute"
+                    aria-controls="chute-controls"
+                    aria-pressed="false"
                   >
-                    <path d="M8 5v14m8-14v14" /></svg
-                  ><span>Ver despliegue</span>
-                </button>
-                <div class="slider">
-                  <label for="separate">Separar piezas</label
-                  ><output for="separate" id="separate-value">0 %</output
-                  ><input type="range" min="0" max="100" value="0" id="separate" />
+                    <svg
+                      width="23"
+                      height="23"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.55"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 10a10 8 0 0 1 20 0q-2.5-2-5 0-2.5-2-5 0-2.5-2-5 0-2.5-2-5 0ZM7 10q0-6 5-8 5 2 5 8M2 10l10 5 10-5m-15 0 5 5 5-5M12 15v2"
+                      />
+                      <rect x="10.5" y="17" width="3" height="5" rx=".45" />
+                    </svg>
+                    Paracaídas
+                  </button>
                 </div>
-                <div class="rotor-controls">
-                  <button class="outline" id="props" title="Mostrar u ocultar hélices">
-                    <span>Sin hélices</span></button
-                  ><button class="outline" id="motors"><span>Girar hélices</span></button>
+                <div id="drone-controls">
+                  <div class="segments" role="group" aria-label="Sistemas visibles">
+                    <button data-part="all" aria-pressed="true">Completo</button
+                    ><button data-part="frame" aria-pressed="false">Estructura</button
+                    ><button data-part="boards" aria-pressed="false">Electrónica</button
+                    ><button data-part="release" aria-pressed="false">Liberador</button
+                    ><button data-part="gps" aria-pressed="false">Antena GPS</button
+                    ><button data-part="imu" aria-pressed="false">Giroscopio</button>
+                  </div>
+                  <p id="part-info" aria-live="polite">
+                    Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la
+                    vista.
+                  </p>
+                  <div class="slider">
+                    <label for="opening">Apertura de brazos</label
+                    ><output for="opening" id="opening-value">90°</output
+                    ><input type="range" min="0" max="100" step="1" value="100" id="opening" />
+                    <div class="limits"><span>Plegado</span><span>Abierto</span></div>
+                  </div>
+                  <button class="btn primary" id="run">
+                    <svg
+                      class="icon i-play"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M6 4v16l13-8Z" /></svg
+                    ><svg
+                      class="icon i-pause"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M8 5v14m8-14v14" /></svg
+                    ><span>Ver despliegue</span>
+                  </button>
+                  <div class="slider">
+                    <label for="separate">Separar piezas</label
+                    ><output for="separate" id="separate-value">0 %</output
+                    ><input type="range" min="0" max="100" value="0" id="separate" />
+                  </div>
+                  <div class="rotor-controls">
+                    <button class="outline" id="props" title="Mostrar u ocultar hélices">
+                      <span>Sin hélices</span></button
+                    ><button class="outline" id="motors"><span>Girar hélices</span></button>
+                  </div>
+                </div>
+                <div id="chute-controls" hidden>
+                  <h3>Descenso vertical</h3>
+                  <p>
+                    La R4 se lanza con los brazos plegados y cuelga de su extremo superior. Acércate a cada
+                    parte o arrastra el modelo para girarlo.
+                  </p>
+                  <div class="chute-spots" role="group" aria-label="Detalles del descenso">
+                    <button type="button" data-spot="canopy" aria-pressed="false">
+                      <span class="num">01</span
+                      ><span>Paracaídas en cruz<small>Cinco paneles de 15 × 15 cm</small></span>
+                    </button>
+                    <button type="button" data-spot="anchor" aria-pressed="false">
+                      <span class="num">02</span
+                      ><span>Anclaje superior<small>Unión con las cuerdas de nailon</small></span>
+                    </button>
+                    <button type="button" data-spot="capsule" aria-pressed="false">
+                      <span class="num">03</span><span>R4 plegada<small>Posición de lanzamiento</small></span>
+                    </button>
+                    <button type="button" data-spot="full" aria-pressed="true">Ver conjunto</button>
+                  </div>
+                  <p class="chute-note">Recreación del amarre y del giro a la posición de vuelo.</p>
+                  <button class="btn primary" type="button" id="open-from-chute">
+                    <svg class="icon i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6 4v16l13-8Z" />
+                    </svg>
+                    Ver giro y apertura
+                  </button>
                 </div>
                 <button class="outline" id="rotate-model">
                   <svg
@@ -310,6 +406,13 @@
                   ><button data-still="despiece" aria-pressed="false">Despiece</button
                   ><button data-still="inferior" aria-pressed="false">Inferior</button
                   ><button data-still="gps" aria-pressed="false">Antena GPS</button>
+                  <button
+                    data-still="paracaidas"
+                    data-poster="assets/visual/descenso-r4.webp?v=3"
+                    aria-pressed="false"
+                  >
+                    Paracaídas · R4 en vertical
+                  </button>
                 </div>
               </div>
             </aside>

@@ -1,16 +1,25 @@
-// The static views remain usable even if the 3D bundle fails to transfer.
-import('../3d/viewer.js?v=r4b').catch(() => {
+const host = document.getElementById('canvas-host')
+host.setAttribute('aria-busy', 'true')
+// La misma lámina sirve de transición mientras se carga el modelo y de alternativa sin WebGL.
+if (location.hash === '#paracaidas') {
+  const view = document.querySelector('[data-still="paracaidas"]')
+  const poster = host.querySelector('.poster')
+  poster.src = view.dataset.poster
+  poster.alt = 'La R4 cuelga en vertical bajo el paracaídas rojo'
+}
+// Las vistas siguen disponibles si se interrumpe la descarga del visor.
+import('../3d/viewer.js?v=r4c').catch(() => {
   const root = document.getElementById('viewer')
   root.classList.add('failed')
   document.getElementById('busy').textContent = 'Vista en imágenes'
-  document.getElementById('canvas-host').setAttribute('aria-busy', 'false')
+  host.setAttribute('aria-busy', 'false')
   document.querySelector('.hint').textContent =
     'No se pudo cargar el visor 3D. Vuelve a cargar la página para intentarlo de nuevo.'
   const btns = root.querySelectorAll('[data-still]')
   btns.forEach(
     (b) =>
       (b.onclick = () => {
-        root.querySelector('.poster').src = 'assets/visual/' + b.dataset.still + '.webp'
+        root.querySelector('.poster').src = b.dataset.poster || 'assets/visual/' + b.dataset.still + '.webp'
         root.querySelector('.poster').alt = 'Prototipo · ' + b.textContent
         btns.forEach((el) => el.setAttribute('aria-pressed', el === b))
       }),

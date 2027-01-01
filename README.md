@@ -20,7 +20,7 @@ Para una vista previa local, ejecuta `python -m http.server 8080 --bind 127.0.0.
 
 ## Visor del prototipo
 
-El código editable es `tools/viewer.js`. Para generar la versión que se sirve al navegador, ejecuta desde la raíz con Node.js y npm instalados.
+El código editable está en `tools/viewer.js`, `tools/paracaidas.js` y `tools/bancos.js`. Para generar la versión que se sirve al navegador, ejecuta desde la raíz con Node.js y npm instalados.
 
 ```sh
 npm ci --prefix tools
@@ -28,6 +28,10 @@ npm run build --prefix tools
 ```
 
 La presentación V12.8 R4 combina la estructura de ensayo y el conjunto de exposición de cuatro motores. La antena vertical, su soporte, las dos bridas y el cable coaxial corresponden al montaje R4. El despliegue usa el montaje sin hélices. La posición de los cables y los acabados del motor son ilustrativos.
+
+La vista `modelo.html#paracaidas` reutiliza la R4 plegada. `tools/paracaidas.js` crea la tela, las costuras y las cuerdas al entrar por primera vez en esa vista. Mantén el eje largo en vertical, el paracaídas centrado arriba y el mecanismo de liberación en el extremo superior. El amarre y el giro de 90° hasta la horizontal son una recreación. Comprueba los tres detalles, la pausa del giro y las siete vistas estáticas sin WebGL. Sin JavaScript se puede alternar entre las imágenes de vuelo y descenso. No añadas enlaces de descarga de los modelos.
+
+El enlace de Misión cambia con la etapa seleccionada. Usa `#paracaidas` durante el descenso, `#plegado` al pasar a la posición horizontal y la vista de vuelo con los brazos abiertos al final. Actualiza la versión de `assets/js/vuelo.js` si modificas esa correspondencia.
 
 Para regenerar esta revisión desde los originales del taller, ejecuta `python tools/preparar_r4.py` con las rutas del montaje en seco y del archivo de alzas, en ese orden. El programa comprueba que ambas fuentes corresponden a esta revisión. Conserva los archivos de fabricación y los originales fuera del repositorio público. La vista web entrega geometría al navegador para que pueda dibujarla.
 
