@@ -154,16 +154,25 @@
     if (document.hidden && document.pictureInPictureElement !== film) film.pause()
   })
   if ('IntersectionObserver' in window) {
+    let visible = false
+    const separate = () =>
+      document.pictureInPictureElement === film ||
+      film.webkitDisplayingFullscreen ||
+      document.fullscreenElement === screen
     new IntersectionObserver((entries) => {
-      if (
-        !entries[entries.length - 1].isIntersecting &&
-        !film.paused &&
-        document.pictureInPictureElement !== film &&
-        !film.webkitDisplayingFullscreen &&
-        document.fullscreenElement !== screen
-      )
-        film.pause()
+      visible = entries[entries.length - 1].isIntersecting
+      if (!visible && !film.paused && !separate()) film.pause()
     }).observe(film)
+
+    // Al girar el móvil, la altura del visor de arriba cambia. Mantener el
+    // vídeo a la vista sin mover la página si el lector ya salió de la sección.
+    function keepFrame() {
+      if (!visible || separate() || (film.paused && location.hash !== '#secuencia')) return
+      const { top, bottom } = screen.getBoundingClientRect()
+      if (top < 0 || bottom > innerHeight) screen.scrollIntoView({ block: 'center', behavior: 'instant' })
+    }
+    matchMedia('(orientation: portrait)').addEventListener('change', keepFrame)
+    matchMedia('(max-width: 820px)').addEventListener('change', keepFrame)
   }
   film.controls = false
   bar.hidden = false

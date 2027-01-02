@@ -43,10 +43,15 @@ function loadViewer() {
 }
 // Un enlace al vídeo permite verlo sin cargar primero la geometría del taller.
 if (location.hash === '#secuencia' && 'IntersectionObserver' in window) {
-  const watch = new IntersectionObserver((entries) => {
-    if (!entries[entries.length - 1].isIntersecting) return
-    watch.disconnect()
-    loadViewer()
-  })
+  // Al cambiar de orientación puede asomar el borde del visor sobre el vídeo.
+  const threshold = 0.4
+  const watch = new IntersectionObserver(
+    (entries) => {
+      if (entries[entries.length - 1].intersectionRatio < threshold) return
+      watch.disconnect()
+      loadViewer()
+    },
+    { threshold },
+  )
   window.addEventListener('load', () => requestAnimationFrame(() => watch.observe(host)), { once: true })
 } else loadViewer()
