@@ -10,6 +10,7 @@
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://www.suarezsat.es/mission.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
     <meta property="og:title" content="De lata a dron · Misión CanSat | SuarezSat" />
@@ -30,9 +31,9 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=9" />
+    <link rel="stylesheet" href="assets/css/main.css?v=10" />
     <link rel="stylesheet" href="assets/css/descenso.css?v=4" />
-    <script defer src="assets/js/main.js?v=6"></script>
+    <script defer src="assets/js/main.js?v=7"></script>
     <script defer src="assets/js/vuelo.js?v=3"></script>
   </head>
   <body id="top" class="page-mission">
@@ -53,9 +54,7 @@
           <a href="avances.html">Avances<small>Pruebas y logros</small></a>
           <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
           <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
-          <span class="mobile-links"
-            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
-          >
+          <a href="contact.html">Contacto<small>Escríbenos</small></a>
           <span class="mobile-links"
             ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
@@ -98,6 +97,7 @@
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+        <noscript><a class="no-menu" href="#enlaces">Menú</a></noscript>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -126,7 +126,7 @@
                   <path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10" />
                 </svg>
                 Explorar en 3D</a
-              ><button type="button" class="playfilm" data-film>
+              ><a href="multimedia.html#vuelo" class="playfilm" data-film>
                 <span
                   ><svg
                     class="icon i-play"
@@ -141,7 +141,7 @@
                     <path d="M6 4v16l13-8Z" /></svg
                 ></span>
                 Ver prueba de vuelo
-              </button>
+              </a>
             </div>
           </div>
           <figure class="flight-view" id="flight-view">
@@ -164,6 +164,8 @@
               <img
                 hidden
                 src="assets/visual/lateral.webp"
+                width="1440"
+                height="1080"
                 loading="lazy"
                 alt="El dron con los cuatro brazos extendidos y sus hélices rojas en posición de vuelo."
               />
@@ -596,7 +598,7 @@
         <p>Ensayo con un prototipo anterior · 00:17</p>
       </dialog>
     </main>
-    <footer>
+    <footer id="enlaces">
       <div class="wrap foot">
         <div>
           <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
@@ -663,7 +665,7 @@
         </div>
       </div>
       <div class="wrap end">
-        <span>© <span id="year">2026</span> SuarezSat</span
+        <span>© <span id="year">2027</span> SuarezSat</span
         ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
       </div>
     </footer>

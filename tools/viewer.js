@@ -27,7 +27,7 @@ function fallback() {
   $('busy').textContent = 'Vista en imágenes'
   document.querySelector('.hint').textContent =
     'El visor 3D necesita WebGL 2 y conexión para cargar las piezas. Puedes volver a intentarlo recargando esta página.'
-  const still = location.hash.slice(1)
+  const still = ['#liberador', '#electronica'].includes(location.hash) ? 'despiece' : location.hash.slice(1)
   ;(stills.find((b) => b.dataset.still === still) || stills[0]).click()
 }
 async function start() {
@@ -339,14 +339,18 @@ async function start() {
   const messages = {
     gps: 'La antena vertical de 29 × 29 mm se conecta por un cable coaxial al receptor GPS. El soporte queda en un extremo del dron.',
     imu: 'La unidad de medida inercial (IMU) integra el giroscopio y el acelerómetro. El chip resaltado mide cómo gira y acelera el dron.',
-    all: 'Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la vista.',
+    all: 'Arrastra para girar. Usa la rueda o pellizca para acercarte. Arrastra con dos dedos para mover la vista.',
     frame:
       'El cuerpo sostiene cuatro brazos plegables. Prueba el deslizador para seguir el giro de cada pareja.',
     boards:
       'La cámara y los sensores miran al suelo. La Raspberry Pi procesa datos y la controladora coordina el vuelo.',
     release:
-      'El motor N20 retira el perno y el carro P22 se desplaza por las guías. El mecanismo se muestra sin las cubiertas.',
+      'El motor N20 retira el perno y el carro P22 recorre unos 4 mm. Mueve la barra para ver el mecanismo sin las cubiertas.',
   }
+  // El detalle reutiliza el primer tramo de la secuencia completa a menor velocidad.
+  // Tiene su propia posición de lectura para conservar la apertura del dron al volver.
+  let releaseProgress = 0
+  const playhead = () => (mode === 'release' ? releaseProgress : progress)
   let mode = 'all',
     progress = location.hash === '#plegado' ? 0 : 1,
     explode = location.hash === '#despiece' ? 0.74 : 0
@@ -401,8 +405,10 @@ async function start() {
     renderer.shadowMap.needsUpdate = true
     if (!suspended) craft.rotation.x = (-ease(tilt) * Math.PI) / 2
     // The supplied assembly represents the final (released) position.
-    const d = 2.31 * ramp(0.005, 0.19, progress),
-      z = 4 * ramp(0.15, 0.28, progress)
+    const closeUp = mode === 'release'
+    const stroke = closeUp ? releaseProgress * 0.28 : progress
+    const d = 2.31 * ramp(0.005, 0.19, stroke),
+      z = 4 * ramp(0.15, 0.28, stroke)
     const rear = ramp(0.28, 0.65, progress),
       nose = ramp(0.63, 1, progress)
     const flight = showPropellers && progress === 1
@@ -444,9 +450,12 @@ async function start() {
     $('props').setAttribute('aria-pressed', String(flight && (mode === 'all' || mode === 'frame')))
     $('props').querySelector('span').textContent =
       flight && (mode === 'all' || mode === 'frame') ? 'Quitar hélices' : 'Ver hélices'
-    opening.value = playing ? Math.floor(progress * 100) : Math.round(progress * 100)
-    $('opening-value').textContent =
-      progress === 0
+    opening.value = playing ? Math.floor(playhead() * 100) : Math.round(playhead() * 100)
+    $('opening-value').textContent = closeUp
+      ? stroke < 0.15
+        ? 'Perno'
+        : 'Carro P22'
+      : progress === 0
         ? '0°'
         : progress < 0.15
           ? 'Perno'
@@ -457,8 +466,15 @@ async function start() {
               : progress < 1
                 ? 'C · ' + Math.round(90 * nose) + '°'
                 : '90°'
-    const phase =
-      tilt > 0
+    const phase = closeUp
+      ? releaseProgress === 0
+        ? 'Perno en posición'
+        : releaseProgress === 1
+          ? 'Carro liberado'
+          : stroke < 0.15
+            ? '01 · Se retira el perno'
+            : '02 · Se desplaza el carro'
+      : tilt > 0
         ? 'Giro · ' + Math.round((1 - ease(tilt)) * 90) + '° de 90°'
         : progress === 0
           ? 'Brazos plegados'
@@ -471,7 +487,7 @@ async function start() {
                 : progress < 1
                   ? '04 · Segundo par de brazos'
                   : 'Brazos desplegados'
-    $('phase').hidden = !playing && tilt === 0 && (progress === 0 || progress === 1)
+    $('phase').hidden = !playing && tilt === 0 && (playhead() === 0 || playhead() === 1)
     $('phase').textContent = phase
     opening.setAttribute('aria-valuetext', phase)
     separate.value = Math.round(explode * 100)
@@ -505,9 +521,10 @@ async function start() {
       lastPlayTime = current
       const turnLeft = tilt * 1.65
       tilt = Math.max(0, (turnLeft - elapsed) / 1.65)
-      progress = Math.min(1, progress + Math.max(0, elapsed - turnLeft) / 5.6)
+      if (mode === 'release') releaseProgress = Math.min(1, releaseProgress + elapsed / 3.6)
+      else progress = Math.min(1, progress + Math.max(0, elapsed - turnLeft) / 5.6)
       geometry()
-      if (progress >= 1) {
+      if (playhead() >= 1) {
         play(false)
         $('phase').hidden = true
       }
@@ -574,8 +591,10 @@ async function start() {
     run.classList.toggle('playing', enabled)
     run.querySelector('span').textContent = enabled
       ? 'Pausar'
-      : progress >= 1 || (!progress && !tilt)
-        ? 'Ver despliegue'
+      : playhead() >= 1 || (!playhead() && !tilt)
+        ? mode === 'release'
+          ? 'Ver liberación'
+          : 'Ver despliegue'
         : 'Continuar'
     invalidate()
   }
@@ -589,11 +608,35 @@ async function start() {
     }
     invalidate()
   }
+  function partLabels() {
+    const closeUp = mode === 'release'
+    select(modes, 'part', mode)
+    $('part-info').textContent = messages[mode]
+    opening.labels[0].textContent = closeUp ? 'Liberación' : 'Apertura de brazos'
+    const limits = opening.nextElementSibling
+    limits.firstElementChild.textContent = closeUp ? 'Bloqueado' : 'Plegado'
+    limits.lastElementChild.textContent = closeUp ? 'Libre' : 'Abierto'
+  }
+  const partHashes = new Map([
+    ['gps', '#gps'],
+    ['imu', '#imu'],
+    ['release', '#liberador'],
+    ['boards', '#electronica'],
+  ])
   function modeChange(value) {
+    const currentPart = [...partHashes.values()].includes(location.hash)
+    if (partHashes.has(value) || currentPart) {
+      const hash = partHashes.get(value) || '#viewer'
+      if (hash !== location.hash) history.replaceState(history.state, '', hash)
+    }
     tilt = 0
     clearSelection()
     motors(false)
     mode = value
+    if (mode === 'release') {
+      releaseProgress = 0
+      explode = 0
+    }
     if (mode === 'gps' || mode === 'imu') {
       progress = 1
       explode = 0
@@ -602,8 +645,7 @@ async function start() {
         if (imu) highlight(imu, false)
       }
     }
-    select(modes, 'part', mode)
-    $('part-info').textContent = messages[mode]
+    partLabels()
     spin(false)
     play(false)
     geometry()
@@ -632,7 +674,9 @@ async function start() {
         target: controls.target.clone(),
         zoom: camera.zoom,
         angle: angles.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.angle,
-        hash: ['#plegado', '#despiece', '#gps', '#imu'].includes(location.hash) ? location.hash : '',
+        hash: ['#plegado', '#despiece', '#gps', '#imu', '#liberador', '#electronica'].includes(location.hash)
+          ? location.hash
+          : '',
       }
     }
     clearSelection()
@@ -665,8 +709,7 @@ async function start() {
       craft.rotation.set(0, 0, 0, 'XYZ')
       controls.maxZoom = 9
       ;({ progress, explode, showPropellers, tilt, mode } = snapshot)
-      select(modes, 'part', mode)
-      $('part-info').textContent = messages[mode]
+      partLabels()
       play(false)
       transition = null
       camera.position.copy(snapshot.position)
@@ -765,8 +808,12 @@ async function start() {
       play(false)
       return
     }
-    if (!['all', 'frame'].includes(mode)) modeChange('all')
-    if (progress >= 1) progress = 0
+    if (mode === 'release') {
+      if (releaseProgress >= 1) releaseProgress = 0
+    } else {
+      if (!['all', 'frame'].includes(mode)) modeChange('all')
+      if (progress >= 1) progress = 0
+    }
     explode = 0
     play(true)
     geometry()
@@ -776,8 +823,9 @@ async function start() {
     clearSelection()
     motors(false)
     const value = Number(opening.value)
-    if (['gps', 'imu', 'boards'].includes(mode) || (mode === 'release' && value > 28)) modeChange('all')
-    progress = value / 100
+    if (['gps', 'imu', 'boards'].includes(mode)) modeChange('all')
+    if (mode === 'release') releaseProgress = value / 100
+    else progress = value / 100
     explode = 0
     play(false)
     geometry()
@@ -789,7 +837,7 @@ async function start() {
     const wanted = Number(separate.value) / 100
     if (mode === 'gps' || mode === 'imu') modeChange('all')
     explode = wanted
-    progress = 1
+    if (mode !== 'release') progress = 1
     play(false)
     geometry()
   }
@@ -865,11 +913,18 @@ async function start() {
   play(false)
   geometry()
   view('iso', true)
-  if (location.hash === '#paracaidas') assembly(true, true)
-  if (['#gps', '#imu'].includes(location.hash)) {
-    modeChange(location.hash.slice(1))
-    view('iso', true)
+  function openSection() {
+    const part = [...partHashes].find(([, hash]) => hash === location.hash)?.[0]
+    if (location.hash === '#paracaidas') assembly(true, true)
+    if (location.hash === '#viewer' && suspended) assembly(false, true)
+    if (part) {
+      if (suspended) assembly(false, true)
+      modeChange(part)
+      view('iso', true)
+    }
   }
+  openSection()
+  window.addEventListener('hashchange', openSection)
   renderer.render(scene, camera)
   host.setAttribute('aria-busy', 'false')
   root.classList.add('ready')

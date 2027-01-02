@@ -4,13 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Área de patrocinadores | SuarezSat</title>
-    <meta name="description" content="Dossier y recursos para colaboradores." />
+    <meta name="description" content="Ficha del proyecto y logotipos para colaboradores de SuarezSat." />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
     <meta property="og:title" content="Área de patrocinadores | SuarezSat" />
-    <meta property="og:description" content="Dossier y recursos para colaboradores." />
+    <meta
+      property="og:description"
+      content="Ficha del proyecto y logotipos para colaboradores de SuarezSat."
+    />
     <meta
       property="og:image:alt"
       content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
@@ -23,8 +26,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <script defer src="assets/js/main.js?v=6"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=10" />
+    <script defer src="assets/js/main.js?v=7"></script>
     <script defer src="assets/js/area.js"></script>
   </head>
   <body id="top" class="page-sponsors-exclusive">
@@ -45,9 +48,7 @@
           <a href="avances.html">Avances<small>Pruebas y logros</small></a>
           <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
           <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
-          <span class="mobile-links"
-            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
-          >
+          <a href="contact.html">Contacto<small>Escríbenos</small></a>
           <span class="mobile-links"
             ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
@@ -90,6 +91,7 @@
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+        <noscript><a class="no-menu" href="#enlaces">Menú</a></noscript>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -102,19 +104,38 @@
           </div>
         </div>
       </section>
-      <section class="band">
+      <section class="band partner-area">
         <div class="wrap">
           <div class="gate">
-            <form id="access">
-              <input type="hidden" name="username" autocomplete="username" value="patrocinador" /><label
-                for="key"
-                >Contraseña de patrocinadores</label
-              ><input id="key" type="password" autocomplete="current-password" required />
-              <p class="error" role="alert"></p>
-              <button class="btn ink">
-                Acceder
+            <div class="gate-box">
+              <h2>Acceso de colaboradores</h2>
+              <form id="access">
+                <input type="hidden" name="username" autocomplete="username" value="patrocinador" /><label
+                  for="key"
+                  >Contraseña de patrocinadores</label
+                ><input id="key" type="password" autocomplete="current-password" required />
+                <p class="error" role="alert"></p>
+                <button class="btn ink">
+                  Acceder
+                  <svg
+                    class="icon i-lock"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
+                  </svg>
+                </button>
+              </form>
+              <noscript>Activa JavaScript para abrir esta sección.</noscript
+              ><a class="textlink" href="contact.html?motivo=patrocinio&amp;apoyo=acceso#formulario"
+                >Solicitar acceso
                 <svg
-                  class="icon i-lock"
+                  class="icon i-arrow"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -123,48 +144,43 @@
                   stroke-linejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3" />
-                </svg>
-              </button>
-            </form>
-            <noscript>Activa JavaScript para abrir esta sección.</noscript
-            ><a class="textlink" href="contact.html?motivo=patrocinio#formulario"
-              >Solicitar acceso
-              <svg
-                class="icon i-arrow"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M4 12h16m-7-7 7 7-7 7" /></svg
-            ></a>
+                  <path d="M4 12h16m-7-7 7 7-7 7" /></svg
+              ></a>
+            </div>
+            <aside class="partner-offer" aria-label="Simulador de patrocinio">
+              <a href="sponsors.html#marca">
+                <div class="partner-art" aria-hidden="true">
+                  <span>
+                    <img src="assets/visual/marca-r4.webp" alt="" width="1920" height="1408" />
+                    <svg viewBox="0 0 1920 1408" aria-hidden="true">
+                      <text transform="matrix(1 .145 -.29 1 1027 953)" font-size="108">TU LOGO</text>
+                    </svg>
+                  </span>
+                  <span>
+                    <img src="assets/visual/marca-vela.webp" alt="" width="1920" height="1408" />
+                    <svg viewBox="0 0 1920 1408" aria-hidden="true">
+                      <text transform="matrix(1 -.178 .202 1 1146 709)" font-size="143">TU LOGO</text>
+                    </svg>
+                  </span>
+                </div>
+                <h2>Prueba tu logo</h2>
+                <p>
+                  Prepara una muestra del dron o del paracaídas con tu marca. Puedes guardarla como imagen sin
+                  iniciar sesión.
+                </p>
+                <span class="textlink">Abrir el simulador <span aria-hidden="true">→</span></span>
+              </a>
+            </aside>
           </div>
           <div id="resources" hidden>
-            <h2>Dossier y logotipos</h2>
+            <h2>Ficha y logotipos</h2>
             <p>
-              El dossier recoge la presentación original del proyecto. Para consultar el estado actual visita
-              <a href="mission.html">la misión</a>.
+              La ficha resume la misión y las formas de colaboración. Para las últimas pruebas, consulta la
+              <a href="avances.html#bitacora">bitácora del equipo</a>.
             </p>
             <div class="actions">
               <a class="btn ink" download href="presentacion/suarezsat-2027.pdf"
                 >Ficha actual · PDF
-                <svg
-                  class="icon i-dl"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg></a
-              ><a class="btn ink" download href="presentacion/dossier-suarezsat.pdf"
-                >Dossier original · PDF
                 <svg
                   class="icon i-dl"
                   viewBox="0 0 24 24"
@@ -209,7 +225,7 @@
         </div>
       </section>
     </main>
-    <footer>
+    <footer id="enlaces">
       <div class="wrap foot">
         <div>
           <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
@@ -276,7 +292,7 @@
         </div>
       </div>
       <div class="wrap end">
-        <span>© <span id="year">2026</span> SuarezSat</span
+        <span>© <span id="year">2027</span> SuarezSat</span
         ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
       </div>
     </footer>

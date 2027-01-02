@@ -4,6 +4,35 @@
 #paracaidas:target:has(.static-chute) #canvas-host > .poster {
   display: none;
 }
+/* El enlace a un sistema lleva al encuadre del visor, no a los controles de abajo. */
+.view-anchor {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+#viewer .dash {
+  position: relative;
+}
+#viewer:not(.ready, .failed):not(:has(.static-views)) .dash .when-ready {
+  display: block !important;
+  visibility: hidden;
+}
+#viewer:not(.ready, .failed) .load-panel {
+  position: absolute;
+  inset: 36px 22px auto;
+}
+#viewer .load-panel::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-bottom: 16px;
+  background: var(--yellow);
+}
+#viewer .load-panel h2 {
+  text-wrap: balance;
+}
 .static-views .btn {
   margin: 4px 0;
   width: 100%;

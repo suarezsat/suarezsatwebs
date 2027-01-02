@@ -1,15 +1,26 @@
 const host = document.getElementById('canvas-host')
 host.setAttribute('aria-busy', 'true')
 // La misma lámina sirve de transición mientras se carga el modelo y de alternativa sin WebGL.
-if (location.hash === '#paracaidas') {
-  const view = document.querySelector('[data-still="paracaidas"]')
-  const poster = host.querySelector('.poster')
-  poster.src = view.dataset.poster
-  poster.alt = 'La R4 cuelga en vertical bajo el paracaídas rojo'
+function preset() {
+  const id = location.hash.slice(1)
+  return ['liberador', 'electronica'].includes(id) ? 'despiece' : id
 }
+function showPreview() {
+  if (host.getAttribute('aria-busy') !== 'true') return
+  const view = Array.from(document.querySelectorAll('[data-still]')).find((b) => b.dataset.still === preset())
+  if (!view) return
+  const poster = host.querySelector('.poster')
+  poster.src = view.dataset.poster || 'assets/visual/' + view.dataset.still + '.webp'
+  poster.alt =
+    view.dataset.still === 'paracaidas'
+      ? 'La R4 cuelga en vertical bajo el paracaídas rojo'
+      : 'Prototipo R4 · ' + view.textContent.trim()
+}
+showPreview()
+window.addEventListener('hashchange', showPreview)
 // Las vistas siguen disponibles si se interrumpe la descarga del visor.
 function loadViewer() {
-  import('../3d/viewer.js?v=r4c').catch(() => {
+  import('../3d/viewer.js?v=r4e').catch(() => {
     const root = document.getElementById('viewer')
     root.classList.add('failed')
     document.getElementById('busy').textContent = 'Vista en imágenes'
@@ -26,7 +37,7 @@ function loadViewer() {
         }),
     )
     Array.from(btns)
-      .find((b) => b.dataset.still === location.hash.slice(1))
+      .find((b) => b.dataset.still === preset())
       ?.click()
   })
 }

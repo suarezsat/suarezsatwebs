@@ -26,6 +26,7 @@
     nav = $('#nav')
   function toggle(open) {
     menu.setAttribute('aria-expanded', String(open))
+    menu.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Menú de navegación')
     nav.classList.toggle('open', open)
   }
   menu.onclick = () => {
@@ -45,12 +46,74 @@
     if (!e.target.closest('.mast')) toggle(false)
   })
   matchMedia('(max-width:1000px)').addEventListener('change', () => toggle(false))
+  // Solo el desplazamiento del lector hace volver la cabecera. Los enlaces
+  // internos y el ajuste automático del visor dejan el destino despejado.
+  const mast = $('.mast')
+  mast.classList.add('follow')
+  let lastY = window.scrollY
+  let backtrack = 0
+  let scrollingBack = false
+  let touchY = 0
+  function moveHeader() {
+    const y = Math.max(0, window.scrollY)
+    const delta = lastY - y
+    lastY = y
+    if (delta < 0 || !scrollingBack) backtrack = 0
+    else backtrack += delta
+    mast.classList.toggle('scrolled', y > 8)
+    if (y < 36 || backtrack > 54) mast.classList.remove('tucked')
+    else if (y > 56 && !nav.classList.contains('open')) mast.classList.add('tucked')
+  }
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      scrollingBack = e.deltaY < 0
+    },
+    { passive: true },
+  )
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      touchY = e.touches[0].clientY
+    },
+    { passive: true },
+  )
+  window.addEventListener(
+    'touchmove',
+    (e) => {
+      scrollingBack = e.touches.length === 1 && e.touches[0].clientY > touchY
+      touchY = e.touches[0].clientY
+    },
+    { passive: true },
+  )
+  document.addEventListener('pointerdown', () => {
+    scrollingBack = false
+  })
+  document.addEventListener('keydown', (e) => {
+    scrollingBack = e.key === 'PageUp' || e.key === 'ArrowUp'
+  })
+  window.addEventListener('scroll', moveHeader, { passive: true })
+  window.addEventListener('pageshow', () => {
+    toggle(false)
+    moveHeader()
+  })
+  moveHeader()
   const film = $('#film')
   if (film) {
     const v = film.querySelector('video')
     $$('[data-film]').forEach(
       (button) =>
-        (button.onclick = () => {
+        (button.onclick = (event) => {
+          if (
+            !film.showModal ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            event.metaKey ||
+            event.button !== 0
+          )
+            return
+          event.preventDefault()
           film.showModal()
           v.currentTime = 0
           v.play().catch(() => {})
@@ -61,12 +124,16 @@
       if (e.target.closest('[data-close]') || e.target === film) film.close()
     })
   }
-  $$('video').forEach((v) =>
-    v.addEventListener('play', () =>
-      $$('video').forEach((w) => {
-        if (v !== w) w.pause()
-      }),
-    ),
+  // El diario añade sus vídeos después de cargar la página.
+  document.addEventListener(
+    'play',
+    (event) => {
+      if (event.target.tagName !== 'VIDEO') return
+      $$('video').forEach((video) => {
+        if (event.target !== video && !video.paused) video.pause()
+      })
+    },
+    true,
   )
   const air = $('#model-link')
   if (air) {
@@ -334,6 +401,10 @@
       [
         'material',
         'Hola, nos gustaría aportar material para el prototipo. ¿Qué componentes o consumibles os hacen falta ahora?',
+      ],
+      [
+        'acceso',
+        'Hola, colaboramos con SuarezSat y nos gustaría solicitar acceso a los recursos de marca para patrocinadores.',
       ],
       [
         'espacio',

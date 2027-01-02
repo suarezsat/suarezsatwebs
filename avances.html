@@ -7,6 +7,7 @@
     <meta name="description" content="Fotos, vídeos y notas de los ensayos del equipo ordenados por fecha." />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://www.suarezsat.es/avances.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
     <meta property="og:title" content="Diario del proyecto | SuarezSat" />
@@ -16,20 +17,20 @@
     />
     <meta
       property="og:image:alt"
-      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+      content="La R4 vista desde arriba. Ensayos y tercer puesto en la fase 1 de Samsung Solve for Tomorrow."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/compartir-avances.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://www.suarezsat.es/avances.html" />
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <script defer src="assets/js/main.js?v=6"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=10" />
+    <script defer src="assets/js/main.js?v=7"></script>
     <script defer src="assets/js/avances-config.js"></script>
-    <script defer src="assets/js/avances.js?v=2"></script>
+    <script defer src="assets/js/avances.js?v=3"></script>
   </head>
   <body id="top" class="page-avances">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -49,9 +50,7 @@
           <a href="avances.html" aria-current="page">Avances<small>Pruebas y logros</small></a>
           <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
           <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
-          <span class="mobile-links"
-            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
-          >
+          <a href="contact.html">Contacto<small>Escríbenos</small></a>
           <span class="mobile-links"
             ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
@@ -94,6 +93,7 @@
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+        <noscript><a class="no-menu" href="#enlaces">Menú</a></noscript>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -114,6 +114,8 @@
           <a class="log-visual" href="modelo.html#evolucion">
             <img
               src="assets/visual/cenital.webp"
+              width="1300"
+              height="1300"
               alt="Vista superior de la R4 con la antena GPS y las cuatro hélices desplegadas"
               fetchpriority="high"
             />
@@ -212,7 +214,7 @@
             <a class="textlink" href="multimedia.html">Ver los vídeos <span aria-hidden="true">→</span></a>
           </div>
           <div class="diary-toolbar" id="diary-toolbar" hidden>
-            <span class="diary-count" id="diary-count">BITÁCORA DE LA MISIÓN</span>
+            <span class="diary-count" id="diary-count" aria-live="polite"></span>
             <div class="diary-filter" id="diary-filter" hidden>
               <label for="diary-month">Explorar por mes</label
               ><select id="diary-month">
@@ -220,12 +222,16 @@
               </select>
             </div>
           </div>
-          <p id="diary-status" class="diary-status" role="status" aria-live="polite">Abriendo la bitácora…</p>
-          <noscript
-            ><p>
-              Activa JavaScript para consultar las fotos, los vídeos y las notas de nuestro diario.
-            </p></noscript
-          >
+          <p id="diary-status" class="diary-status" role="status" aria-live="polite"></p>
+          <div class="diary-archive" id="diary-archive">
+            <h3>Dos ensayos en vídeo</h3>
+            <a class="textlink" href="multimedia.html#vuelo"
+              >Vuelo en el instituto · 17 s <span aria-hidden="true">→</span></a
+            >
+            <a class="textlink" href="multimedia.html#telemetria"
+              >Telemetría del dron · 44 s <span aria-hidden="true">→</span></a
+            >
+          </div>
           <section class="diary-empty" id="diary-empty" aria-labelledby="diary-empty-title" hidden>
             <span class="diary-empty-symbol" aria-hidden="true"></span>
             <div>
@@ -249,7 +255,7 @@
         </div>
       </section>
     </main>
-    <footer>
+    <footer id="enlaces">
       <div class="wrap foot">
         <div>
           <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
@@ -316,7 +322,7 @@
         </div>
       </div>
       <div class="wrap end">
-        <span>© <span id="year">2026</span> SuarezSat</span
+        <span>© <span id="year">2027</span> SuarezSat</span
         ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
       </div>
     </footer>

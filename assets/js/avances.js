@@ -5,12 +5,12 @@
     more = $('diary-more'),
     retry = $('diary-retry'),
     filter = $('diary-month'),
-    count = $('diary-count')
+    count = $('diary-count'),
+    archive = $('diary-archive')
   const config = window.SUAREZSAT_DIARY
   const days = new Map(),
     seen = new Set(),
     months = new Set()
-  const dateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'full', timeZone: 'Europe/Madrid' })
   const timeFormat = new Intl.DateTimeFormat('es-ES', {
     hour: '2-digit',
     minute: '2-digit',
@@ -22,6 +22,7 @@
     timeZone: 'Europe/Madrid',
   })
   let cursor = null,
+    newest = '',
     loaded = false,
     loading = false
   if (!feed) return
@@ -31,8 +32,38 @@
     if (text) node.textContent = text
     return node
   }
+  // Si el equipo edita cualquiera de estas entradas en el panel, prevalece la nueva versión.
+  const editions = {
+    '250bdc41-ad19-45ab-bc50-19ce70d207da': {
+      originalTitle: 'Nuevos videos y simulaciones',
+      originalBody:
+        'Subimos nuevos videos a redes y hicimos varias simualciones del dron y pruebas, Vibracion corregida.',
+      title: 'Corregimos la vibración del dron',
+      body: 'Ajustamos la respuesta de los tres ejes y filtramos el ruido de los motores. En el vídeo puedes seguir la inclinación del dron y su consumo de corriente durante el ensayo.',
+      series: 'Telemetría',
+      link: 'multimedia.html#ajuste',
+      label: 'Cómo lo resolvimos',
+    },
+    'af15aa33-6e3e-403b-99dc-72a19fad5e46': {
+      originalTitle: 'Primera integracion en este panel',
+      originalBody: 'Aqui se veran avances cuando los podamos subir sobre el proyecto.',
+      title: 'Pruebas de vuelo en el instituto',
+      body: 'Abrimos la bitácora con un ensayo de nuestro prototipo anterior. Primero volamos en interior. En el patio, varios compañeros sostuvieron una tela para amortiguar la caída.',
+      series: 'Ensayo de vuelo',
+      link: 'mission.html#vuelo',
+      label: 'Comparar con la R4',
+    },
+  }
   function render(entry) {
-    if (seen.has(entry.id) || !/^\d{4}-\d{2}-\d{2}$/.test(entry.day)) return
+    if (!entry?.id || seen.has(entry.id) || !/^\d{4}-\d{2}-\d{2}$/.test(entry.day)) return
+    const date = new Date(entry.day + 'T12:00:00Z')
+    const stamp = new Date(entry.published_at)
+    if (Number.isNaN(date.getTime()) || Number.isNaN(stamp.getTime())) return
+    const archived = editions[entry.id]
+    const story =
+      archived && entry.title === archived.originalTitle && entry.body === archived.originalBody
+        ? archived
+        : null
     seen.add(entry.id)
     let day = days.get(entry.day)
     if (!day) {
@@ -42,10 +73,11 @@
       time.dateTime = entry.day
       const dayNumber = element('span', 'diary-date-number', entry.day.slice(-2))
       dayNumber.setAttribute('aria-hidden', 'true')
-      time.append(
-        dayNumber,
-        element('span', 'diary-date-label', dateFormat.format(new Date(`${entry.day}T12:00:00Z`))),
+      time.setAttribute(
+        'aria-label',
+        date.toLocaleDateString('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }),
       )
+      time.append(dayNumber, element('span', 'diary-date-label', monthFormat.format(date)))
       const heading = element('h2')
       heading.id = `dia-${entry.day}`
       heading.append(time)
@@ -56,24 +88,47 @@
       days.set(entry.day, day)
       if (!months.has(section.dataset.month)) {
         months.add(section.dataset.month)
-        const option = element('option', '', monthFormat.format(new Date(`${entry.day}T12:00:00Z`)))
+        const option = element('option', '', monthFormat.format(date))
         option.value = section.dataset.month
         filter.append(option)
       }
     }
     const article = element('article', 'diary-entry')
     article.id = `avance-${entry.id}`
+    const copy = element('div', 'diary-copy')
     const meta = element('div', 'diary-entry-meta')
-    const time = element('time', '', timeFormat.format(new Date(entry.published_at)))
+    const time = element('time', '', timeFormat.format(stamp))
     time.dateTime = entry.published_at
-    meta.append(element('span', 'diary-label', 'BITÁCORA DEL EQUIPO'), time)
-    article.append(meta)
-    if (entry.title) article.append(element('h3', '', entry.title))
-    if (entry.body) article.append(element('p', 'diary-body', entry.body))
-    if (entry.media?.length) {
+    const title = story?.title || entry.title
+    meta.append(element('span', 'diary-label', story?.series || 'Bitácora del equipo'), time)
+    copy.append(meta)
+    if (title) copy.append(element('h3', '', title))
+    if (entry.body) copy.append(element('p', 'diary-body', story?.body || entry.body))
+    if (story) {
+      const related = element('a', 'textlink', story.label)
+      related.href = story.link
+      const arrow = element('span', '', '→')
+      arrow.setAttribute('aria-hidden', 'true')
+      related.append(arrow)
+      copy.append(related)
+    }
+    article.append(copy)
+    // La foto de la mesa es ajena al ensayo. Se conserva en el panel.
+    const files = Array.isArray(entry.media)
+      ? entry.media.filter(
+          (file) =>
+            file?.url && typeof file.type === 'string' && file.id !== '42ac9693-37b4-4b26-a0cf-d86f1751d050',
+        )
+      : []
+    if (files.length) {
       const gallery = element('div', 'diary-media-grid')
-      entry.media.forEach((file) => {
-        const mediaUrl = new URL(file.url, config.apiBase)
+      files.forEach((file) => {
+        let mediaUrl
+        try {
+          mediaUrl = new URL(file.url, config.apiBase)
+        } catch {
+          return
+        }
         if (mediaUrl.origin !== new URL(config.apiBase).origin || !mediaUrl.pathname.startsWith('/media/'))
           return
         const figure = element('figure', 'diary-media')
@@ -95,13 +150,25 @@
           figure.classList.add('diary-media--video')
           media = element('video')
           media.controls = true
-          media.preload = 'metadata'
+          media.preload = 'none'
           media.playsInline = true
           const historical = {
-            '4c7e107e-a867-40e6-9bd5-7c8ab570d200': ['prueba', 'ensayo'],
-            'fa1116d7-3b65-4616-ac10-511afbc1bc6a': ['simulador', 'telemetria'],
+            '4c7e107e-a867-40e6-9bd5-7c8ab570d200': [
+              'prueba',
+              'ensayo',
+              '9 / 16',
+              'Prototipo anterior · 17 s',
+            ],
+            'fa1116d7-3b65-4616-ac10-511afbc1bc6a': [
+              'simulador',
+              'telemetria',
+              '16 / 9',
+              'Datos del ensayo · 44 s',
+            ],
           }[file.id]
           if (historical) {
+            figure.classList.add('diary-recording')
+            media.style.aspectRatio = historical[2]
             media.poster = 'assets/visual/' + historical[0] + '.webp'
             const cc = element('track')
             cc.kind = 'captions'
@@ -118,17 +185,22 @@
               media.style.aspectRatio = String(ratio)
             }
           })
-          media.addEventListener('play', () => media.classList.add('is-playing'))
-          media.setAttribute('aria-label', file.caption || entry.title || 'Vídeo de SuarezSat')
-          media.src = mediaUrl.href
+          media.setAttribute('aria-label', historical?.[3] || file.caption || title || 'Vídeo de SuarezSat')
+          // Reproducir la copia optimizada con subtítulos y conservar el enlace al original.
+          media.src = historical ? 'videos_multimedia/' + historical[1] + '.mp4' : mediaUrl.href
           media.append(element('p', '', 'Tu navegador no puede reproducir este vídeo.'))
           frame.append(media)
           figure.append(frame)
-          const download = element('a', 'diary-video-link', 'Abrir vídeo ↗')
-          download.href = mediaUrl.href
-          download.target = '_blank'
-          download.rel = 'noopener'
-          figure.append(download)
+          const credit = element('figcaption', 'diary-credit')
+          const caption = file.caption === 'Pruebas recientes del Dron' ? '' : file.caption
+          if (caption || historical) credit.append(element('span', '', caption || historical[3]))
+          const original = element('a', 'diary-video-link', 'Abrir vídeo ↗')
+          original.href = mediaUrl.href
+          original.target = '_blank'
+          original.rel = 'noopener'
+          original.setAttribute('aria-label', 'Abrir vídeo en otra pestaña. ' + (title || 'SuarezSat'))
+          credit.append(original)
+          figure.append(credit)
         } else return
         let retries = 0
         media.addEventListener('error', () => {
@@ -137,60 +209,95 @@
               media.src = `${mediaUrl.href}?retry=${retries}`
             }, 60000)
         })
-        if (file.caption) figure.append(element('figcaption', '', file.caption))
+        if (file.caption && media.tagName === 'IMG') figure.append(element('figcaption', '', file.caption))
         gallery.append(figure)
       })
-      article.append(gallery)
+      if (gallery.childElementCount === 1 && gallery.firstChild.matches('.diary-recording'))
+        article.classList.add('recorded')
+      if (gallery.childElementCount) article.append(gallery)
     }
     day.append(article)
   }
   function applyFilter() {
+    let n = 0,
+      d = 0
     feed.querySelectorAll('.diary-day').forEach((section) => {
       section.hidden = Boolean(filter.value && section.dataset.month !== filter.value)
+      if (section.hidden) {
+        section.querySelectorAll('video').forEach((v) => v.pause())
+        return
+      }
+      n += section.querySelectorAll('.diary-entry').length
+      d++
     })
+    count.textContent =
+      n +
+      (n === 1 ? ' avance' : ' avances') +
+      ' · ' +
+      d +
+      (d === 1 ? ' día' : ' días') +
+      (cursor ? ' cargados' : '')
+    if (n && retry.hidden)
+      status.textContent = filter.value
+        ? 'Mostrando ' + filter.selectedOptions[0].textContent + '.'
+        : 'Las publicaciones más recientes aparecen primero.'
+  }
+  async function readPage(after) {
+    if (!config?.apiBase) throw new Error('Bitácora sin configurar.')
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 15000)
+    try {
+      const url = new URL('/api/entries', config.apiBase)
+      if (after) url.searchParams.set('cursor', after)
+      const response = await fetch(url, { signal: controller.signal, cache: 'no-store' })
+      if (!response.ok) throw new Error('No se ha podido cargar el diario.')
+      const data = await response.json()
+      if (!Array.isArray(data.entries)) throw new Error('Respuesta inesperada.')
+      return data
+    } finally {
+      clearTimeout(timeout)
+    }
+  }
+  function showPage(data) {
+    if (!cursor) newest = JSON.stringify(data.entries)
+    data.entries.forEach(render)
+    cursor = data.nextCursor
+    loaded = true
+    more.hidden = !cursor
+    retry.hidden = true
+    archive.hidden = true
+    const hasEntries = seen.size > 0
+    $('diary-toolbar').hidden = !hasEntries
+    $('diary-filter').hidden = months.size < 2
+    $('diary-empty').hidden = hasEntries
+    $('diary-footnote').hidden = !hasEntries
+    $('diary-actions').hidden = !cursor
+    status.hidden = !hasEntries
+    status.textContent = ''
+    applyFilter()
   }
   async function load() {
     if (loading) return
     loading = true
+    feed.setAttribute('aria-busy', 'true')
     more.disabled = true
     retry.hidden = true
+    archive.hidden = true
     status.hidden = false
     status.textContent = loaded ? 'Cargando más días…' : 'Abriendo la bitácora…'
     try {
-      if (!config?.apiBase) throw new Error('API pendiente.')
-      const controller = new AbortController(),
-        timeout = setTimeout(() => controller.abort(), 15000)
-      let response
-      try {
-        response = await fetch(
-          `${config.apiBase}/api/entries${cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''}`,
-          { signal: controller.signal, cache: 'no-store' },
-        )
-      } finally {
-        clearTimeout(timeout)
-      }
-      if (!response.ok) throw new Error('No se ha podido cargar el diario.')
-      const data = await response.json()
-      data.entries.forEach(render)
-      cursor = data.nextCursor
-      loaded = true
-      more.hidden = !cursor
-      count.textContent = `${seen.size} ${seen.size === 1 ? 'avance' : 'avances'} · ${days.size} ${days.size === 1 ? 'día' : 'días'}${cursor ? ' cargados' : ''}`
-      const hasEntries = seen.size > 0
-      $('diary-toolbar').hidden = !hasEntries
-      $('diary-filter').hidden = months.size < 2
-      $('diary-empty').hidden = hasEntries
-      $('diary-footnote').hidden = !hasEntries
-      $('diary-actions').hidden = !cursor
-      status.hidden = !hasEntries
-      status.textContent = hasEntries ? 'Las publicaciones más recientes aparecen primero.' : ''
-      applyFilter()
+      showPage(await readPage(cursor))
     } catch {
-      status.textContent = 'No hemos podido cargar los avances. Puedes volver a intentarlo en unos instantes.'
+      status.textContent = loaded
+        ? 'No hemos podido cargar los días anteriores.'
+        : 'La bitácora no responde. Puedes ver los ensayos en Multimedia o volver a intentarlo.'
       retry.hidden = false
+      more.hidden = true
+      archive.hidden = loaded
       $('diary-empty').hidden = true
       $('diary-actions').hidden = false
     } finally {
+      feed.setAttribute('aria-busy', 'false')
       loading = false
       more.disabled = false
     }
@@ -198,25 +305,30 @@
   filter.addEventListener('change', applyFilter)
   more.addEventListener('click', load)
   retry.addEventListener('click', load)
-  // Check the newest page once a minute, including when older days were loaded.
+  function reading() {
+    return (
+      document.hidden ||
+      loading ||
+      filter.value ||
+      feed.contains(document.activeElement) ||
+      [...feed.querySelectorAll('video')].some((v) => !v.paused)
+    )
+  }
+  // Evitar que una actualización interrumpa un vídeo o una consulta por mes.
   setInterval(async () => {
-    if (document.hidden || loading || !config?.apiBase) return
+    if (reading() || !config?.apiBase) return
     try {
-      const response = await fetch(`${config.apiBase}/api/entries`, { cache: 'no-store' })
-      const data = await response.json()
-      if (response.ok && data.entries.map((e) => e.id).join(',') !== [...seen].slice(0, 30).join(',')) {
-        feed.replaceChildren()
-        days.clear()
-        seen.clear()
-        months.clear()
-        filter.replaceChildren(element('option', '', 'Todos los meses'))
-        filter.firstElementChild.value = ''
-        cursor = null
-        loaded = false
-        await load()
-      }
+      const data = await readPage()
+      if (reading() || JSON.stringify(data.entries) === newest) return
+      feed.replaceChildren()
+      days.clear()
+      seen.clear()
+      months.clear()
+      filter.options.length = 1
+      cursor = null
+      showPage(data)
     } catch {
-      /* Keep the current diary visible when offline. */
+      // Mantener la última página que se pudo leer.
     }
   }, 60000)
   load()

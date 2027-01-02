@@ -207,7 +207,7 @@ async function start() {
   if (booting || failed) return
   booting = true
   try {
-    const { drone, createBench } = await import('../3d/viewer.js?v=r4c')
+    const { drone, createBench } = await import('../3d/viewer.js?v=r4e')
     const parts = await drone
     if (!parts) {
       fallBack()

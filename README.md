@@ -13,6 +13,8 @@ Para una vista previa local, ejecuta `python -m http.server 8080 --bind 127.0.0.
 - Añade al banner `crowdfunding.html#apoyo` el nombre acordado con cada colaborador, sin indicar el importe. La lista inicial contiene las nueve entidades reconocidas por el equipo, sin asignarles un nivel. Para la Órbita Media y la Alta, coordina también la presencia del logotipo en portada, patrocinadores, redes, vídeos, presentaciones y eventos.
 - Las solicitudes de la newsletter se envían a través del formulario de contacto, por la casilla de suscripción o el motivo «Newsletter de patrocinadores». El equipo gestiona las altas, bajas y envíos desde su correo. Mantén las direcciones de suscripción fuera del repositorio público.
 - El acceso de patrocinadores se conserva durante la sesión del navegador. Los recursos de GitHub Pages son públicos. Guarda cualquier documentación confidencial en un servicio con autorización en el servidor.
+- Cada página pública tiene una imagen propia de 1200 × 630 píxeles para compartir el enlace. Las imágenes están en `assets/visual` con los nombres `social.jpg` para Inicio, `mision-r4.jpg` para Misión y `compartir-<página>.jpg` para las demás. Revisa también `og:image:alt` al sustituirlas.
+- El simulador de `sponsors.html#marca` superpone el texto o la imagen en el navegador. El botón para guardar genera un JPG de 1600 × 1000 píxeles en el dispositivo. No subas el logotipo al formulario ni lo guardes en el navegador.
 - La bitácora usa la dirección pública de `assets/js/avances-config.js`. Consulta la documentación de `cloudflare` para el panel. Mantén fuera de este repositorio las credenciales de los servicios.
 - Distingue los ensayos del equipo de las hipótesis de diseño. La demostración de Spark en la portada y en `spark.html` usa una escena ilustrativa y un mapa esquemático. Conserva la etiqueta de simulación al modificarla.
 - En `mission.html` las tres etapas del vuelo son una recreación con la R4. Al actualizar la geometría, sustituye también `descenso-r4.webp`, `apertura-r4.webp`, `lateral.webp` y las cuatro miniaturas `vista-*.webp` de la portada. En el lanzamiento y el descenso en paracaídas, el eje largo de la R4 queda vertical, con el mecanismo de liberación arriba y los brazos plegados. La configuración horizontal corresponde al vuelo con motores. La ampliación del anclaje en la primera etapa depende del encuadre. Para la vista previa al compartir Misión, actualiza el archivo `mision-r4.jpg` de 1.200 × 630 píxeles. Las tarjetas del equipo enlazan con el trabajo que presenta cada sección de la web.
@@ -30,6 +32,8 @@ npm run build --prefix tools
 La presentación V12.8 R4 combina la estructura de ensayo y el conjunto de exposición de cuatro motores. La antena vertical, su soporte, las dos bridas y el cable coaxial corresponden al montaje R4. El despliegue usa el montaje sin hélices. La posición de los cables y los acabados del motor son ilustrativos.
 
 La vista `modelo.html#paracaidas` reutiliza la R4 plegada. `tools/paracaidas.js` crea la tela, las costuras y las cuerdas al entrar por primera vez en esa vista. Mantén el eje largo en vertical, el paracaídas centrado arriba y el mecanismo de liberación en el extremo superior. El amarre y el giro de 90° hasta la horizontal son una recreación. Comprueba los tres detalles, la pausa del giro y las siete vistas estáticas sin WebGL. Sin JavaScript se puede alternar entre las imágenes de vuelo y descenso. No añadas enlaces de descarga de los modelos.
+
+Los enlaces `modelo.html#electronica` y `modelo.html#liberador` abren la electrónica y el conjunto de liberación. La segunda vista muestra el perno y el carro P22 sin las cubiertas. Reproduce más despacio el primer 28 % del despliegue. Su duración es ilustrativa. El control de posición de este detalle funciona de manera independiente del de apertura de los brazos.
 
 El enlace de Misión cambia con la etapa seleccionada. Usa `#paracaidas` durante el descenso, `#plegado` al pasar a la posición horizontal y la vista de vuelo con los brazos abiertos al final. Actualiza la versión de `assets/js/vuelo.js` si modificas esa correspondencia.
 
@@ -49,7 +53,9 @@ Para preparar las siete geometrías de exposición ejecuta `python tools/prepara
 
 La animación de B10 ilustra los grados de libertad del diseño. En B11 se mueve la cámara alrededor del anclaje y del sistema de poleas. La reproducción de telemetría de Multimedia procede de otro ensayo.
 
-## Clasificación y vídeos
+## Bitácora, clasificación y vídeos
+
+En las entradas de octubre y noviembre de 2026, `assets/js/avances.js` presenta una versión revisada de los textos mientras los originales no cambien en el panel. Si el equipo modifica el título o el cuerpo, la web da prioridad a esa edición. Los dos reproductores usan copias locales optimizadas con subtítulos. Los enlaces «Abrir vídeo» apuntan a los originales. Se omite en la galería una foto ajena al ensayo. El archivo sigue en el servicio de avances. Si la bitácora no responde, se conservan accesos directos a ambos ensayos en Multimedia.
 
 La clasificación de la fase 1 de Samsung está en `avances.html#samsung`, además del diario dinámico. Al actualizarla, distingue cada fase de la clasificación final y comprueba la referencia en portada, equipo, patrocinadores y la ficha de patrocinio. Mantén la captura original de la clasificación. El diálogo amplía el resultado de SuarezSat en la esquina inferior derecha de esa misma captura. Si cambia la composición, revisa `.result-image` en la hoja de estilos, los textos alternativos y los mensajes en `assets/js/avances.js`.
 

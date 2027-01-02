@@ -10,6 +10,7 @@
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://www.suarezsat.es/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
     <meta property="og:title" content="Un dron para detectar incendios y localizar personas | SuarezSat" />
@@ -29,8 +30,8 @@
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <script defer src="assets/js/main.js?v=6"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=10" />
+    <script defer src="assets/js/main.js?v=7"></script>
     <link rel="preload" href="assets/visual/sierra.webp" as="image" />
   </head>
   <body id="top" class="page-index">
@@ -51,9 +52,7 @@
           <a href="avances.html">Avances<small>Pruebas y logros</small></a>
           <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
           <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
-          <span class="mobile-links"
-            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
-          >
+          <a href="contact.html">Contacto<small>Escríbenos</small></a>
           <span class="mobile-links"
             ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
@@ -96,6 +95,7 @@
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+        <noscript><a class="no-menu" href="#enlaces">Menú</a></noscript>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -123,7 +123,7 @@
                   <path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5M12 12v10" />
                 </svg>
                 Explorar en 3D</a
-              ><button type="button" class="playfilm" data-film>
+              ><a href="multimedia.html#vuelo" class="playfilm" data-film>
                 <span
                   ><svg
                     class="icon i-play"
@@ -138,7 +138,7 @@
                     <path d="M6 4v16l13-8Z" /></svg
                 ></span>
                 Ver prueba de vuelo
-              </button>
+              </a>
             </div>
           </div>
           <div class="air">
@@ -197,7 +197,7 @@
                 aria-hidden="true"
               >
                 <path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3c0 5 1 7 5 7m9-7h4c0 5-1 7-5 7m-4 2v6m-5 1h10" /></svg
-              ><span><b>Samsung Solve for Tomorrow</b><small>Top 3 España · Fase 1</small></span></a
+              ><span><b>Samsung Solve for Tomorrow</b><small>Top 3 de España · Fase 1</small></span></a
             >
             <div class="switcher" role="group" aria-label="Vistas del prototipo" hidden>
               <span aria-live="polite" id="shot">01 / 04 &nbsp; Desplegado</span
@@ -291,10 +291,20 @@
             <path d="M5 19 19 5M6 5h13v13" /></svg
         ></a>
         <div class="partners">
-          <div><img src="assets/media/sponsors/coworktarraco.png" alt="Cowork Tarraco" loading="lazy" /></div>
+          <div>
+            <img
+              src="assets/media/sponsors/coworktarraco.png"
+              width="747"
+              height="405"
+              alt="Cowork Tarraco"
+              loading="lazy"
+            />
+          </div>
           <div>
             <img
               src="assets/media/sponsors/academia10-granada.png"
+              width="500"
+              height="500"
               alt="Academia 10 Granada"
               loading="lazy"
             />
@@ -302,6 +312,8 @@
           <div>
             <img
               src="assets/media/sponsors/FUNDACIONVERTICAL03.png"
+              width="1329"
+              height="1329"
               alt="Fundación Caja Rural Granada"
               loading="lazy"
             />
@@ -309,24 +321,56 @@
           <div>
             <img
               src="assets/media/sponsors/comunidades-del-sur.png"
+              width="560"
+              height="343"
               alt="Comunidades del Sur"
               loading="lazy"
             />
           </div>
-          <div><img src="assets/media/sponsors/rayo-eneas.png" alt="Rayo Eneas" loading="lazy" /></div>
+          <div>
+            <img
+              src="assets/media/sponsors/rayo-eneas.png"
+              width="113"
+              height="113"
+              alt="Rayo Eneas"
+              loading="lazy"
+            />
+          </div>
           <div>
             <img
               src="assets/media/sponsors/erre-que-erre.png"
+              width="499"
+              height="500"
               alt="Erre Que Erre Publicidad"
               loading="lazy"
             />
           </div>
           <div>
-            <img src="assets/media/sponsors/la-rezeta.png" alt="Gastrobar La Rezeta" loading="lazy" />
+            <img
+              src="assets/media/sponsors/la-rezeta.png"
+              width="1182"
+              height="1182"
+              alt="Gastrobar La Rezeta"
+              loading="lazy"
+            />
           </div>
-          <div><img src="assets/media/sponsors/tm-digital.png" alt="TM Digital" loading="lazy" /></div>
           <div>
-            <img src="assets/media/sponsors/academia-polin.png" alt="Academia Polín" loading="lazy" />
+            <img
+              src="assets/media/sponsors/tm-digital.png"
+              width="638"
+              height="358"
+              alt="TM Digital"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <img
+              src="assets/media/sponsors/academia-polin.png"
+              width="217"
+              height="156"
+              alt="Academia Polín"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>
@@ -406,7 +450,10 @@
                   </div>
                 </div>
                 <figcaption>
-                  Simulación de apertura sin hélices. Pulsa reproducir o mueve la barra.
+                  Apertura sin hélices · Simulación
+                  <a href="modelo.html#secuencia"
+                    >Del descenso al vuelo · 16 s <span aria-hidden="true">→</span></a
+                  >
                 </figcaption>
               </figure>
             </div>
@@ -420,8 +467,9 @@
               <figure class="demo" data-state="1">
                 <div class="screen">
                   <img
-                    class=""
                     src="assets/visual/demo.webp"
+                    width="1536"
+                    height="1024"
                     alt="Escena simulada con una persona en un sendero y humo al fondo."
                     loading="lazy"
                     decoding="async"
@@ -527,8 +575,9 @@
             <div>
               <div class="preview">
                 <img
-                  class=""
                   src="assets/visual/simulador.webp"
+                  width="1100"
+                  height="618"
                   alt="Reproducción de los datos de vuelo de un prototipo"
                   loading="lazy"
                   decoding="async"
@@ -651,7 +700,7 @@
         <p>Ensayo con un prototipo anterior · 00:17</p>
       </dialog>
     </main>
-    <footer>
+    <footer id="enlaces">
       <div class="wrap foot">
         <div>
           <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
@@ -718,7 +767,7 @@
         </div>
       </div>
       <div class="wrap end">
-        <span>© <span id="year">2026</span> SuarezSat</span
+        <span>© <span id="year">2027</span> SuarezSat</span
         ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
       </div>
     </footer>

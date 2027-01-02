@@ -240,8 +240,37 @@
 .mark-background button[data-color='oscuro']::before {
   background: var(--ink);
 }
-.mark-options .btn {
+.mark-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
   margin-top: 26px;
+}
+.mark-actions .btn {
+  padding-inline: 18px;
+  font-size: 15px;
+}
+.mark-actions #marca-guardar {
+  padding-inline: 0;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-color: #e6bc00;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+#marca-guardar:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+#marca-guardar:hover {
+  text-decoration-color: var(--blue);
+}
+@media (max-width: 480px) {
+  .mark-actions {
+    justify-content: center;
+    gap: 6px;
+  }
 }
 @media (max-width: 850px) {
   .mark-studio {

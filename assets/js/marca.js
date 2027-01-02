@@ -136,8 +136,8 @@
       button.setAttribute('aria-pressed', String(id === view))
       get('#marca-' + id).hidden = id !== view
     }
-    updatePhoto()
     if (!scene.map) scene.map = buildMap(scene)
+    updatePhoto()
     const { left, top, width, height, w, h, frame } = scene.map
     canvas.width = frame.width
     canvas.height = frame.height
@@ -245,12 +245,108 @@
     background(false)
     name.focus({ preventScroll: true })
   }
+  // Solo se exporta una imagen plana de la simulación. Tanto el nombre como
+  // el archivo elegido permanecen en esta pestaña.
+  const save = get('#marca-guardar')
+  function renderSample() {
+    const photo = get('.mark-object img:not([hidden])')
+    if (!scene.map || !photo.naturalWidth || canvas.hidden) return
+    const sheet = document.createElement('canvas')
+    sheet.width = 1600
+    sheet.height = 1000
+    const ctx = sheet.getContext('2d')
+    const ink = '#06172b'
+    const yellow = '#ffe136'
+    const paper = '#dbe7f3'
+    const isDrone = scene === scenes.r4
+    const sky = ctx.createRadialGradient(1140, 435, 40, 1140, 435, 960)
+    sky.addColorStop(0, '#255884')
+    sky.addColorStop(0.56, '#103456')
+    sky.addColorStop(1, ink)
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 1600, 1000)
+    ctx.strokeStyle = '#bcdcf423'
+    for (let i = 0; i < 32; i++) {
+      ctx.beginPath()
+      ctx.moveTo(260 + i * 18, 1060)
+      ctx.bezierCurveTo(740 + i * 14, 545, 450 + i * 16, 405, 1510 + i * 21, -90)
+      ctx.stroke()
+    }
+    const labelText = (content, x, y, font, color = 'white', align = 'left') => {
+      ctx.fillStyle = color
+      ctx.font = font
+      ctx.textAlign = align
+      ctx.fillText(content, x, y)
+    }
+    const wordmark = document.querySelector('.mast .brand img')
+    if (wordmark.naturalWidth) ctx.drawImage(wordmark, 42, 40, 262, 85.5)
+    else labelText('SUAREZSAT', 64, 106, '800 64px Barlow, sans-serif')
+    labelText('GRANADA   /   CANSAT 2026–27', 1530, 95, '500 22px Plex, monospace', paper, 'right')
+    ctx.fillStyle = '#f2faff40'
+    for (const y of [146, 865]) ctx.fillRect(70, y, 1460, 2)
+    ctx.fillStyle = yellow
+    ctx.fillRect(70, 332, 54, 6)
+    labelText('ÓRBITA ALTA', 144, 343, '500 26px Plex, monospace', yellow)
+    const headline = isDrone ? 'DRON R4' : 'PARACAÍDAS'
+    const display = isDrone ? '800 134px Barlow, sans-serif' : '800 108px Barlow, sans-serif'
+    labelText(headline, 66, 485, display)
+    labelText('.', 66 + ctx.measureText(headline).width, 485, display, yellow)
+    labelText('Simulación de patrocinio', 70, 557, '800 33px Manrope, sans-serif')
+    labelText('Acordamos el tamaño y la ubicación', 70, 614, '500 26px Manrope, sans-serif', paper)
+    labelText('del logo con cada colaborador.', 70, 652, '500 26px Manrope, sans-serif', paper)
+    const w = isDrone ? 1000 : 930
+    const x = isDrone ? 555 : 625
+    const h = (w * 1408) / 1920
+    const y = isDrone ? 505 - h / 2 : 865 - h
+    ctx.save()
+    ctx.shadowColor = '#020c1dad'
+    ctx.shadowBlur = 38
+    ctx.shadowOffsetY = 26
+    ctx.drawImage(photo, x, y, w, h)
+    ctx.restore()
+    const { left, top, width, height } = scene.map
+    ctx.globalCompositeOperation = 'multiply'
+    ctx.drawImage(
+      canvas,
+      x + (left * w) / 1920,
+      y + (top * h) / 1408,
+      (width * w) / 1920,
+      (height * h) / 1408,
+    )
+    ctx.globalCompositeOperation = 'source-over'
+    labelText('suarezsat.es', 70, 940, '800 32px Manrope, sans-serif', yellow)
+    labelText('suarezsatinfo@gmail.com', 1530, 940, '600 26px Manrope, sans-serif', paper, 'right')
+    return sheet
+  }
+  save.hidden = typeof canvas.toBlob !== 'function'
+  save.onclick = async () => {
+    save.disabled = true
+    try {
+      await document.fonts.ready
+      const sheet = renderSample()
+      if (!sheet) return report('Espera a que se cargue la vista y vuelve a intentarlo.', true)
+      const file = scene === scenes.r4 ? 'dron' : 'paracaidas'
+      const image = await new Promise((resolve) => sheet.toBlob(resolve, 'image/jpeg', 0.94))
+      if (!image) throw new Error('Imagen no disponible')
+      const url = URL.createObjectURL(image)
+      const anchor = document.createElement('a')
+      anchor.download = 'SuarezSat-muestra-' + file + '.jpg'
+      anchor.href = url
+      anchor.click()
+      setTimeout(() => URL.revokeObjectURL(url), 30000)
+      report('Muestra JPG preparada en tu dispositivo.')
+    } catch {
+      report('No se pudo guardar la muestra. Vuelve a intentarlo.', true)
+    } finally {
+      save.disabled = false
+    }
+  }
   get('.mark-toolbar').hidden = false
   get('.mark-editor').hidden = false
   function updatePhoto() {
     const photo = get('.mark-object img:not([hidden])')
     const failed = photo.complete && !photo.naturalWidth
-    canvas.hidden = !photo.naturalWidth
+    canvas.hidden = !photo.naturalWidth || !scene.map
     zoom.disabled = failed
     get('figcaption').textContent = failed
       ? 'No se pudo cargar esta vista. Prueba la otra.'

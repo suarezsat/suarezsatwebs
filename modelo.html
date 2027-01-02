@@ -10,6 +10,7 @@
     />
     <meta name="theme-color" content="#07192c" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://www.suarezsat.es/modelo.html" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SuarezSat" />
     <meta property="og:title" content="Diseño 3D del dron | SuarezSat" />
@@ -19,22 +20,22 @@
     />
     <meta
       property="og:image:alt"
-      content="Prototipo de SuarezSat con cuatro hélices rojas sobre un paisaje de montaña"
+      content="Vista de despiece de la R4 con la electrónica, los motores y el chasis separados."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/social.jpg" />
+    <meta property="og:image" content="https://www.suarezsat.es/assets/visual/compartir-modelo.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://www.suarezsat.es/modelo.html" />
     <link rel="icon" href="assets/visual/marca.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/main.css?v=9" />
-    <link rel="stylesheet" href="assets/css/paracaidas.css?v=2" />
-    <script defer src="assets/js/main.js?v=6"></script>
+    <link rel="stylesheet" href="assets/css/main.css?v=10" />
+    <link rel="stylesheet" href="assets/css/paracaidas.css?v=3" />
+    <script defer src="assets/js/main.js?v=7"></script>
     <script defer src="assets/js/secuencia.js"></script>
-    <script type="module" src="assets/js/launch.js?v=r4d"></script>
-    <script type="module" src="assets/js/bancos.js?v=r4c"></script>
+    <script type="module" src="assets/js/launch.js?v=r4e"></script>
+    <script type="module" src="assets/js/bancos.js?v=r4e"></script>
   </head>
   <body id="top" class="page-modelo">
     <a href="#main-content" class="skip">Saltar al contenido</a>
@@ -54,9 +55,7 @@
           <a href="avances.html">Avances<small>Pruebas y logros</small></a>
           <a href="multimedia.html">Multimedia<small>Vídeos y reels</small></a>
           <a href="sponsors.html">Patrocinadores<small>Prueba tu logo</small></a>
-          <span class="mobile-links"
-            ><a href="contact.html">Contacto<small>Escríbenos</small></a></span
-          >
+          <a href="contact.html">Contacto<small>Escríbenos</small></a>
           <span class="mobile-links"
             ><a href="crowdfunding.html">Apóyanos<small>Donar o colaborar</small></a></span
           >
@@ -99,6 +98,7 @@
             <path d="M5 5l14 14M19 5 5 19" />
           </svg>
         </button>
+        <noscript><a class="no-menu" href="#enlaces">Menú</a></noscript>
       </div>
     </header>
     <main id="main-content" tabindex="-1">
@@ -117,11 +117,17 @@
             </p>
           </div>
           <div class="workbench" id="viewer">
+            <span class="view-anchor" id="gps" aria-hidden="true"></span>
+            <span class="view-anchor" id="imu" aria-hidden="true"></span>
+            <span class="view-anchor" id="electronica" aria-hidden="true"></span>
+            <span class="view-anchor" id="liberador" aria-hidden="true"></span>
             <div class="viewport" id="paracaidas">
               <div id="canvas-host">
                 <img
                   class="poster"
                   src="assets/visual/portada.webp"
+                  width="1728"
+                  height="1296"
                   alt="Prototipo R4 con la antena GPS vertical en el extremo y cuatro motores con hélices"
                   decoding="async"
                 />
@@ -129,6 +135,8 @@
                   <img
                     class="poster static-chute"
                     src="assets/visual/descenso-r4.webp?v=3"
+                    width="1360"
+                    height="1700"
                     alt="La R4 desciende en vertical, con los brazos plegados y el paracaídas rojo encima"
                     loading="lazy"
                   />
@@ -308,8 +316,8 @@
                     ><button data-part="imu" aria-pressed="false">Giroscopio</button>
                   </div>
                   <p id="part-info" aria-live="polite">
-                    Arrastra para girar. Usa la rueda o dos dedos para acercarte y dos dedos para desplazar la
-                    vista.
+                    Arrastra para girar. Usa la rueda o pellizca para acercarte. Arrastra con dos dedos para
+                    mover la vista.
                   </p>
                   <div class="slider">
                     <label for="opening">Apertura de brazos</label
@@ -419,8 +427,8 @@
           </div>
           <div class="studio-foot">
             <p class="hint">
-              Toca una pieza para identificarla. Con teclado, usa las flechas para girar, + y − para el zoom y
-              R para restablecer.
+              Toca una pieza para identificarla. Con el teclado, gira con las flechas, acerca o aleja con + y
+              − y pulsa R para restablecer.
             </p>
             <a href="#secuencia">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -542,8 +550,8 @@
               </li>
             </ol>
             <p>
-              La apertura automática está pendiente de ensayo. En el <a href="#viewer">visor 3D</a>, elige
-              «Dron» y «Liberador» para ver el mecanismo sin las cubiertas.
+              La apertura automática está pendiente de ensayo.
+              <a href="#liberador">Ver el liberador en 3D <span aria-hidden="true">↑</span></a>
             </p>
           </div>
         </div>
@@ -571,8 +579,9 @@
             <div>
               <figure class="figure macro">
                 <img
-                  class=""
                   src="assets/visual/motor.webp"
+                  width="1400"
+                  height="920"
                   alt="Detalle del motor EX1204, la hélice y el alza de exposición"
                   loading="lazy"
                   decoding="async"
@@ -588,8 +597,9 @@
             <div>
               <figure class="figure macro">
                 <img
-                  class=""
                   src="assets/visual/gps.webp"
+                  width="1280"
+                  height="1024"
                   alt="Detalle de la antena vertical sobre el extremo del dron R4"
                   loading="lazy"
                   decoding="async"
@@ -810,7 +820,7 @@
         </div>
       </section>
     </main>
-    <footer>
+    <footer id="enlaces">
       <div class="wrap foot">
         <div>
           <a class="brand" href="index.html" aria-label="SuarezSat, inicio"
@@ -877,7 +887,7 @@
         </div>
       </div>
       <div class="wrap end">
-        <span>© <span id="year">2026</span> SuarezSat</span
+        <span>© <span id="year">2027</span> SuarezSat</span
         ><a href="sponsors-exclusive.html">Área de patrocinadores</a><a href="#top">Volver arriba ↑</a>
       </div>
     </footer>
